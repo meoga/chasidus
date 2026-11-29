@@ -6020,6 +6020,11 @@
    "dateH": "כ״ז תמוז"
   },
   {
+   "id": "shlomo-zalman-frankel-usa",
+   "name": "רבי שלמה זלמן פרנקל מוויליפולי־ארה״ב",
+   "dateH": "כ״ז תמוז תשל״ט"
+  },
+  {
    "id": "shmuel-aharon-rubin-karatsahyn",
    "name": "רבי שמואל אהרן רובין קארטשין",
    "dateH": "כ״ז תמוז תרל״ז"
@@ -6109,11 +6114,6 @@
  ],
  "Av-6": [
   {
-   "id": "yosef-chaim-frankel-wielopole",
-   "name": "רבי יוסף חיים פרנקל מוויליפולי",
-   "dateH": "ו׳ אב תש״ב"
-  },
-  {
    "id": "mordechai-shmerler-mikolayev",
    "name": "רבי מרדכי שמרלר ממיקולייב",
    "dateH": "ו׳ אב תרכ״ד"
@@ -6200,6 +6200,11 @@
    "id": "david-pavrakes",
    "name": "רבי דוד פורקעס",
    "dateH": "י׳ אב תקל״א"
+  },
+  {
+   "id": "yosef-chaim-frankel-wielopole",
+   "name": "רבי יוסף חיים פרנקל מוויליפולי",
+   "dateH": "י׳ אב תש״ב"
   },
   {
    "id": "yaakov-aryeh-msmyla",
