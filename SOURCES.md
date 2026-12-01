@@ -101,7 +101,7 @@ The live (pre-rewrite) Bnei Yissaschar record's main source — Daat (Worfel, ס
 Consulted for Bnei Yissaschar (the 1785 birth-year figure, with EJ and Daat, against the kept 1783). Cross-check only; no fact rests on YIVO alone.
 
 ### Meorei Galicia (meoreigalicia.com)
-The primary digital edition of the Galician rabbinic encyclopedia. Consulted for Vilipoli — R' Yosef Chaim Frankel (one of three sources for the 6 Av death date, against the book's 10 Av, which was adopted; the dispute is recorded). Caveat: suspected OCR error in its text (father's death given as 1891, really 1906) — do not use without checking the print.
+The primary digital edition of the Galician rabbinic encyclopedia. Consulted for Vilipoli — R' Yosef Chaim Frankel (one of three sources for the 6 Av death date, against the book's 10 Av, which was adopted; the dispute is recorded); and for Dinov — the full entry on R' Tzvi Elimelech (part 5) was read in full and folded into his page on 1 Dec 2026 (15 new notes; disputes recorded, not settled). Caveat: suspected OCR error in its text (father's death given as 1891, really 1906) — do not use without checking the print.
 
 ### Tsadikim (tsadikim.uwr.edu.pl)
 University of Wrocław database of Hasidic rebbes. Consulted for Vilipoli — the Wielopole dynasty page (11 records) and the Dębica record; it confirmed the full chain of descent, the founder's full name, and resolved the "Boston" identification. Caveat: two month errors in Tsadikim, do not copy (Dębica "19 Siwan 5698" for 23 Dec 1937, really 19 Tevet; USA "4 Tevet 5735" for 13 June 1975, really 4 Tammuz).
