@@ -289,6 +289,21 @@ html[data-theme="dark"] .filters button.active{color:#10160f}
 }
 .backbtn:hover{box-shadow:var(--shadow);border-color:var(--accent2)}
 
+/* Floating suggest-edits button (2026-12-01, Motti, Meorei Galicia model):
+   fixed to the viewport so it stays visible while scrolling a long entry. */
+.suggest-float{
+  position:fixed;bottom:20px;left:20px;z-index:60;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--accent);color:#fff;
+  padding:12px 20px;border-radius:999px;
+  font-weight:700;font-size:1rem;text-decoration:none;
+  box-shadow:var(--shadow-lg);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.suggest-float:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);color:#fff}
+html[data-theme="dark"] .suggest-float{color:#10160f}
+html[data-theme="dark"] .suggest-float:hover{color:#10160f}
+
 /* ---------- article pages ---------- */
 article.art{
   background:var(--panel);border:1px solid var(--line);

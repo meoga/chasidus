@@ -102,7 +102,7 @@
   },
   {
    "id": "alyekab-ysaha-parahler-mashatsahkashatyn",
-   "name": "רבי אליעקב ישא פארהלער משטש7קשטין",
+   "name": "רבי אליעקב ישא פארהלער משטשקשטין",
    "dateH": "ז׳ תשרי תקצ״ה"
   },
   {
@@ -1602,11 +1602,6 @@
    "dateH": "כ״ו כסלו תרל״א"
   },
   {
-   "id": "avraham-palysakvab-2",
-   "name": "רבי אברהם אב\"ד פליסקוב",
-   "dateH": "כ״ו כסלו תרל״א"
-  },
-  {
    "id": "elazar-kozhnitz",
    "name": "רבי אלעזר מקוז׳ניץ",
    "dateH": "כ״ו כסלו תרכ״ב"
@@ -2593,11 +2588,6 @@
    "dateH": "י״ג שבט תש״ס"
   },
   {
-   "id": "avraham-shlomo-biederman-lelov-2",
-   "name": "רבי אברהם שלמה בידרמן מלעלוב",
-   "dateH": "י״ג שבט תש״ס"
-  },
-  {
    "id": "avraham-shmuel-mapalatysahn",
    "name": "רבי אברהם שמואל מפאלטישן",
    "dateH": "י״ג שבט תשמ״ה"
@@ -3262,11 +3252,6 @@
    "dateH": "ט״ז אדר תרמ״ג"
   },
   {
-   "id": "pinchas-menachem-alatr-magvab",
-   "name": "רבי פנחס מנהם אלתר מגוב",
-   "dateH": "ט״ז אדר תשנ״ו"
-  },
-  {
    "id": "pinchas-menachem-alter-ger",
    "name": "רבי פנחס מנחם אלטר מגור",
    "dateH": "ט״ז אדר תשנ״ו"
@@ -3771,11 +3756,6 @@
  ],
  "Nissan-5": [
   {
-   "id": "avraham-yehoshua-heshyl-apta-2",
-   "name": "רבי אברהם יהושע העשיל מאפטא",
-   "dateH": "ה׳ ניסן תקפ״ח"
-  },
-  {
    "id": "avraham-yehoshua-heschel-apta",
    "name": "רבי אברהם יהושע העשיל מאפטא",
    "dateH": "ה׳ ניסן תקפ״ה"
@@ -4159,11 +4139,6 @@
    "dateH": "כ״ה ניסן תר״פ"
   },
   {
-   "id": "yosef-garyn-frisherman-yarichov-tomashov",
-   "name": "רבי יוסף גרין-פרישרמן מיאריטשוב - טומשוב",
-   "dateH": "כ״ה ניסן תקע״ט"
-  },
-  {
    "id": "yosef-grin-frisherman-tomashov",
    "name": "רבי יוסף גרין־פרישרמן מיאריטשוב־טומשוב",
    "dateH": "כ״ה ניסן תקע״ט"
@@ -4481,11 +4456,6 @@
    "dateH": "י״א אייר תרס״א"
   },
   {
-   "id": "naftali-tzvi-hvrvyn-ropshitz",
-   "name": "רבי נפתלי צבי הורווין מרופשיץ",
-   "dateH": "י״א אייר תקפ״ז"
-  },
-  {
    "id": "naftali-tzvi-ropshitz",
    "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
    "dateH": "י״א אייר תקפ״ז"
@@ -4689,11 +4659,6 @@
   }
  ],
  "Iyar-24": [
-  {
-   "id": "eliezer-tzvi-safrin-komarno-2",
-   "name": "רבי אליעזר צבי ספרין מקומרנא",
-   "dateH": "כ״ד אייר תרנ״ח"
-  },
   {
    "id": "eliezer-tzvi-komarno",
    "name": "רבי אליעזר צבי ספרין מקומרנא",
@@ -5181,11 +5146,6 @@
    "id": "yerachmiel-yehuda-meir-peshischa",
    "name": "רבי ירחמיאל יהודה מאיר מפשיסחא",
    "dateH": "י״ד סיון תרנ״ה"
-  },
-  {
-   "id": "moshe-hvrvyn-boston-nyv-yvrk",
-   "name": "רבי משה הורווין מבוסטון ניו יורק",
-   "dateH": "י״ד סיון תשמ״ה"
   },
   {
    "id": "moshe-horowitz-boston",
@@ -5757,11 +5717,6 @@
   },
   {
    "id": "yaakov-moshe-safrin-komarno",
-   "name": "רבי יעקב משה ספרין מקומרנא",
-   "dateH": "ט״ו תמוז תרפ״ט"
-  },
-  {
-   "id": "yaakov-moshe-safrin-komarno-2",
    "name": "רבי יעקב משה ספרין מקומרנא",
    "dateH": "ט״ו תמוז תרפ״ט"
   }
@@ -6431,7 +6386,7 @@
   },
   {
    "id": "refael-hamgyd-mavvenagravb",
-   "name": "רבי רפאל ה\"מגיד3\" מווענגרוב",
+   "name": "רבי רפאל ה\"מגיד\" מווענגרוב",
    "dateH": "י״ט אב תקצ״ד"
   },
   {
@@ -7094,7 +7049,7 @@
   },
   {
    "id": "chanoch-henich-bornstein-sokhatchov",
-   "name": "רבי חנוך הניך בורנשטין מסוכאטשוב",
+   "name": "רבי חנוך העניך בורנשטין מסוכאטשוב",
    "dateH": "כ״ו אלול תשכ״ה"
   },
   {
@@ -7145,11 +7100,6 @@
    "id": "avraham-leib-mabravk",
    "name": "רבי אברהם ליב מברוק",
    "dateH": "ייח אלול תרנ״ה"
-  },
-  {
-   "id": "alter-avraham-btzlal-natan-nte-biederman-sosnowiec-2",
-   "name": "רבי אלטר אברהם בצלאל נתן נטע בידרמן מסוסנוביץ",
-   "dateH": "כ״ח אלול תרצ״ג"
   },
   {
    "id": "alter-avraham-betzalel-biederman",
