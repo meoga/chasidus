@@ -1518,7 +1518,7 @@
   },
   {
    "id": "chaim-moshe-sahbarsahky-marhamtatvarybakh",
-   "name": "רבי היים משה שברשקי מרהמטטוריבקה",
+   "name": "רבי חיים משה שברשקי מרהמטטוריבקה",
    "dateH": "כ׳ כסלו תרצ״ד"
   },
   {
@@ -1752,7 +1752,7 @@
   },
   {
    "id": "chaim-shneur-zalman-schneersohn-malady",
-   "name": "רבי היים שניאור זלמן שניאורסון מלאדי",
+   "name": "רבי חיים שניאור זלמן שניאורסון מלאדי",
    "dateH": "ד׳ טבת"
   },
   {
@@ -2631,7 +2631,7 @@
   },
   {
    "id": "chaim-shimon-mashalvashash",
-   "name": "רבי היים שמעקון משלושש",
+   "name": "רבי חיים שמעקון משלושש",
    "dateH": "י״ד שבט תרס״א"
   },
   {
@@ -3401,13 +3401,13 @@
  ],
  "Adar-23": [
   {
-   "id": "chaim-chaikel-mahmadvara",
-   "name": "רבי היים חייקא מהמדורא",
+   "id": "chaim-chaikel-amdur",
+   "name": "רבי חיים חייקא מאמדור",
    "dateH": "כ״ג אדר תקמ״ז"
   },
   {
-   "id": "chaim-chaikel-amdur",
-   "name": "רבי חיים חייקא מאמדור",
+   "id": "chaim-chaikel-mahmadvara",
+   "name": "רבי חיים חייקא מהמדורא",
    "dateH": "כ״ג אדר תקמ״ז"
   },
   {
@@ -5725,7 +5725,7 @@
  "Tammuz-14": [
   {
    "id": "chaim-avraham-aransahtyyn-bardyvab",
-   "name": "רבי היים אברהם ארנשטיין ברדיוב",
+   "name": "רבי חיים אברהם ארנשטיין ברדיוב",
    "dateH": "י״ד תמוז תרל״א"
   },
   {
