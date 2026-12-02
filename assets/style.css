@@ -591,6 +591,7 @@ html[data-theme="dark"] .proof-note{color:#fbbf24}
 }
 .notice-banner a{color:inherit;font-weight:700}
 html[data-theme="dark"] .notice-banner{color:#fcd34d}
+.burial{clear:both;margin:14px 0;padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md);font-size:.95rem}
 
 /* ---------- small screens ---------- */
 @media(max-width:640px){
