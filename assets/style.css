@@ -582,6 +582,16 @@ footer{
 }
 html[data-theme="dark"] .proof-note{color:#fbbf24}
 
+/* Site-wide "under editing" banner (2026-12-01, Motti at Tbyomi's suggestion) */
+.notice-banner{
+  background:color-mix(in srgb,#d97706 16%,var(--panel));
+  border:1px solid color-mix(in srgb,#d97706 40%,transparent);
+  border-radius:var(--r-md);padding:10px 16px;margin:14px 0;
+  color:#854d0e;font-size:.95rem;text-align:center;
+}
+.notice-banner a{color:inherit;font-weight:700}
+html[data-theme="dark"] .notice-banner{color:#fcd34d}
+
 /* ---------- small screens ---------- */
 @media(max-width:640px){
   .wrap{padding:0 14px 56px}
