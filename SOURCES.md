@@ -272,6 +272,10 @@ Menachem Keren-Kratz. 385 pages. An academic history of the Satmar Rebbe, הרה
 Aharon Rozmarin. Yiddish. Yiddish Book Center scan (Steven Spielberg Digital Yiddish Library), 98 pages, image-only. A Yiddish book on the Satmar Rebbe, הרה״ק ר׳ יואל טייטלבוים זי״ע. Received Dec 4, 2026. **Not yet read** — needs OCR (Yiddish) first; for the future Satmar wave.
 **Pages:** [R’ Yoel of Satmar](https://meoga.github.io/chasidus/rebbe/yoel-satmar.html).
 
+### הצלת הדב מגיא ההריגה (Hatzalat HaDov mi-Gei HaHariga)
+Jerusalem, תש״ך (1960). 136 pages. The rescue of הרה״ק ר׳ אהרן רוקח מבעלזא זי״ע (מהר״א) from Poland during the Holocaust, told by eyewitnesses from Belz. Received Dec 6, 2026. **Not yet read** — text layer garbled, needs OCR first; the key source for a future R' Aharon rewrite, after the current wave.
+**Pages:** [R’ Aharon of Belz](https://meoga.github.io/chasidus/rebbe/aharon-rokeach-belz.html).
+
 ---
 
-*Note on the site's own register: the generator reads `data/sources.json` (11 entries), but that register is out of date — most of the books above were never entered there. This document, not the register, is the full list. Compiled 2026-12-01 from the rewrite reports in `data/work/`, the files in `sources/` and `podcasts/`, and the OCR logs in `ocr/`. Updated 2026-12-06: the Dec 3–4 arrivals added to §5; the Goldhaber article added to §2.*
+*Note on the site's own register: the generator reads `data/sources.json` (11 entries), but that register is out of date — most of the books above were never entered there. This document, not the register, is the full list. Compiled 2026-12-01 from the rewrite reports in `data/work/`, the files in `sources/` and `podcasts/`, and the OCR logs in `ocr/`. Updated 2026-12-06: the Dec 3–4 arrivals added to §5; the Goldhaber article added to §2; הצלת הדב מגיא ההריגה added to §5.*
