@@ -11,16 +11,16 @@ Yitzchak Alfasi. Mossad HaRav Kook. 2,135 pages, 3,391 numbered entries. The bac
 **Pages:** [all Rebbes](https://meoga.github.io/chasidus/rebbes.html).
 
 ### Kola, בית קרלין סטולין (Beit Karlin-Stolin)
-Yaakov Yisrael Kola. Tel Aviv, haskama 21 Menachem Av 5741 (1981). 406 pages. Read in full, via OCR (tesseract PSM 3), section by section. Used for the entire Karlin program — waves 1–8, the fix-up wave, Nachum Shlomo — and for cross-checking the Karlin podcast episode (table of contents plus 12 sampled pages).
-**Pages:** [Karlin dynasty](https://meoga.github.io/chasidus/dynasty/karlin.html). Caveat: the OCR is noisy; several readings are flagged as uncertain in the wave reports, and Kola's own internal contradictions are recorded in the entries' "unknown" fields.
+Yaakov Yisrael Kola. Tel Aviv, haskama 21 Menachem Av 5741 (1981). 406 pages. Read in full, via OCR (tesseract PSM 3), section by section. Used for the entire Karlin program — waves 1–8, the fix-up wave, Nachum Shlomo — and for cross-checking the Karlin podcast episode (table of contents plus 12 sampled pages). Caveat: the OCR is noisy; several readings are flagged as uncertain in the wave reports, and Kola's own internal contradictions are recorded in the entries' "unknown" fields.
+**Pages:** [Karlin dynasty](https://meoga.github.io/chasidus/dynasty/karlin.html).
 
 ### Ortner, פרקי חייו ומשנתו (Perkei Chayav u'Mishnato) — R' Tzvi Elimelech of Dinov
-R' Nosson Ortner. 4th edition, 2005. Three parts, read in full: the main volume, 491 pages (chapters 14–23 — this is his teaching, not his life); vol. 1, 309 pages (chapters 1–13 — the real biography); supplements booklet, 159 pages. Used for the Bnei Yissaschar rewrite (Dec 1, 2026). Caveat from the report: two reader extractions
-**Pages:** [R’ Tzvi Elimelech of Dinov](https://meoga.github.io/chasidus/rebbe/tzvi-elimelech-dinov.html). (main vol. chapters 16–18; supplements lines 4001–8037) were used via detailed summaries, not read in full by the coordinator.
+R' Nosson Ortner. 4th edition, 2005. Three parts, read in full: the main volume, 491 pages (chapters 14–23 — this is his teaching, not his life); vol. 1, 309 pages (chapters 1–13 — the real biography); supplements booklet, 159 pages. Used for the Bnei Yissaschar rewrite (Dec 1, 2026). Caveat from the report: two reader extractions (main vol. chapters 16–18; supplements lines 4001–8037) were used via detailed summaries, not read in full by the coordinator.
+**Pages:** [R’ Tzvi Elimelech of Dinov](https://meoga.github.io/chasidus/rebbe/tzvi-elimelech-dinov.html).
 
 ### Pinkas of Chevrah Tomchei d'Oraisa of Munkács (פנקס תמכין דאורייתא)
-The Bnei Yissaschar's own handwritten takanos for the society he founded in Munkács. Edited by Yeshaya Yitzchak Frenkel, Jerusalem 2022 (תשפ״ב). 609 pages. Read in full (takanos simanim 1–6, member list, his letters, ליקוטי שפירא, תולדות chapters 1–15, appendices, indexes). Used for the Bnei Yissaschar rewrite (Dec 1, 2026). Caveat: one extraction
-**Pages:** [R’ Tzvi Elimelech of Dinov](https://meoga.github.io/chasidus/rebbe/tzvi-elimelech-dinov.html). (siman 6 + letters + ליקוטי שפירא) was used via a detailed summary, not read in full by the coordinator.
+The Bnei Yissaschar's own handwritten takanos for the society he founded in Munkács. Edited by Yeshaya Yitzchak Frenkel, Jerusalem 2022 (תשפ״ב). 609 pages. Read in full (takanos simanim 1–6, member list, his letters, ליקוטי שפירא, תולדות chapters 1–15, appendices, indexes). Used for the Bnei Yissaschar rewrite (Dec 1, 2026). Caveat: one extraction (siman 6 + letters + ליקוטי שפירא) was used via a detailed summary, not read in full by the coordinator.
+**Pages:** [R’ Tzvi Elimelech of Dinov](https://meoga.github.io/chasidus/rebbe/tzvi-elimelech-dinov.html).
 
 ### תורת המגיד ממזריטש ושיחותיו (Torat HaMaggid Mimezritch v'Sichotav)
 A topical anthology of the Maggid's Torah, with testimonies of his students and a source index (pp. 212–218). Two scans (223 pages with a text layer; 262 pages used for checks). Read in full. Used for the Maggid additions (18 notes, Nov 29, 2026). Headline finding: the tailor mashal, previously omitted for lack of a second source, is found here (ch. Yetzira, siman 14, p. 21). No contradictions to the entry's facts. Four items were held back for print checks against the Schatz edition.
@@ -40,12 +40,12 @@ A kuntres of stories heard from R' Mordechai Feder, an elder Belz Hasid in the U
 ## 2. Books and articles consulted in part
 
 ### Biale et al., *Hasidism: A New History*
-David Biale and others. Princeton University Press, 2018. 891 pages. Chapter 3, "From Circle to Court" (pp. 76–99), read in full. Used for the Maggid rewrite.
-**Pages:** [the Maggid](https://meoga.github.io/chasidus/rebbe/maggid.html). Note: 16 chapter PDFs in the workspace that look like Biale are in fact Wodziński's *Historical Atlas* (see below); the Biale text is kept separately as a plain-text extraction.
+David Biale and others. Princeton University Press, 2018. 891 pages. Chapter 3, "From Circle to Court" (pp. 76–99), read in full. Used for the Maggid rewrite. Note: 16 chapter PDFs in the workspace that look like Biale are in fact Wodziński's *Historical Atlas* (see below); the Biale text is kept separately as a plain-text extraction.
+**Pages:** [the Maggid](https://meoga.github.io/chasidus/rebbe/maggid.html).
 
 ### Wodziński, *Historical Atlas of Hasidism*
-Marcin Wodziński. Princeton University Press, 2018. Chapter 1, §§1.2 (the Maggid's students) and 1.4 (the opposition), read in full; the other chapters were checked and hold almost nothing on the Maggid. Used for the Maggid rewrite.
-**Pages:** [the Maggid](https://meoga.github.io/chasidus/rebbe/maggid.html). The Atlas is also the site's source for maps and towns generally.
+Marcin Wodziński. Princeton University Press, 2018. Chapter 1, §§1.2 (the Maggid's students) and 1.4 (the opposition), read in full; the other chapters were checked and hold almost nothing on the Maggid. Used for the Maggid rewrite. The Atlas is also the site's source for maps and towns generally.
+**Pages:** [the Maggid](https://meoga.github.io/chasidus/rebbe/maggid.html).
 
 ### Alfasi, תולדות החסידות (Toldot HaHasidut)
 Yitzchak Alfasi. Zion, Tel Aviv, 1959 (תשי״ט). 168 pages. The chapter "החסידות — רקע יסודה" (pp. 13–41) read in full in OCR; the Maggid material is concentrated on pp. 24–28. Used for the Maggid additions (7 additions and one recorded dispute: whether the Besht himself chose the Maggid as successor). One Alfasi reading was rejected as an OCR garble ("ולדובנא" for Rovno).
