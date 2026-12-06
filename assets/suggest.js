@@ -4,12 +4,23 @@
    behind the scenes (a hidden-iframe POST to formResponse), so the reader
    never leaves the site and the answers keep landing in the same form.
    If this script fails to load, the button is still a plain link to the
-   form, so nothing breaks. */
+   form, so nothing breaks.
+   FIX 2026-12-06: formResponse needs DECIMAL entry IDs (entry.152223318
+   etc.), not the hex IDs the prefilled link uses (entry.0912be56) — with
+   hex IDs Google returns HTTP 400 and records nothing, while the iframe
+   still fires its load event, so the dialog showed a false thank-you.
+   The POST also needs the form's hidden fields (fbzx etc.) — verified by
+   curl + the Forms API: a decimal-IDs + hidden-fields POST records (200),
+   hex-IDs POSTs return 400. fbzx is the form's current token (from the
+   viewform page); if the form is ever edited and submissions stop landing,
+   re-check it there. */
 (function () {
   var FORM_ID = "1FAIpQLSdZKlPkS8Y_Ke6xv8JYBajGoeW2xQgv-evgC43J_W0_IikjOg";
   var SUBMIT_URL = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
-  var E = { page: "0912be56", type: "05fbcc10", details: "4bdeff2c",
-            name: "42488edd", email: "344dd6fa" };
+  var FBZX = "6480115662006858459";
+  /* DECIMAL entry IDs — formResponse rejects the hex IDs. */
+  var E = { page: "152223318", type: "100387856", details: "1272905516",
+            name: "1112051421", email: "877516538" };
   /* The form's own option texts (Hebrew) + English labels for EN pages.
      The submitted value must be the Hebrew option text exactly. */
   var TYPES = [
@@ -198,11 +209,23 @@
         inp.type = "hidden"; inp.name = "entry." + entry; inp.value = val;
         gf.appendChild(inp);
       }
+      function addRaw(name, val) {
+        var inp = document.createElement("input");
+        inp.type = "hidden"; inp.name = name; inp.value = val;
+        gf.appendChild(inp);
+      }
       add(E.page, pageUrl);
       add(E.type, typeVal);
       add(E.details, details.value.trim());
       add(E.name, name.value.trim());
       add(E.email, email.value.trim());
+      /* Hidden fields the real form sends — without them Google 400s. */
+      add("100387856_sentinel", "");
+      addRaw("fvv", "1");
+      addRaw("partialResponse", "[null,null,\"" + FBZX + "\"]");
+      addRaw("pageHistory", "0");
+      addRaw("fbzx", FBZX);
+      addRaw("submissionTimestamp", "-1");
       document.body.appendChild(gf);
       submitted = true;
       gf.submit();

@@ -81,7 +81,7 @@ a:hover{color:var(--accent2)}
 .top-actions .searchbar input{min-width:0;padding:8px 14px;font-size:.92rem}
 .top-actions .searchbar button{flex:none;padding:0 16px;font-size:.9rem}
 
-.lang-toggle,.theme-toggle{
+.lang-toggle,.theme-toggle,.print-btn{
   border:1px solid var(--line);background:var(--panel);color:var(--ink);
   border-radius:999px;padding:0 14px;min-height:2.5rem;
   font-family:Heebo,system-ui,sans-serif;font-weight:700;font-size:.88rem;
@@ -89,7 +89,7 @@ a:hover{color:var(--accent2)}
   display:inline-flex;align-items:center;justify-content:center;
   transition:border-color .15s ease,color .15s ease,transform .15s ease;
 }
-.lang-toggle:hover,.theme-toggle:hover{border-color:var(--accent2);color:var(--accent2)}
+.lang-toggle:hover,.theme-toggle:hover,.print-btn:hover{border-color:var(--accent2);color:var(--accent2)}
 .theme-toggle{padding:0 11px}
 
 /* ---------- homepage ---------- */
@@ -623,4 +623,39 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   .rel{flex:1 1 140px}
   #map{height:400px}
   #map.mini{height:280px}
+}
+
+/* ---------- print (Motti, 2026-12-06) ---------- */
+.print-footer{display:none}
+@media print{
+  /* Force light colours on paper even in dark mode. */
+  :root,html[data-theme="dark"]{
+    --bg:#fff;--panel:#fff;--ink:#000;--muted:#444;--line:#999;
+    --accent:#000;--accent2:#444;--soft:#fff;--quote:#fff;--paper:#fff;
+    --shadow:none;--shadow-sm:none;
+  }
+  @page{margin:18mm}
+  body{background:#fff;color:#000;font-size:12pt}
+  /* Chrome, not content. */
+  .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
+  .relations,.searchbar,.lightbox{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .art-layout{display:block}
+  article.art{box-shadow:none;border:0;padding:0;max-width:none}
+  /* Links are dead on paper: plain text, no colour. Notes already carry
+     their full citations, so nothing is lost. */
+  a{color:inherit;text-decoration:none}
+  /* Pictures: un-float so they never split across pages; centre them. */
+  article.art figure{float:none!important;width:auto;max-width:340px;margin:16px auto;clear:both}
+  article.art figure img{max-width:100%}
+  /* Keep headings with their text, boxes whole. */
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .facts,figure,blockquote,.burial,.unknown{break-inside:avoid;page-break-inside:avoid}
+  .facts{border:1px solid #999}
+  .proof-note{border:1px solid #999}
+  .notes{break-before:auto}
+  .print-footer{
+    display:block;text-align:center;font-size:.8rem;color:#555;
+    border-top:1px solid #999;padding-top:8px;margin-top:24px;
+  }
 }
