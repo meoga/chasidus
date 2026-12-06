@@ -68,6 +68,9 @@ Lady Judith Montefiore. The diary passage on the Safed visit, pp. 226–232, rea
 ### Yaari, זכרונות ארץ ישראל (Zikhronot Eretz Yisrael)
 Avraham Yaari. Chapter 9 (his role in Safed). Used for the Bas Ayin rewrite.
 
+### Goldhaber, Yechiel — article on the Baal "Bat Ayin", part 1
+11 pages, read in full (Dec 3, 2026). Contradicts two dates on the live Bas Ayin page: the move to Ovruch was in 1817, not 1785 (proved from dated approbations — 17 Av 1817 still Av Beit Din of Khmelnik, 6 Elul 1817 already in Ovruch), and his father R' David died around 1785, not "when he was nine". Also leans to birth around 1765 and aliyah at the end of 1833 / beginning of 1834. To drive the full re-edit of the entry (Sunday plan, step 5). Part 2 ("ראשית פעולתו למען ארץ הגליל") promised, not yet arrived. Caveat: Goldhaber's ~1785 for the father's death carries no footnote, and the page's "age nine" source is also unidentified — both sides are to be weighed, not swapped quietly.
+
 ### *Kol Machzikei HaDat* (newspaper), 13 Shevat 5651
 Cited as reporting R' Avraham's death, corroborating the book's Shevat 5651 date (13 Shevat 5651 is a Thursday, 22 January 1891). Used for the Vilipoli rewrite. The report does not state whether the newspaper itself was read directly or reached through the book.
 
@@ -176,6 +179,42 @@ Yitzchak Alfasi. בית קוסוב–וויז׳ניץ, new expanded edition, vol
 ### Assaf, תולדות החסידות (article)
 David Assaf. Short survey article, 23 pages. Use on the site unverified.
 
+### תל תלפיות (Tel Talpiyot)
+Mechon Shemen Rokeach (Belz), Brooklyn. 2nd edition, Tevet 5770 (2010). 616 pages, image-only scan. A large illustrated history of the town of Belz and its glory — the town, the Rebbes, the Hasidim. OCR running (tesseract PSM 3, resumable, ocr/run_ocr_tel_talpiyot.py). **Not yet read** — the read will serve the Belz town page and the other Belz Rebbes (Sar Shalom, Yehoshua, Aharon), still stubs. This is the source the Yissachar Dov wave (Dec 2, 2026) could not reach except through the English Wikipedia.
+
+### דובר שלום (Dover Shalom)
+Jerusalem (printed by Harav Herkovitz), ~1950 (per the Zikaron file name). 91 pages, Yiddish, image-only scan. Wonderful stories of R' Shalom Rokeach of Belz and his son R' Yehoshua, plus the kuntres Ohel Yehoshua. OCR running (tesseract PSM 3, resumable, ocr/run_ocr_dover_shalom.py). **Not yet read** — the read will serve the Sar Shalom and Yehoshua rewrites, both still stubs. Caveat: a storybook — its tales are hagiography, to be used as stories with attribution, not as documented biography.
+
+### ברומברג, מגדולי החסידות: האדמו״רים לבית בלז (Bromberg, Migedolei HaChasidut — Belz)
+Avraham Yitzchak Bromberg. Beit Hillel, Jerusalem, 5742 (1982). 168 pages, Hebrew, image-only scan. Biographies of the three Belz Rebbes: R' Shalom, R' Yehoshua, R' Yissachar Dov. OCR running (tesseract PSM 3, resumable, ocr/run_ocr_bromberg_belz.py). **Not yet read** — the read will serve the Sar Shalom and Yehoshua rewrites, both still stubs, and as a check on the Maharid page (already proofread).
+
+### Alfasi, אנציקלופדיה לחסידות (Encyclopedia of Hasidism), vols. א–ג
+Yitzchak Alfasi. Printed by Otzar HaChochma software. Vol. א: 396 pages; vol. ב: 372 pages; vol. ג: 478 pages (1,246 pages total), image-only scans. Received Dec 4, 2026. OCR running (one sequential process, ocr/run_ocr_alfasi_encyclopedia.py). **Not yet read.** By the owner's direction (Dec 4, 2026): OCR all three volumes and, if the text is good, add them all to the site — every person in the book gets an entry, with the book's text on it. This reverses the Nov 22 full-text-off decision for this material. The bulk-add is Phase 2 of the Sunday plan, after the Belz and Bas Ayin jobs; new entries carry the unedited note until rewritten. Distinct from Rabinowicz's English *Encyclopedia of Hasidism* (1996), which is still unreachable.
+
+### ספר בת עין (Sefer Bat Ayin), new edition
+Machon "אור לישרים", Yeshivat Avir Yaakov, Jerusalem–Nahariya, תשפ״ד (2024). 650 pages, clean text layer. Received Dec 3, 2026. **Not yet read** — by the owner's instruction only the biography appendix is to be read: "פרקי תולדות" (תולדות הרה״ק רבי אברהם דוב מאוורוץ׳ זי״ע), PDF pp. 565–650; the discourses (pp. 1–564) are not to be read. To serve the full re-edit of the Bas Ayin entry (Sunday plan, step 5), alongside the Goldhaber article.
+
+### טובות זכרונות (Tovot Zichronot), part 1
+Machon "אור הצפון" of Belz Hasidim, Kiryat Belz, Jerusalem, Menachem-Av 5777 (2017). 462 pages, image-only scan (the body text layer is garbled). Memories of R' Aharon of Belz (מהר״א, d. 1957) from elder Hasidim, intimates and attendants. Received Dec 4, 2026. OCR queued 4th in the chain, after the Alfasi encyclopedia volumes. **Not yet read** — the key source for a future Aharon rewrite (after the current wave; his page is still a stub).
+
+### בית הכנסת שבבעלזא (Beis HaKnesses she'BeBelz)
+Zikaron 4944. 270 pages, ~2008 (תשס״ח). The Belz synagogue: its form, plan, halachos and customs, with a historical introduction (מבוא) of stories and beginnings. Clean text layer, extracted. Received Dec 4, 2026. **Not yet read** — decided Dec 4: a separate article on the synagogue (a new page type), linked from the Belz town page (Sunday plan, step 3).
+
+### Sorasky, מרביצי תורה מעולם החסידות בדורות האחרונים (Marbitzei Torah)
+Aharon Sorasky. 305 pages, image-only scan (the text layer is garbled). Biographies of recent Hasidic Torah disseminators. Received Dec 4, 2026. OCR queued 5th in the chain. **Not yet read.**
+
+### מושיען של ישראל (Moshian Shel Yisrael), parts 1, 2, 3, 4, 5, 7, 9, 10
+The multi-volume biography of הרה״ק ר׳ יואל טייטלבוים זי״ע, the Satmar Rebbe. Compiled by R' Shlomo Yaakov Gelbman ז״ל (part 10 was completed by his son-in-law after Gelbman's death). Parts 1–5: 447, 429, 449, 447, 512 pages; part 7: 561 pages; part 9: 896 pages; part 10: 880 pages. Parts 6 and 8 are missing. Clean text layers, extracted. Received Dec 4, 2026. **Not yet read** — for a future Satmar wave (R' Yoel's page is a stub), after the Belz, Bas Ayin and encyclopedia work.
+
+### Fuchs, האדמו״ר מסאטמר (HaAdmor mi-Satmar)
+Avraham Fuchs. Jerusalem, תש״מ (1980). 246 pages. A biography of הרה״ק ר׳ יואל טייטלבוים זי״ע. Clean text layer, extracted. Received Dec 4, 2026. **Not yet read** — for the future Satmar wave.
+
+### Keren-Kratz, הקנאי (HaKana'i — The Zealot)
+Menachem Keren-Kratz. 385 pages. An academic history of the Satmar Rebbe, הרה״ק ר׳ יואל טייטלבוים זי״ע. Clean text layer, extracted. Received Dec 4, 2026. **Not yet read** — for the future Satmar wave. Caveat: an academic work with outsider interpretations — to be used with a second source, never as the site's voice (like Piekarz).
+
+### Rozmarin, DER SATMARER REBE
+Aharon Rozmarin. Yiddish. Yiddish Book Center scan (Steven Spielberg Digital Yiddish Library), 98 pages, image-only. A Yiddish book on the Satmar Rebbe, הרה״ק ר׳ יואל טייטלבוים זי״ע. Received Dec 4, 2026. **Not yet read** — needs OCR (Yiddish) first; for the future Satmar wave.
+
 ---
 
-*Note on the site's own register: the generator reads `data/sources.json` (11 entries), but that register is out of date — most of the books above were never entered there. This document, not the register, is the full list. Compiled 2026-12-01 from the rewrite reports in `data/work/`, the files in `sources/` and `podcasts/`, and the OCR logs in `ocr/`.*
+*Note on the site's own register: the generator reads `data/sources.json` (11 entries), but that register is out of date — most of the books above were never entered there. This document, not the register, is the full list. Compiled 2026-12-01 from the rewrite reports in `data/work/`, the files in `sources/` and `podcasts/`, and the OCR logs in `ocr/`. Updated 2026-12-06: the Dec 3–4 arrivals added to §5; the Goldhaber article added to §2.*
