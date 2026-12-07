@@ -316,6 +316,7 @@ article.art{
   letter-spacing:-.01em;font-weight:900;
 }
 .art .subtitle{color:var(--accent2);font-weight:700;font-size:1.08rem;margin:0 0 14px}
+.art .variants{font-size:.95rem;color:var(--muted);margin:0 0 14px}
 .art .dates{
   font-size:1rem;color:var(--muted);padding-bottom:16px;margin-bottom:12px;
   border-bottom:1px solid var(--line);
@@ -351,7 +352,31 @@ blockquote .src{
 }
 sup.fn{color:var(--muted);font-weight:400;font-size:.7em}
 sup.fn a{color:inherit;text-decoration:none}
-sup.fn a + a{margin-inline-start:.2em}
+sup.fn a + a{margin-inline-start:.45em}
+sup.fn + sup.fn{margin-inline-start:.45em}
+sup.fn a:hover{color:var(--accent2);text-decoration:underline}
+
+/* Reference popup (Dec 2026, revised): Grokipedia's card, copied from its
+   own pages — number badge, note text, domain of the first external link,
+   divider, footer "Go to reference ↓" / "Opens in new tab".
+   Positioned by assets/refs.js (position:fixed, left/top set inline). */
+.ref-pop{
+  position:fixed;z-index:60;max-width:min(340px,calc(100vw - 16px));
+  max-height:min(360px,60vh);display:flex;flex-direction:column;
+  background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);padding:14px 16px;
+  font-size:.9rem;line-height:1.6;
+}
+.ref-pop-top{display:flex;gap:10px;align-items:flex-start}
+.ref-pop-badge{flex:none;min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font-size:.85rem;font-weight:600}
+.ref-pop-text{flex:1;min-width:0}
+.ref-pop-body{overflow:auto}
+.ref-pop-body a{color:var(--accent)}
+.ref-pop-domain{color:var(--muted);font-size:.85rem;margin-top:2px}
+.ref-pop-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:.85rem}
+.ref-pop-go{font-weight:600}
+.ref-pop-newtab{color:var(--muted)}
 
 .relations{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;clear:both}
 .rel{
@@ -376,7 +401,9 @@ sup.fn a + a{margin-inline-start:.2em}
 .notes{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;clear:both}
 .notes h3{border:none;font-size:1.2rem;margin:0 0 10px;padding-inline-start:0}
 .notes ol{margin:0;padding-inline-start:22px;color:var(--muted);font-size:.9rem}
-.notes li{margin-bottom:6px}
+.notes li{padding:11px 0;border-bottom:1px solid var(--line)}
+.notes li:last-child{border-bottom:none}
+.notes li:target{background:var(--soft);border-radius:var(--r-sm)}
 .fulltext{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 .fulltext h3{border:none;font-size:1.3rem;margin:0 0 8px;padding-inline-start:0}
 .fulltext-note{font-size:.88rem;color:var(--muted)}
@@ -458,10 +485,28 @@ figure img{cursor:zoom-in}
 .dyn-excerpt{
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
-.tree{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:12px 0}
+/* The succession tree: a real branching diagram (Motti, 2026-12-06).
+   Nested lists; the connectors are drawn with ::before/::after lines —
+   the founder at the top, each successor branching below, a node with
+   several successors visibly splitting. The diagram geometry is LTR
+   (the connectors use physical left/right); the node text is RTL. */
+.tree-scroll{direction:ltr;overflow-x:auto;margin:12px 0;padding-bottom:6px}
+.tree{display:table;margin:0 auto;direction:ltr;text-align:center}
+.tree ul{display:flex;padding:0;padding-top:20px;position:relative;margin:0}
+.tree li{position:relative;padding:20px 4px 0;list-style:none;text-align:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--accent2)}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--accent2)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:2px solid var(--accent2);border-radius:0 5px 0 0}
+.tree li:first-child::after{border-radius:5px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;width:0;height:20px;border-left:2px solid var(--accent2)}
 .tnode{
+  display:inline-block;max-width:230px;vertical-align:top;
   border:1px solid var(--line);background:var(--soft);border-radius:var(--r-md);
-  padding:10px 16px;text-align:start;color:var(--ink);box-shadow:var(--shadow-sm);
+  padding:10px 14px;text-align:center;color:var(--ink);box-shadow:var(--shadow-sm);
+  direction:rtl;
 }
 .tnode b{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif}
 .tnode span{display:block;font-size:.82rem;color:var(--muted);font-weight:600}
@@ -469,20 +514,22 @@ figure img{cursor:zoom-in}
 .tnode.root span{color:#d9ecdd}
 html[data-theme="dark"] .tnode.root{color:#10160f}
 html[data-theme="dark"] .tnode.root span{color:#1b2620}
-.tconn{color:var(--accent2);font-size:1.1rem;line-height:1.2;padding-inline-start:22px}
 .tnote{color:var(--muted);font-size:.88rem;font-style:italic}
 
-/* ---------- dynasty timeline ---------- */
+/* ---------- dynasty timeline (events) ---------- */
 .dytl{list-style:none;margin:12px 0;padding:0}
 .dytl li{position:relative;padding-inline-start:30px;padding-bottom:20px}
 .dytl li:last-child{padding-bottom:2px}
 .dytl li::before{content:"";position:absolute;inset-inline-start:7px;top:24px;bottom:0;width:2px;background:var(--line)}
 .dytl li:last-child::before{display:none}
 .dytl li::after{content:"";position:absolute;inset-inline-start:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--accent2)}
-.dytl-nm{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--ink);text-decoration:none}
-.dytl-nm:hover{color:var(--accent)}
 .dytl-yr{display:block;color:var(--accent2);font-weight:700;font-size:.92rem;white-space:nowrap}
-.dytl-sub{display:block;color:var(--muted);font-size:.88rem;line-height:1.5}
+/* The Gregorian year in a timeline label is secondary (Motti, 2026-12-07):
+   the Hebrew year leads, the Gregorian follows small and muted. */
+.dytl-yr span{color:var(--muted);font-weight:400;font-size:.85em}
+.dytl-ev{display:block;line-height:1.6}
+.dytl-ev a{color:var(--ink);text-decoration:none;font-weight:700}
+.dytl-ev a:hover{color:var(--accent);text-decoration:underline}
 
 /* ---------- map ---------- */
 .map-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:20px}
@@ -536,6 +583,8 @@ html[data-theme="dark"] .tnode.root span{color:#1b2620}
 /* ---------- sources / footer / misc ---------- */
 .biblio{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 @media(max-width:700px){.biblio{grid-template-columns:1fr}}
+.bib-group{margin:26px 0 4px}
+.bib-group>h3{margin:0 0 2px;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .biblio div{padding:14px 0;border-bottom:1px solid var(--line)}
 .biblio h4{margin:0;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.15rem}
 .biblio p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
@@ -638,7 +687,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   body{background:#fff;color:#000;font-size:12pt}
   /* Chrome, not content. */
   .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
-  .relations,.searchbar,.lightbox{display:none!important}
+  .relations,.searchbar,.lightbox,.ref-pop{display:none!important}
   .wrap{max-width:none;padding:0}
   .art-layout{display:block}
   article.art{box-shadow:none;border:0;padding:0;max-width:none}
@@ -654,6 +703,8 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   .facts{border:1px solid #999}
   .proof-note{border:1px solid #999}
   .notes{break-before:auto}
+  /* The tree is a diagram: let it print whole instead of clipping. */
+  .tree-scroll{overflow:visible}
   .print-footer{
     display:block;text-align:center;font-size:.8rem;color:#555;
     border-top:1px solid #999;padding-top:8px;margin-top:24px;

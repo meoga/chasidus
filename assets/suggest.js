@@ -5,42 +5,54 @@
    never leaves the site and the answers keep landing in the same form.
    If this script fails to load, the button is still a plain link to the
    form, so nothing breaks.
-   FIX 2026-12-06: formResponse needs DECIMAL entry IDs (entry.152223318
-   etc.), not the hex IDs the prefilled link uses (entry.0912be56) — with
-   hex IDs Google returns HTTP 400 and records nothing, while the iframe
-   still fires its load event, so the dialog showed a false thank-you.
-   The POST also needs the form's hidden fields (fbzx etc.) — verified by
-   curl + the Forms API: a decimal-IDs + hidden-fields POST records (200),
-   hex-IDs POSTs return 400. fbzx is the form's current token (from the
-   viewform page); if the form is ever edited and submissions stop landing,
-   re-check it there. */
+   FIX 2026-12-06 (first): formResponse needs DECIMAL entry IDs
+   (entry.152223318 etc.), not the hex IDs the prefilled link uses
+   (entry.0912be56) — with hex IDs Google returns HTTP 400 and records
+   nothing, while the iframe still fires its load event, so the dialog
+   showed a false thank-you. The POST also needs the form's hidden fields
+   (fbzx etc.) — verified by curl + the Forms API: a decimal-IDs +
+   hidden-fields POST records (200), hex-IDs POSTs return 400.
+   FIX 2026-12-06 (second): the form itself changed — the "מה סוג התיקון?"
+   question was DELETED and a "מקורות" paragraph question was added, and
+   the email description now encourages leaving an address. The type
+   radios, their validation and the type _sentinel are gone from this
+   dialog; a sources textarea posts the new question.
+   CAREFUL — the viewform page shows TWO numbers per question: the outer
+   one in data-params (page 1141961480, details 1410617068, name 717663274,
+   email 1049775701, sources 1177966702) and an inner one. formResponse
+   wants the INNER ones — the outer numbers 400. Verified by curl:
+   outer IDs = HTTP 400; inner IDs = HTTP 200. The inner IDs are the
+   Dec 6 ones for the four old questions (unchanged by the edit), and
+   734731747 for the new sources question.
+   The fbzx token rotated with the edit: -1282067561032968000.
+   If the form is ever edited again and submissions stop landing,
+   re-check the INNER IDs and fbzx on the viewform page the same way. */
 (function () {
   var FORM_ID = "1FAIpQLSdZKlPkS8Y_Ke6xv8JYBajGoeW2xQgv-evgC43J_W0_IikjOg";
   var SUBMIT_URL = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
-  var FBZX = "6480115662006858459";
-  /* DECIMAL entry IDs — formResponse rejects the hex IDs. */
-  var E = { page: "152223318", type: "100387856", details: "1272905516",
-            name: "1112051421", email: "877516538" };
-  /* The form's own option texts (Hebrew) + English labels for EN pages.
-     The submitted value must be the Hebrew option text exactly. */
-  var TYPES = [
-    ["טעות בשם או באיות", "Name or spelling mistake"],
-    ["טעות בתאריך", "Date mistake"],
-    ["פרט שגוי או מיושן", "Wrong or outdated detail"],
-    ["מידע חסר", "Missing information"],
-    ["משהו אחר", "Something else"]
-  ];
+  var FBZX = "-1282067561032968000";
+  /* DECIMAL entry IDs — formResponse rejects the hex IDs, and also
+     rejects the OUTER numbers in the viewform data-params (see header).
+     These are the INNER (stable) IDs. */
+  var E = { page: "152223318", details: "1272905516",
+            name: "1112051421", email: "877516538", sources: "734731747" };
   var T = {
-    he: { title: "הצע תיקון", page: "דף", type: "מה סוג התיקון?",
+    he: { title: "הצע תיקון", page: "דף",
           details: "מה לא נכון או מה להוסיף?", detailsPh: "כתבו כאן…",
+          sources: "מקורות (לא חובה)",
+          sourcesPh: "ספר, מאמר, אתר, עמוד…",
           name: "שם (לא חובה)", email: "דוא״ל (לא חובה)",
-          send: "שליחה", close: "סגירה", pickType: "בחרו את סוג התיקון",
+          emailHint: "מומלץ להשאיר כתובת דוא״ל — כדי שנוכל לשאול שאלה אם צריך, ולעדכן אתכם כשהתיקון יעלה לאוויר. לא חובה, והכתובת לא תפורסם.",
+          send: "שליחה", close: "סגירה",
           writeDetails: "כתבו מה לא נכון או מה להוסיף",
           thanks: "תודה! ההצעה נשלחה.", thanksSub: "נבדוק אותה בהקדם." },
-    en: { title: "Suggest an edit", page: "Page", type: "What kind of fix is it?",
+    en: { title: "Suggest an edit", page: "Page",
           details: "What is wrong or what should be added?", detailsPh: "Write here…",
+          sources: "Sources (optional)",
+          sourcesPh: "Book, article, website, page…",
           name: "Name (optional)", email: "Email (optional)",
-          send: "Send", close: "Close", pickType: "Choose the kind of fix",
+          emailHint: "Leaving an email address is recommended — so we can ask a question if needed, and let you know when the fix goes live. Not required, and the address will not be published.",
+          send: "Send", close: "Close",
           writeDetails: "Write what is wrong or what should be added",
           thanks: "Thank you! Your suggestion was sent.",
           thanksSub: "We will check it soon." }
@@ -79,11 +91,11 @@
       "#suggest-dialog h2{margin:0 0 4px;font-size:1.25rem}",
       "#suggest-dialog .sg-page{color:var(--muted);font-size:.85rem;word-break:break-all;margin:0 0 14px}",
       "#suggest-dialog label{display:block;font-weight:700;margin:12px 0 4px}",
-      "#suggest-dialog .sg-radios label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}",
       "#suggest-dialog textarea,#suggest-dialog input[type=text],#suggest-dialog input[type=email]{",
       " width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);",
       " border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;font:inherit}",
       "#suggest-dialog textarea{min-height:110px;resize:vertical}",
+      "#suggest-dialog .sg-hint{color:var(--muted);font-size:.85rem;margin:4px 0 0}",
       "#suggest-dialog .sg-err{display:none;color:#b3261e;font-size:.9rem;margin:8px 0 0}",
       "#suggest-dialog .sg-actions{display:flex;gap:10px;margin-top:18px}",
       "#suggest-dialog .sg-send{background:var(--accent);color:#fff;border:0;border-radius:var(--r-md);",
@@ -114,20 +126,6 @@
 
     var form = document.createElement("form");
     form.noValidate = true;
-    var typeLab = el("label", null, t.type);
-    form.appendChild(typeLab);
-    var radios = el("div", "sg-radios", null);
-    TYPES.forEach(function (pair, i) {
-      var lab = el("label", null, null);
-      var r = document.createElement("input");
-      r.type = "radio"; r.name = "sg-type"; r.value = pair[0];
-      lab.appendChild(r);
-      lab.appendChild(document.createTextNode(" " + (en ? pair[1] : pair[0])));
-      radios.appendChild(lab);
-    });
-    form.appendChild(radios);
-    var errType = el("p", "sg-err", t.pickType);
-    form.appendChild(errType);
 
     form.appendChild(el("label", null, t.details));
     var details = document.createElement("textarea");
@@ -137,6 +135,13 @@
     var errDet = el("p", "sg-err", t.writeDetails);
     form.appendChild(errDet);
 
+    form.appendChild(el("label", null, t.sources));
+    var sources = document.createElement("textarea");
+    sources.name = "sg-sources";
+    sources.placeholder = t.sourcesPh;
+    sources.style.minHeight = "64px";
+    form.appendChild(sources);
+
     form.appendChild(el("label", null, t.name));
     var name = document.createElement("input");
     name.type = "text"; name.name = "sg-name";
@@ -145,6 +150,7 @@
     var email = document.createElement("input");
     email.type = "email"; email.name = "sg-email";
     form.appendChild(email);
+    form.appendChild(el("p", "sg-hint", t.emailHint));
 
     var actions = el("div", "sg-actions", null);
     var send = el("button", "sg-send", t.send);
@@ -193,12 +199,7 @@
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var typeVal = "";
-      var rs = form.querySelectorAll('input[name="sg-type"]');
-      for (var i = 0; i < rs.length; i++) if (rs[i].checked) typeVal = rs[i].value;
       var bad = false;
-      errType.style.display = typeVal ? "none" : "block";
-      if (!typeVal) bad = true;
       errDet.style.display = details.value.trim() ? "none" : "block";
       if (!details.value.trim()) bad = true;
       if (bad) return;
@@ -215,12 +216,11 @@
         gf.appendChild(inp);
       }
       add(E.page, pageUrl);
-      add(E.type, typeVal);
       add(E.details, details.value.trim());
       add(E.name, name.value.trim());
       add(E.email, email.value.trim());
+      add(E.sources, sources.value.trim());
       /* Hidden fields the real form sends — without them Google 400s. */
-      add("100387856_sentinel", "");
       addRaw("fvv", "1");
       addRaw("partialResponse", "[null,null,\"" + FBZX + "\"]");
       addRaw("pageHistory", "0");
