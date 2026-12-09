@@ -407,6 +407,7 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
 .notes li:target{background:var(--soft);border-radius:var(--r-sm)}
 .notes .backref{color:var(--muted);text-decoration:none;margin-inline-end:.45em}
 .notes .backref:hover{color:var(--accent2)}
+.ed-sec>h3{margin:28px 0 2px;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .fulltext{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 .fulltext h3{border:none;font-size:1.3rem;margin:0 0 8px;padding-inline-start:0}
 .fulltext-note{font-size:.88rem;color:var(--muted)}
