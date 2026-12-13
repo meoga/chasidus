@@ -33,6 +33,11 @@
    "dateH": "ג׳ תשרי תרצ״ה"
   },
   {
+   "id": "moshe-krosna",
+   "name": "רבי משה מקרוסנא",
+   "dateH": "ג׳ תשרי תרצ״ו"
+  },
+  {
    "id": "tzvi-aryeh-landau-alik",
    "name": "רבי צבי אריה לנדא מאליק",
    "dateH": "ג׳ תשרי תקע״ב"
@@ -40,8 +45,18 @@
  ],
  "Tishrei-4": [
   {
+   "id": "avraham-yehuda-leib-schwarz-bergsas",
+   "name": "רבי אברהם יהודה לייב הכהן שוואר מברגסאס",
+   "dateH": "ד׳ תשרי תרמ״ד"
+  },
+  {
    "id": "yeshaya-yosef-wilf",
    "name": "רבי ישעיה יוסף ווילף מדרוהוביטש",
+   "dateH": "ד׳ תשרי תרכ״ד"
+  },
+  {
+   "id": "yeshaya-yosef-madravhabytassah",
+   "name": "רבי ישעיה יוסף מדרוהביטסש",
    "dateH": "ד׳ תשרי תרכ״ד"
   },
   {
@@ -60,28 +75,13 @@
    "id": "meir-rokeach-mkvzlvb",
    "name": "רבי מאיר רוקח מקוזלוב",
    "dateH": "ה׳ תשרי תש״ב"
-  },
-  {
-   "id": "moshe-krosna",
-   "name": "רבי משה מקרוסנא",
-   "dateH": "ב״ג תשרי תרצ״ו"
   }
  ],
  "Tishrei-6": [
   {
-   "id": "avraham-yehuda-leib-schwarz-bergsas",
-   "name": "רבי אברהם יהודה לייב הכהן שוואר מברגסאס",
-   "dateH": "ב״ד תשרי תרמ״ד"
-  },
-  {
    "id": "aryeh-leib-shpola",
    "name": "רבי אריה לייבוש, הסבא משפולה",
    "dateH": "ו׳ תשרי תקע״ב"
-  },
-  {
-   "id": "yeshaya-yosef-madravhabytassah",
-   "name": "רבי ישעיה יוסף מדרוהביטסש",
-   "dateH": "ב״ד תשרי תרכ״ד"
   },
   {
    "id": "mordechai-tolna",
@@ -119,6 +119,11 @@
    "id": "menachem-bahvasham-sahbarsahky-vabvakravm",
    "name": "רבי מנחם בהושם שברשקי ובוקרום",
    "dateH": "ז׳ תשרי תרי״א"
+  },
+  {
+   "id": "mordechai-matysa-salka",
+   "name": "רבי מרדכי מטיסא - סלקא",
+   "dateH": "ז׳ תשרי תש״ו"
   }
  ],
  "Tishrei-8": [
@@ -138,11 +143,6 @@
    "id": "gershon-ravytablat-masharlytaz",
    "name": "רבי גרשון רויטבלט משרליץ",
    "dateH": "ט׳ תשרי תרע״ג"
-  },
-  {
-   "id": "mordechai-matysa-salka",
-   "name": "רבי מרדכי מטיסא - סלקא",
-   "dateH": "ב״ז תשרי תש״ו"
   },
   {
    "id": "naftali-hertz-ratsferd",
@@ -688,6 +688,11 @@
    "dateH": "ג׳ חשון תרכ״ז"
   },
   {
+   "id": "yosef-rotenberg-kasan-kasan-kasnya",
+   "name": "רבי יוסף רוטנברג מקאסאן קאסאן קסניא",
+   "dateH": "ג׳ חשון תרע״ב"
+  },
+  {
    "id": "yitzchak-zelig-sokolov",
    "name": "רבי יצחק זליג מורגנשטרן מסוקולוב",
    "dateH": "ג׳ חשון ת״ש"
@@ -726,11 +731,6 @@
   }
  ],
  "Cheshvan-5": [
-  {
-   "id": "yosef-rotenberg-kasan-kasan-kasnya",
-   "name": "רבי יוסף רוטנברג מקאסאן קאסאן קסניא",
-   "dateH": "ב״ג חשון תרע״ב"
-  },
   {
    "id": "meshulam-velman-hachasyr-maprankapvart",
    "name": "רבי משולם ולמן החסיר מפרנקפורט",
@@ -1205,6 +1205,21 @@
    "dateH": "ג׳ כסלו תרמ״ז"
   },
   {
+   "id": "elimelech-segal-lowy-tash",
+   "name": "רבי אלימלך סג״ל לאווי מטאש",
+   "dateH": "ג׳ כסלו תטש״ג"
+  },
+  {
+   "id": "ephraim-fishel-feldman",
+   "name": "רבי אפרים פישל פלדמן",
+   "dateH": "ג׳ כסלו תרס״ה"
+  },
+  {
+   "id": "yehuda-leib-valkygad",
+   "name": "רבי יהודה ליב ולקיגד",
+   "dateH": "ג׳ כסלו תרי״ח"
+  },
+  {
    "id": "meshulam-yshpkr-ashkenazi-mstanyslm-avlsk",
    "name": "רבי משולם ישפךר אשכנזי מסטאניסלם אולסק",
    "dateH": "ג׳ כסלו תשנ״ח"
@@ -1225,24 +1240,14 @@
    "id": "yaakov-david-amshinov",
    "name": "רבי יעקב דוד קאליש מאמשינוב",
    "dateH": "ד׳ כסלו תרל״ח"
+  },
+  {
+   "id": "shmuel-polansky",
+   "name": "רבי שמואל פולנסקי",
+   "dateH": "ד׳ כסלו תקע״ב"
   }
  ],
  "Kislev-5": [
-  {
-   "id": "elimelech-segal-lowy-tash",
-   "name": "רבי אלימלך סג״ל לאווי מטאש",
-   "dateH": "ב״ג כסלו תטש״ג"
-  },
-  {
-   "id": "ephraim-fishel-feldman",
-   "name": "רבי אפרים פישל פלדמן",
-   "dateH": "ב״ג כסלו תרס״ה"
-  },
-  {
-   "id": "yehuda-leib-valkygad",
-   "name": "רבי יהודה ליב ולקיגד",
-   "dateH": "ב״ג כסלו תרי״ח"
-  },
   {
    "id": "yaakov-yehuda-nadrzin",
    "name": "רבי יעקב יהודה טננבוים מנאדרזין",
@@ -1274,11 +1279,6 @@
    "id": "moshe-meir-mavsakvabytaz-shatz-mavnatryal",
    "name": "רבי משה מאיר מוסקוביץ משאץ - מונטריאל",
    "dateH": "ו׳ כסלו תרצ״ב"
-  },
-  {
-   "id": "shmuel-polansky",
-   "name": "רבי שמואל פולנסקי",
-   "dateH": "ב״ד כסלו תקע״ב"
   }
  ],
  "Kislev-7": [
@@ -1698,6 +1698,11 @@
    "id": "chaim-lerman-krushnovitz",
    "name": "רבי חיים לרמן מקרושנוביץ",
    "dateH": "א׳ טבת תרע״א"
+  },
+  {
+   "id": "shlomo-friedlander-liska",
+   "name": "רבי שלמה פרידלנדר מליסקא",
+   "dateH": "א׳ טבת תש״ס"
   }
  ],
  "Tevet-2": [
@@ -1727,11 +1732,6 @@
    "id": "mordechai-radvil-brod",
    "name": "רבי מרדכי מראדויל-ברוד",
    "dateH": "ג׳ טבת תרס״ה"
-  },
-  {
-   "id": "shlomo-friedlander-liska",
-   "name": "רבי שלמה פרידלנדר מליסקא",
-   "dateH": "ב״א טבת תש״ס"
   }
  ],
  "Tevet-4": [
@@ -1834,6 +1834,11 @@
    "dateH": "ט׳ טבת תרצ״ז"
   },
   {
+   "id": "asher-anshel-kraus-maratazperat-brooklyn",
+   "name": "רבי אשר אנשיל קראוס מראצפערט - ברוקלין",
+   "dateH": "ט׳ טבת תש״ז"
+  },
+  {
    "id": "menachem-zeev-vavysabrag-tarakany",
    "name": "רבי מנחם זאב וויסברג טארקאני",
    "dateH": "ט׳ טבת תרנ״ה"
@@ -1857,11 +1862,6 @@
   }
  ],
  "Tevet-11": [
-  {
-   "id": "asher-anshel-kraus-maratazperat-brooklyn",
-   "name": "רבי אשר אנשיל קראוס מראצפערט - ברוקלין",
-   "dateH": "ב״ט טבת תש״ז"
-  },
   {
    "id": "yehoshua-horowitz-mdzykvbm",
    "name": "רבי יהושע הורוויץ מדזיקובם",
@@ -2518,6 +2518,11 @@
    "id": "avraham-alfasi-dazevavytaza",
    "name": "רבי אברהם אלפסי דזעוויצא",
    "dateH": "ח׳ שבט תרע״ב"
+  },
+  {
+   "id": "yosef-friedlander-liska",
+   "name": "רבי יוסף פרידלנדר מליסקא",
+   "dateH": "ח׳ שבט תשל״א"
   }
  ],
  "Shevat-9": [
@@ -2547,11 +2552,6 @@
    "id": "yosef-yitzchak-schneersohn-lubavitch",
    "name": "רבי יוסף יצחק שניאורסון מליובאוויטש",
    "dateH": "י׳ שבט תש״י"
-  },
-  {
-   "id": "yosef-friedlander-liska",
-   "name": "רבי יוסף פרידלנדר מליסקא",
-   "dateH": "ב״ח שבט תשל״א"
   }
  ],
  "Shevat-12": [
@@ -3752,6 +3752,11 @@
    "id": "yochanan-rachmastrivka",
    "name": "רבי יוחנן טברסקי מרחמסטריבקה",
    "dateH": "ד׳ ניסן תרג״ה"
+  },
+  {
+   "id": "yitzchak-vavratzabragr-borsha",
+   "name": "רבי יצחק וורצברגר מבורשא",
+   "dateH": "ד׳ ניסן תרס״ג"
   }
  ],
  "Nissan-5": [
@@ -3783,11 +3788,6 @@
    "dateH": "ו׳ ניסן תש״ז"
   },
   {
-   "id": "yitzchak-vavratzabragr-borsha",
-   "name": "רבי יצחק וורצברגר מבורשא",
-   "dateH": "ב״ד ניסן תרס״ג"
-  },
-  {
    "id": "shlomo-david-eliyahu-eiger",
    "name": "רבי שלמה דוד אליהו איגר מלובלין",
    "dateH": "ו׳ ניסן תשפ״ג"
@@ -3813,6 +3813,11 @@
    "id": "yitzchak-madrahabysash",
    "name": "רבי יצחק מדראהביסש",
    "dateH": "ז׳ ניסן תקי״ב"
+  },
+  {
+   "id": "mordechai-shpikovka",
+   "name": "רבי מרדכי משיפיטובקה",
+   "dateH": "ז׳ ניסן תרפ״ז"
   },
   {
    "id": "moshe-tytalbavym-sighet-satmar",
@@ -3864,17 +3869,12 @@
    "dateH": "ט׳ ניסן תקפ״ה"
   },
   {
-   "id": "mordechai-shpikovka",
-   "name": "רבי מרדכי משיפיטובקה",
-   "dateH": "ב״ז ניסן תרפ״ז"
+   "id": "tzvi-hirsch-marvatna",
+   "name": "רבי צבי הירש מרוטנא",
+   "dateH": "ט׳ ניסן תקע״ח"
   }
  ],
  "Nissan-11": [
-  {
-   "id": "tzvi-hirsch-marvatna",
-   "name": "רבי צבי הירש מרוטנא",
-   "dateH": "ב״ט ניסן תקע״ח"
-  },
   {
    "id": "shlomo-mahbarvan",
    "name": "רבי שלמה מהברון",
@@ -4259,6 +4259,11 @@
    "id": "yaakov-yitzchak-tversky-mamakarvabm",
    "name": "רבי יעקב יצחק טברסקי ממאקרובם",
    "dateH": "א׳ אייר תרנ״ב"
+  },
+  {
+   "id": "shalom-rashkov",
+   "name": "רבי שלום מראשקוב",
+   "dateH": "א׳ אייר"
   }
  ],
  "Iyar-2": [
@@ -4298,11 +4303,6 @@
    "id": "yeshaya-steiner-krestir",
    "name": "רבי ישעיהו שטיינר מקרעסטיר",
    "dateH": "ג׳ אייר תרפ״ה"
-  },
-  {
-   "id": "shalom-rashkov",
-   "name": "רבי שלום מראשקוב",
-   "dateH": "ב״א אייר"
   }
  ],
  "Iyar-4": [
@@ -4817,6 +4817,11 @@
    "dateH": "א׳ סיון תש״ס"
   },
   {
+   "id": "yehoshua-heschel-fried-kapish",
+   "name": "רבי יהושע השל פריד מקאפיש",
+   "dateH": "א׳ סיון תרפ״א"
+  },
+  {
    "id": "yosef-aharon-buchach",
    "name": "רבי יוסף אהרן רבין מבוצ׳צ׳א",
    "dateH": "א׳ סיון תרע״ג"
@@ -4861,14 +4866,14 @@
    "dateH": "ג׳ סיון תש״ד"
   },
   {
-   "id": "yehoshua-heschel-fried-kapish",
-   "name": "רבי יהושע השל פריד מקאפיש",
-   "dateH": "ב״א סיון תרפ״א"
-  },
-  {
    "id": "yaakov-shimshon-mashapytavbakh",
    "name": "רבי יעקב שמשון משפיטובקה",
    "dateH": "ג׳ סיון תקס״א"
+  },
+  {
+   "id": "yitzchak-berezna",
+   "name": "רבי יצחק מברזנא",
+   "dateH": "ג׳ סיון תרצ״ט"
   },
   {
    "id": "yisrael-tzvi-rotenberg-kasan",
@@ -4930,11 +4935,6 @@
    "dateH": "ה׳ סיון תקנ״ז"
   },
   {
-   "id": "yitzchak-berezna",
-   "name": "רבי יצחק מברזנא",
-   "dateH": "ב״ג סיון תרצ״ט"
-  },
-  {
    "id": "meir-menachem-piotrkow",
    "name": "רבי מאיר מנחם פינקלר מראדושיץ־פיעטריקוב",
    "dateH": "ה׳ סיון תרע״ב"
@@ -4992,6 +4992,11 @@
    "id": "yerachmiel-fromer-ostrowiec",
    "name": "רבי ירחמיאל פרומר מאוסטרובצה",
    "dateH": "ז׳ סיון תרס״ט"
+  },
+  {
+   "id": "tzvi-hirsch-timishvar",
+   "name": "רבי צבי הירש מטמישוואר",
+   "dateH": "ז׳ סיון תשנ״ג"
   }
  ],
  "Sivan-8": [
@@ -5046,11 +5051,6 @@
    "id": "menachem-munish-safrin-bnei-brak",
    "name": "רבי מנחם מוניש ספרין מקומרנא–בני ברק",
    "dateH": "ט׳ סיון"
-  },
-  {
-   "id": "tzvi-hirsch-timishvar",
-   "name": "רבי צבי הירש מטמישוואר",
-   "dateH": "ב״ז סיון תשנ״ג"
   }
  ],
  "Sivan-10": [
@@ -5531,6 +5531,11 @@
    "dateH": "ד׳ תמוז תשנ״א"
   },
   {
+   "id": "aharon-vavladn-warsaw",
+   "name": "רבי אהרן וולדן מוורשה",
+   "dateH": "ד׳ תמוז תרע״ב"
+  },
+  {
    "id": "baruch-matsahcahvyb",
    "name": "רבי ברוך מטשחויב",
    "dateH": "ד׳ תמוז תשי״ג"
@@ -5579,11 +5584,6 @@
   }
  ],
  "Tammuz-6": [
-  {
-   "id": "aharon-vavladn-warsaw",
-   "name": "רבי אהרן וולדן מוורשה",
-   "dateH": "ב״ד תמוז תרע״ב"
-  },
   {
    "id": "david-tzvi-taub-nayshtat",
    "name": "רבי דוד צבי טאוב מניישטאט",
@@ -6069,6 +6069,11 @@
  ],
  "Av-6": [
   {
+   "id": "menachem-shlomo-bornstein-sokhatchov",
+   "name": "רבי מנחם שלמה בורנשטין מסוכאטשוב",
+   "dateH": "ו׳ אב תשכ״ט"
+  },
+  {
    "id": "mordechai-shmerler-mikolayev",
    "name": "רבי מרדכי שמרלר ממיקולייב",
    "dateH": "ו׳ אב תרכ״ד"
@@ -6111,11 +6116,6 @@
    "id": "mikhael-ganash",
    "name": "רבי מיכאל גאנאש",
    "dateH": "ח׳ אב תר״ט"
-  },
-  {
-   "id": "menachem-shlomo-bornstein-sokhatchov",
-   "name": "רבי מנחם שלמה בורנשטין מסוכאטשוב",
-   "dateH": "ב״ו אב תשכ״ט"
   },
   {
    "id": "naftali-tzvi-glickman-sosnowiec-2",
