@@ -18,7 +18,42 @@ function render(q, idx){
   q = (q || '').trim();
   if(!q){ box.innerHTML = '<p class="empty">' + T('js_search_empty') + '</p>'; return; }
   var nq = norm(q);
-  var hits = idx.filter(function(e){ return norm(e.t + ' ' + e.x).indexOf(nq) !== -1; });
+  // Hebrew glued prefixes (2026-12-16): בבית must find בית and ללובלין
+  // must find לובלין. Each query term also matches its prefix-stripped
+  // forms (strip 1-2 of ובהכלמש, remainder at least 3 letters, so מלך
+  // never strips to לך and שם never strips at all). Exact matches rank
+  // above stripped ones; a stripped form only adds lower-ranked hits.
+  function variants(term){
+    var out = [term], P = 'ובהכלמש';
+    for(var i = 0; i < 2; i++){
+      var cur = out[out.length - 1];
+      if(cur.length >= 4 && P.indexOf(cur.charAt(0)) !== -1){
+        out.push(cur.slice(1));
+      } else break;
+    }
+    return out;
+  }
+  var terms = nq.split(/\s+/).filter(Boolean).map(variants);
+  function score(e){
+    var title = norm(e.t), hay = title + ' ' + norm(e.x), sc = 0;
+    if(title.indexOf(nq) !== -1) sc += 100;
+    else if(hay.indexOf(nq) !== -1) sc += 5;
+    for(var i = 0; i < terms.length; i++){
+      var vs = terms[i], best = 0;
+      for(var j = 0; j < vs.length; j++){
+        var v = vs[j];
+        if(title.indexOf(v) !== -1) best = Math.max(best, j === 0 ? 30 : (j === 1 ? 24 : 16));
+        else if(hay.indexOf(v) !== -1) best = Math.max(best, j === 0 ? 10 : (j === 1 ? 4 : 2));
+      }
+      if(!best) return 0;
+      sc += best;
+    }
+    return sc + Math.max(0, 24 - title.length) / 10;
+  }
+  var hits = idx.map(function(e){ return {e: e, s: score(e)}; })
+    .filter(function(h){ return h.s > 0; })
+    .sort(function(a, b){ return b.s - a.s; })
+    .map(function(h){ return h.e; });
   if(!hits.length){ box.innerHTML = '<p class="empty">' + T('js_search_none') + ' “' + esc(q) + '”.</p>'; return; }
 
   var counts = { all: hits.length };
