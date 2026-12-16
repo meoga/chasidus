@@ -1,7 +1,7 @@
 /* In-site suggest-an-edit dialog (2026-12-06, Motti).
    The floating button opens this dialog on the page. Since 2026-12-16
-   submissions POST to Web3Forms, which emails them to
-   meoreigalicia@gmail.com. Before that they went to a Google Form behind
+   submissions POST to Web3Forms, which emails them to the
+   Muse mailbox (mordchelazer@muse.ai). Before that they went to a Google Form behind
    the scenes (hidden-iframe formResponse POST); the button's href still
    points at that form, so if this script fails to load the reader lands
    on the Google Form and nothing breaks.
@@ -10,7 +10,7 @@
    only after Web3Forms confirms success; on failure the reader sees an
    error and can retry (no false thank-you). */
 (function () {
-  var ACCESS_KEY = "5a19f8cd-d9e2-4299-87b1-22a0ea8f0b0c";
+  var ACCESS_KEY = "e73d70dd-ae94-4aeb-8bd5-dfe3905c24e4";
   var SUBMIT_URL = "https://api.web3forms.com/submit";
   var T = {
     he: { title: "הצע תיקון", page: "דף",
