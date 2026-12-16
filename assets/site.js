@@ -102,7 +102,7 @@ function initHome(){
       if(names.length){
         yz.innerHTML = head + '<ul class="yz-list">' + names.map(function(e){
           return '<li><a href="rebbe/' + e.id + '.html">' + e.name + '</a>' +
-            ' <span class="muted">' + T('js_yz_died') + ' ' + e.dateH + '</span></li>';
+            ' <span class="muted">' + T('js_yz_died') + ' ' + (e.dateH || '').split(' ').pop() + '</span></li>';
         }).join('') + '</ul>';
       } else {
         var found = null;

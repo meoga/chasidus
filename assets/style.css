@@ -379,6 +379,26 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
 .ref-pop-go{font-weight:600}
 .ref-pop-newtab{color:var(--muted)}
 
+/* Internal-link preview popup (2026-12-16, Motti): Grokipedia-style card
+   on hovering an article-body link — thumbnail, title, subtitle/dates,
+   opening text. Positioned by assets/previews.js (fixed, left/top inline);
+   pointer-events none so it never steals the hover from the link. */
+.link-pop{
+  position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));
+  background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);overflow:hidden;pointer-events:none;
+  font-size:.9rem;line-height:1.55;
+}
+.link-pop-img{display:block;width:100%;height:130px;object-fit:cover}
+.link-pop-body{padding:12px 15px 13px}
+.link-pop-title{
+  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-size:1.12rem;font-weight:700;line-height:1.3;
+}
+.link-pop-sub{color:var(--accent2);font-weight:600;font-size:.84rem;margin-top:2px}
+.link-pop-text{margin:7px 0 0;color:var(--muted)}
+
 .relations{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;clear:both}
 .rel{
   flex:1 1 160px;display:flex;flex-direction:column;gap:3px;
@@ -691,7 +711,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   body{background:#fff;color:#000;font-size:12pt}
   /* Chrome, not content. */
   .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
-  .relations,.searchbar,.lightbox,.ref-pop{display:none!important}
+  .relations,.searchbar,.lightbox,.ref-pop,.link-pop{display:none!important}
   .wrap{max-width:none;padding:0}
   .art-layout{display:block}
   article.art{box-shadow:none;border:0;padding:0;max-width:none}

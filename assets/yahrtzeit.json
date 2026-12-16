@@ -632,6 +632,11 @@
    "id": "yehuda-tzvi-rozdol",
    "name": "רבי יהודה צבי מרוזדול",
    "dateH": "א׳ חשון תרמ״ו"
+  },
+  {
+   "id": "yisrael-shapira-bluzhov",
+   "name": "רבי ישראל שפירא מבלאז׳וב",
+   "dateH": "א׳ חשון תש״נ"
   }
  ],
  "Cheshvan-2": [
@@ -3568,7 +3573,7 @@
   {
    "id": "yehoshua-blazowa",
    "name": "רבי יהושע שפירא מבלאז׳וב",
-   "dateH": "י״ב אדר א׳ תרע״ב"
+   "dateH": "י״ב אדר א׳ תרצ״ב"
   }
  ],
  "Adar I-13": [
@@ -3803,6 +3808,11 @@
    "id": "yosef-masarany",
    "name": "רבי יוסף מסארני",
    "dateH": "ה׳ ניסן תר״פ"
+  },
+  {
+   "id": "tzvi-elimelech-blazowa",
+   "name": "רבי צבי אלימלך שפירא מבלאז׳וב",
+   "dateH": "ה׳ ניסן תרפ״ד"
   },
   {
    "id": "shneur-zalman-ladyer-lublin",
