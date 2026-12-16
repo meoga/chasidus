@@ -80,7 +80,7 @@
  "Tishrei-6": [
   {
    "id": "aryeh-leib-shpola",
-   "name": "רבי אריה לייבוש, הסבא משפולה",
+   "name": "הרה״ק רבי אריה לייב, הסבא משפאלי זי״ע",
    "dateH": "ו׳ תשרי תקע״ב"
   },
   {
@@ -506,6 +506,11 @@
   }
  ],
  "Tishrei-25": [
+  {
+   "id": "chatam-sofer",
+   "name": "החתם סופר",
+   "dateH": "כ״ה תשרי ת״ר"
+  },
   {
    "id": "binyamin-mazalavzytaz",
    "name": "רבי בנימין מזאלוזיץ",
@@ -3340,6 +3345,11 @@
  ],
  "Adar-20": [
   {
+   "id": "bach-yoel-sirkis",
+   "name": "הב״ח, רבי יואל סירקיס",
+   "dateH": "כ׳ אדר ת׳"
+  },
+  {
    "id": "yelakb-david-vysahygarad",
    "name": "רבי יעלקב דוד וישיגראד",
    "dateH": "כ׳ אדר תרב״ג"
@@ -3568,6 +3578,13 @@
    "dateH": "י״ג אדר א׳ תש״ג"
   }
  ],
+ "Adar I-15": [
+  {
+   "id": "yaakov-koppel-likov",
+   "name": "רבי יעקב קופל מליקוב",
+   "dateH": "ט״ו אדר א׳ תקכ״ט"
+  }
+ ],
  "Adar I-21": [
   {
    "id": "aryeh-leibush-grobov",
@@ -3658,6 +3675,13 @@
    "id": "naftali-sofer-petashy-ganydararap",
    "name": "רבי נפתלי סופר פעטשי-גנידרארף",
    "dateH": "ט״ו אדר ב׳ תרנ״ט"
+  }
+ ],
+ "Adar II-17": [
+  {
+   "id": "shimon-sofer-krakow",
+   "name": "רבי שמעון סופר מקראקא",
+   "dateH": "י״ז אדר ב׳ תרמ״ג"
   }
  ],
  "Adar II-18": [
@@ -4627,6 +4651,13 @@
    "dateH": "י״ט אייר תרע״ו"
   }
  ],
+ "Iyar-20": [
+  {
+   "id": "mordechai-tversky-chernobyl",
+   "name": "רבי מרדכי טברסקי מצ׳רנוביל",
+   "dateH": "כ׳ אייר תקצ״ז"
+  }
+ ],
  "Iyar-21": [
   {
    "id": "yaakov-yosef-kalbutsk",
@@ -5530,6 +5561,11 @@
   }
  ],
  "Tammuz-4": [
+  {
+   "id": "pinchas-horowitz-haflaa",
+   "name": "הרה״ק רבי פנחס הלוי הורוויץ זי״ע, בעל ההפלאה",
+   "dateH": "ד׳ תמוז תקס״ה"
+  },
   {
    "id": "avraham-yitzchak-mattasahvabm",
    "name": "רבי אברהם יצחק מטטאשובם",
