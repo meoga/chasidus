@@ -1505,6 +1505,11 @@
    "dateH": "י״ט כסלו תקל״ג"
   },
   {
+   "id": "alkvr-rokeach-vmelva",
+   "name": "רבי אלעזר רוקח מבעלזא",
+   "dateH": "י״ט כסלו תרמ״ב"
+  },
+  {
    "id": "menachem-nachum-tversky-tolna",
    "name": "רבי מנחם נחום טברסקי מטולנא",
    "dateH": "י״ט כסלו תרע״ו"
@@ -1533,12 +1538,12 @@
   },
   {
    "id": "chaim-moshe-sahbarsahky-marhamtatvarybakh",
-   "name": "רבי חיים משה שברשקי מרהמטטוריבקה",
+   "name": "רבי חיים משה טברסקי מהורניסטייפול",
    "dateH": "כ׳ כסלו תרצ״ד"
   },
   {
    "id": "rabyyvahrann-sahbartaky-marhamtatrybakh",
-   "name": "רבייוהרנן שברטקי מרהמטטריבקה",
+   "name": "רבי יוחנן טברסקי מרחמסטריווקא־ירושלים",
    "dateH": "כ׳ כסלו תשמ״ב"
   }
  ],
@@ -2097,6 +2102,11 @@
    "id": "yitzchak-eizik-friedman-bayam-vanyredahaz",
    "name": "רבי יצחק אייזיק פרידמן באיאם ונירעדהאז",
    "dateH": "י״ט טבת תרני״ד"
+  },
+  {
+   "id": "mendel-meir-sokolov-kotzk",
+   "name": "רבי מנדל מאיר מורגנשטרן מסוקולוב־קוצק",
+   "dateH": "י״ט טבת תשע״ד"
   },
   {
    "id": "shlomo-zalman-frankel-debica",
@@ -2934,7 +2944,7 @@
   },
   {
    "id": "magramb-gahvam-sahbartaky-marhamytatrybakh",
-   "name": "רבי מגרםב גהום שברטקי מרהמיטטריבקה",
+   "name": "רבי מנחם נחום טברסקי מרחמסטריווקא",
    "dateH": "כ״ח שבט תרצ״ו"
   },
   {
@@ -3468,6 +3478,11 @@
    "dateH": "כ״ד אדר תשמ״ג"
   },
   {
+   "id": "yechiel-meir-kotzk",
+   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק־לומאז׳",
+   "dateH": "כ״ד אדר תשל״ד"
+  },
+  {
    "id": "yitzchak-olesko",
    "name": "רבי יצחק מאלעסק",
    "dateH": "כ״ד אדר תרס״ד"
@@ -3784,8 +3799,8 @@
   },
   {
    "id": "yochanan-rachmastrivka",
-   "name": "רבי יוחנן טברסקי מרחמסטריבקה",
-   "dateH": "ד׳ ניסן תרג״ה"
+   "name": "רבי יוחנן טברסקי מרחמסטריווקא",
+   "dateH": "ד׳ ניסן תרנ״ה"
   },
   {
    "id": "yitzchak-vavratzabragr-borsha",
@@ -4535,7 +4550,7 @@
   },
   {
    "id": "ylakb-yosef-tversky-mastanysalab",
-   "name": "רבי ילקב יוסף טברסקי מסטאניסלאב",
+   "name": "רבי יעקב יוסף טברסקי מסטניסלב",
    "dateH": "י״ג אייר תרצ״א"
   },
   {
@@ -4598,7 +4613,7 @@
   },
   {
    "id": "mordechai-marhamtatrybakh",
-   "name": "רבי מרדכי מרהמטטריבקה",
+   "name": "רבי מרדכי טברסקי מרחמסטריווקא",
    "dateH": "י״ז אייר תר״פ"
   },
   {
@@ -4613,7 +4628,7 @@
   },
   {
    "id": "panhat-tversky-mavastylah",
-   "name": "רבי פנהט טברסקי מאוסטילה",
+   "name": "רבי פנחס טברסקי מאוסטילה",
    "dateH": "י״ז אייר תש״ג"
   }
  ],
@@ -4761,7 +4776,7 @@
   },
   {
    "id": "marrakpy-yosef-sahbarsahky-mavzalatapvalh",
-   "name": "רבי מררכפי יוסף שברשקי מוזלאטפולה",
+   "name": "רבי מרדכי יוסף טברסקי מזלטיפולי",
    "dateH": "כ״ו אייר תרפ״ט"
   },
   {
@@ -4876,7 +4891,7 @@
  "Sivan-2": [
   {
    "id": "vam-tversky-marhamsatrybakh",
-   "name": "רבי ואם טברסקי מרהמסטריבקה",
+   "name": "רבי זאב טברסקי מרחמסטריווקא",
    "dateH": "ב׳ סיון תרצ״ז"
   },
   {
@@ -5733,6 +5748,11 @@
  ],
  "Tammuz-13": [
   {
+   "id": "david-rachmastrivka-jerusalem",
+   "name": "רבי דוד טברסקי מרחמסטריווקא־ירושלים",
+   "dateH": "י״ג תמוז תש״י"
+  },
+  {
    "id": "david-mkryptsh",
    "name": "רבי דוד מקריפטש",
    "dateH": "י״ג תמוז תקפ״ר"
@@ -6532,7 +6552,7 @@
   },
   {
    "id": "yechiel-meir-kotzk",
-   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק",
+   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק־לומאז׳",
    "dateH": "כ״ד אב תשכ״ב"
   }
  ],
@@ -6580,7 +6600,7 @@
  "Av-29": [
   {
    "id": "avraham-dam-varby-david-tversky-marhamsatrybakh",
-   "name": "רבי אברהם דם ורבי דוד טברסקי מרהמסטריבקה",
+   "name": "רבי אברהם דוב טברסקי מרחמסטריווקא",
    "dateH": "כ״ט אב תש״ה"
   },
   {

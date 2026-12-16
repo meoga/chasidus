@@ -1,41 +1,17 @@
 /* In-site suggest-an-edit dialog (2026-12-06, Motti).
-   The floating button used to open the Google Form in a new tab. Now it
-   opens this dialog on the page and submits to the SAME Google Form
-   behind the scenes (a hidden-iframe POST to formResponse), so the reader
-   never leaves the site and the answers keep landing in the same form.
-   If this script fails to load, the button is still a plain link to the
-   form, so nothing breaks.
-   FIX 2026-12-06 (first): formResponse needs DECIMAL entry IDs
-   (entry.152223318 etc.), not the hex IDs the prefilled link uses
-   (entry.0912be56) — with hex IDs Google returns HTTP 400 and records
-   nothing, while the iframe still fires its load event, so the dialog
-   showed a false thank-you. The POST also needs the form's hidden fields
-   (fbzx etc.) — verified by curl + the Forms API: a decimal-IDs +
-   hidden-fields POST records (200), hex-IDs POSTs return 400.
-   FIX 2026-12-06 (second): the form itself changed — the "מה סוג התיקון?"
-   question was DELETED and a "מקורות" paragraph question was added, and
-   the email description now encourages leaving an address. The type
-   radios, their validation and the type _sentinel are gone from this
-   dialog; a sources textarea posts the new question.
-   CAREFUL — the viewform page shows TWO numbers per question: the outer
-   one in data-params (page 1141961480, details 1410617068, name 717663274,
-   email 1049775701, sources 1177966702) and an inner one. formResponse
-   wants the INNER ones — the outer numbers 400. Verified by curl:
-   outer IDs = HTTP 400; inner IDs = HTTP 200. The inner IDs are the
-   Dec 6 ones for the four old questions (unchanged by the edit), and
-   734731747 for the new sources question.
-   The fbzx token rotated with the edit: -1282067561032968000.
-   If the form is ever edited again and submissions stop landing,
-   re-check the INNER IDs and fbzx on the viewform page the same way. */
+   The floating button opens this dialog on the page. Since 2026-12-16
+   submissions POST to Web3Forms, which emails them to
+   meoreigalicia@gmail.com. Before that they went to a Google Form behind
+   the scenes (hidden-iframe formResponse POST); the button's href still
+   points at that form, so if this script fails to load the reader lands
+   on the Google Form and nothing breaks.
+   The Web3Forms access key is public by design — it sits in the page
+   source of every form that uses the service. The thanks message shows
+   only after Web3Forms confirms success; on failure the reader sees an
+   error and can retry (no false thank-you). */
 (function () {
-  var FORM_ID = "1FAIpQLSdZKlPkS8Y_Ke6xv8JYBajGoeW2xQgv-evgC43J_W0_IikjOg";
-  var SUBMIT_URL = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
-  var FBZX = "-1282067561032968000";
-  /* DECIMAL entry IDs — formResponse rejects the hex IDs, and also
-     rejects the OUTER numbers in the viewform data-params (see header).
-     These are the INNER (stable) IDs. */
-  var E = { page: "152223318", details: "1272905516",
-            name: "1112051421", email: "877516538", sources: "734731747" };
+  var ACCESS_KEY = "5a19f8cd-d9e2-4299-87b1-22a0ea8f0b0c";
+  var SUBMIT_URL = "https://api.web3forms.com/submit";
   var T = {
     he: { title: "הצע תיקון", page: "דף",
           details: "מה לא נכון או מה להוסיף?", detailsPh: "כתבו כאן…",
@@ -43,8 +19,9 @@
           sourcesPh: "ספר, מאמר, אתר, עמוד…",
           name: "שם (לא חובה)", email: "דוא״ל (לא חובה)",
           emailHint: "מומלץ להשאיר כתובת דוא״ל — כדי שנוכל לשאול שאלה אם צריך, ולעדכן אתכם כשהתיקון יעלה לאוויר. לא חובה, והכתובת לא תפורסם.",
-          send: "שליחה", close: "סגירה",
+          send: "שליחה", sending: "שולח…", close: "סגירה",
           writeDetails: "כתבו מה לא נכון או מה להוסיף",
+          sendFailed: "השליחה נכשלה. נסו שוב בעוד רגע.",
           thanks: "תודה! ההצעה נשלחה.", thanksSub: "נבדוק אותה בהקדם." },
     en: { title: "Suggest an edit", page: "Page",
           details: "What is wrong or what should be added?", detailsPh: "Write here…",
@@ -52,8 +29,9 @@
           sourcesPh: "Book, article, website, page…",
           name: "Name (optional)", email: "Email (optional)",
           emailHint: "Leaving an email address is recommended — so we can ask a question if needed, and let you know when the fix goes live. Not required, and the address will not be published.",
-          send: "Send", close: "Close",
+          send: "Send", sending: "Sending…", close: "Close",
           writeDetails: "Write what is wrong or what should be added",
+          sendFailed: "Sending failed. Please try again in a moment.",
           thanks: "Thank you! Your suggestion was sent.",
           thanksSub: "We will check it soon." }
   };
@@ -100,6 +78,7 @@
       "#suggest-dialog .sg-actions{display:flex;gap:10px;margin-top:18px}",
       "#suggest-dialog .sg-send{background:var(--accent);color:#fff;border:0;border-radius:var(--r-md);",
       " padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}",
+      "#suggest-dialog .sg-send:disabled{opacity:.6;cursor:wait}",
       "html[data-theme=\"dark\"] #suggest-dialog .sg-send{color:#10160f}",
       "#suggest-dialog .sg-closebtn{background:var(--soft);color:var(--ink);border:1px solid var(--line);",
       " border-radius:var(--r-md);padding:10px 16px;font:inherit;cursor:pointer}",
@@ -152,6 +131,9 @@
     form.appendChild(email);
     form.appendChild(el("p", "sg-hint", t.emailHint));
 
+    var errSend = el("p", "sg-err", t.sendFailed);
+    form.appendChild(errSend);
+
     var actions = el("div", "sg-actions", null);
     var send = el("button", "sg-send", t.send);
     send.type = "submit";
@@ -174,18 +156,6 @@
     overlay.appendChild(dlg);
     document.body.appendChild(overlay);
 
-    var iframe = document.createElement("iframe");
-    iframe.name = "suggest-hidden";
-    iframe.style.display = "none";
-    document.body.appendChild(iframe);
-    var submitted = false;
-    iframe.addEventListener("load", function () {
-      if (!submitted) return;
-      submitted = false;
-      form.style.display = "none";
-      thanks.style.display = "block";
-    });
-
     function open() { overlay.classList.add("open"); details.focus(); }
     function close() { overlay.classList.remove("open"); }
     btn.addEventListener("click", function (ev) { ev.preventDefault(); open(); });
@@ -199,37 +169,41 @@
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var bad = false;
       errDet.style.display = details.value.trim() ? "none" : "block";
-      if (!details.value.trim()) bad = true;
-      if (bad) return;
-      var gf = document.createElement("form");
-      gf.method = "POST"; gf.action = SUBMIT_URL; gf.target = "suggest-hidden";
-      function add(entry, val) {
-        var inp = document.createElement("input");
-        inp.type = "hidden"; inp.name = "entry." + entry; inp.value = val;
-        gf.appendChild(inp);
-      }
-      function addRaw(name, val) {
-        var inp = document.createElement("input");
-        inp.type = "hidden"; inp.name = name; inp.value = val;
-        gf.appendChild(inp);
-      }
-      add(E.page, pageUrl);
-      add(E.details, details.value.trim());
-      add(E.name, name.value.trim());
-      add(E.email, email.value.trim());
-      add(E.sources, sources.value.trim());
-      /* Hidden fields the real form sends — without them Google 400s. */
-      addRaw("fvv", "1");
-      addRaw("partialResponse", "[null,null,\"" + FBZX + "\"]");
-      addRaw("pageHistory", "0");
-      addRaw("fbzx", FBZX);
-      addRaw("submissionTimestamp", "-1");
-      document.body.appendChild(gf);
-      submitted = true;
-      gf.submit();
-      document.body.removeChild(gf);
+      if (!details.value.trim()) return;
+      errSend.style.display = "none";
+      send.disabled = true;
+      send.textContent = t.sending;
+      var payload = {
+        access_key: ACCESS_KEY,
+        subject: "הצע תיקון: " + pageUrl,
+        from_name: name.value.trim() || "אנציקלופדיה חסידית",
+        "דף": pageUrl,
+        "פרטי התיקון": details.value.trim(),
+        "מקורות": sources.value.trim(),
+        "שם": name.value.trim(),
+        "דוא״ל": email.value.trim()
+      };
+      if (email.value.trim()) payload.replyto = email.value.trim();
+      fetch(SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json",
+                   "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.success) {
+            form.style.display = "none";
+            thanks.style.display = "block";
+          } else {
+            throw new Error("web3forms rejected the submission");
+          }
+        })
+        .catch(function () {
+          send.disabled = false;
+          send.textContent = t.send;
+          errSend.style.display = "block";
+        });
     });
   }
 
