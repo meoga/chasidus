@@ -21,6 +21,7 @@
           emailHint: "מומלץ להשאיר כתובת דוא״ל — כדי שנוכל לשאול שאלה אם צריך, ולעדכן אתכם כשהתיקון יעלה לאוויר. לא חובה, והכתובת לא תפורסם.",
           send: "שליחה", sending: "שולח…", close: "סגירה",
           writeDetails: "כתבו מה לא נכון או מה להוסיף",
+          badEmail: "כתובת הדוא״ל אינה שלמה — בדקו אותה, או השאירו את השדה ריק.",
           sendFailed: "השליחה נכשלה. נסו שוב בעוד רגע.",
           thanks: "תודה! ההצעה נשלחה.", thanksSub: "נבדוק אותה בהקדם." },
     en: { title: "Suggest an edit", page: "Page",
@@ -31,6 +32,7 @@
           emailHint: "Leaving an email address is recommended — so we can ask a question if needed, and let you know when the fix goes live. Not required, and the address will not be published.",
           send: "Send", sending: "Sending…", close: "Close",
           writeDetails: "Write what is wrong or what should be added",
+          badEmail: "That email address looks incomplete — check it, or leave the field empty.",
           sendFailed: "Sending failed. Please try again in a moment.",
           thanks: "Thank you! Your suggestion was sent.",
           thanksSub: "We will check it soon." }
@@ -130,6 +132,8 @@
     email.type = "email"; email.name = "sg-email";
     form.appendChild(email);
     form.appendChild(el("p", "sg-hint", t.emailHint));
+    var errEmail = el("p", "sg-err", t.badEmail);
+    form.appendChild(errEmail);
 
     var errSend = el("p", "sg-err", t.sendFailed);
     form.appendChild(errSend);
@@ -171,6 +175,10 @@
       ev.preventDefault();
       errDet.style.display = details.value.trim() ? "none" : "block";
       if (!details.value.trim()) return;
+      var em = email.value.trim();
+      var emailOk = !em || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+      errEmail.style.display = emailOk ? "none" : "block";
+      if (!emailOk) { email.focus(); return; }
       errSend.style.display = "none";
       send.disabled = true;
       send.textContent = t.sending;
