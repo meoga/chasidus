@@ -1810,11 +1810,6 @@
    "dateH": "ו׳ טבת תרע״ג"
   },
   {
-   "id": "menachem-mendel-kotzk-yitzchak-meir-ger",
-   "name": "רבי מנחם מנדל מקוצק רבי יצחק מאיר מגור",
-   "dateH": "ו׳ טבת תרל״ז"
-  },
-  {
    "id": "mordechai-yosef-izbitza",
    "name": "רבי מרדכי יוסף ליינר מאיז׳ביצא",
    "dateH": "ו׳ טבת תרי״ד"
@@ -1823,6 +1818,11 @@
    "id": "tzvi-yehuda-biala",
    "name": "רבי צבי יהודה רבינוביץ מביאלה־פשיסחא",
    "dateH": "ו׳ טבת תשס״ד"
+  },
+  {
+   "id": "shalom-avi-hakohen-zgierz",
+   "name": "רבי שלום אבי הכהן מזגערש",
+   "dateH": "ו׳ טבת תרל״ז"
   }
  ],
  "Tevet-7": [
@@ -2829,11 +2829,6 @@
    "id": "yehuda-leib-eiger-lublin",
    "name": "רבי יהודה לייב איגר מלובלין",
    "dateH": "כ״ב שבט תרמ״ח"
-  },
-  {
-   "id": "mancahham-mendel-kotzk",
-   "name": "רבי מנחהם מנדל מקוצק",
-   "dateH": "כ״ב שבט תרי״ט"
   },
   {
    "id": "menachem-mendel-kotzk",
