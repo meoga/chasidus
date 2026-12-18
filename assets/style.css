@@ -776,3 +776,26 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 .tnode.unedited{opacity:.65}
 .tnode.unedited b a{color:var(--muted)}
 .tnode.root.unedited{background:var(--muted)}
+
+/* Print options popover (Motti, 2026-12-17) */
+.print-pop{position:absolute;z-index:1200;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;min-width:190px}
+.print-pop-row{display:flex;align-items:center;gap:6px;cursor:pointer}
+.print-pop-go{margin-top:4px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent2,#888);background:var(--accent2,#555);color:#fff;cursor:pointer;font:inherit}
+@media print{
+  .print-pop{display:none!important}
+  body.print-no-notes .notes:not(.bibliography){display:none!important}
+  body.print-no-notes sup.fn{display:none!important}
+  body.print-no-biblio .notes.bibliography{display:none!important}
+  body.print-no-images article.art figure,body.print-no-images article.art img{display:none!important}
+  /* True footnotes (Motti, 2026-12-17): notes float to page bottom.
+     float:footnote is supported by WeasyPrint/Prince; Chrome/Firefox
+     print ignore it — JS only restructures when CSS.supports says the
+     engine understands float:footnote, else endnotes print as usual. */
+  body.print-footnotes .notes:not(.bibliography){display:none!important}
+  body.print-footnotes sup.fn{display:none!important}
+  body.print-footnotes .fn-foot{display:inline;float:footnote;font-size:8.5pt;line-height:1.4;text-align:justify}
+  body.print-footnotes .fn-foot::footnote-call{content:counter(footnote);font-size:70%;vertical-align:super;line-height:none}
+  body.print-footnotes .fn-foot::footnote-marker{content:counter(footnote) ". "}
+  @page{@footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}}
+}
+.fn-foot{display:none}

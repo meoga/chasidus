@@ -171,20 +171,102 @@ if(document.readyState === 'loading'){
   initDirEnhancements();
 }
 
-/* --- print / PDF (Motti, 2026-12-17): label hints Save-as-PDF works
-   from the print dialog; footer gains the print date. --- */
+/* --- print / PDF options (Motti, 2026-12-17): clicking הדפס / PDF
+   opens a small popover — notes / selected bibliography / images,
+   defaults on, remembered in localStorage — then Print applies body
+   classes the @media print rules honor. Footer gains the print date. --- */
 (function printPdf(){
   var btn = document.querySelector('.print-btn');
   var en = (document.documentElement.lang || '').indexOf('en') === 0;
-  if(btn){
-    btn.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
-    btn.title = en ? 'Print, or save as PDF from the print dialog'
-                   : 'הדפסה, או שמירה כ־PDF מתוך חלון ההדפסה';
-  }
   var foot = document.querySelector('.print-footer');
   if(foot){
     var d = new Date().toLocaleDateString(en ? 'en-GB' : 'he-IL');
     foot.textContent += en ? ' · Printed ' + d : ' · הודפס ' + d;
   }
+  if(!btn) return;
+  btn.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
+  btn.title = en ? 'Print options, or save as PDF from the print dialog'
+                 : 'אפשרויות הדפסה, או שמירה כ־PDF מתוך חלון ההדפסה';
+  btn.removeAttribute('onclick');
+  var KEY = 'chs-print-opts';
+  var opts = {notes:true, biblio:true, images:true, footnotes:true};
+  try{
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    for(var k in opts) if(typeof saved[k] === 'boolean') opts[k] = saved[k];
+  }catch(e){}
+  var pop = null;
+  var footBuilt = false;
+  function buildFootnotes(){
+    if(footBuilt) return; footBuilt = true;
+    document.querySelectorAll('sup.fn a[href^="#note-"]').forEach(function(a){
+      var li = document.getElementById(a.getAttribute('href').slice(1));
+      var sup = a.closest('sup.fn');
+      if(!li || !sup) return;
+      var span = document.createElement('span');
+      span.className = 'fn-foot';
+      var clone = li.cloneNode(true);
+      clone.querySelectorAll('.backref').forEach(function(b){ b.remove(); });
+      span.innerHTML = clone.innerHTML;
+      sup.parentNode.insertBefore(span, sup.nextSibling);
+    });
+  }
+  function apply(){
+    if(opts.footnotes && opts.notes &&
+       window.CSS && CSS.supports && CSS.supports('float', 'footnote')){
+      buildFootnotes();
+    } else if(opts.footnotes){
+      /* Engine cannot float footnotes: keep endnotes, no broken layout. */
+      opts.footnotes = false;
+    }
+    document.body.classList.toggle('print-no-notes', !opts.notes);
+    document.body.classList.toggle('print-no-biblio', !opts.biblio);
+    document.body.classList.toggle('print-no-images', !opts.images);
+    document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
+    try{ localStorage.setItem(KEY, JSON.stringify(opts)); }catch(e){}
+  }
+  function close(){
+    if(pop){ pop.remove(); pop = null;
+      document.removeEventListener('click', outside, true);
+      document.removeEventListener('keydown', escKey, true); }
+  }
+  function outside(e){ if(pop && !pop.contains(e.target) && e.target !== btn) close(); }
+  function escKey(e){ if(e.key === 'Escape') close(); }
+  btn.addEventListener('click', function(){
+    if(pop){ close(); return; }
+    pop = document.createElement('div');
+    pop.className = 'print-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', en ? 'Print options' : 'אפשרויות הדפסה');
+    var rows = [
+      ['notes',  en ? 'Notes' : 'הערות'],
+      ['biblio', en ? 'Selected bibliography' : 'מקורות נבחרים'],
+      ['images', en ? 'Images' : 'תמונות'],
+      ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד']
+    ];
+    rows.forEach(function(r){
+      var lab = document.createElement('label');
+      lab.className = 'print-pop-row';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = opts[r[0]];
+      cb.addEventListener('change', function(){ opts[r[0]] = cb.checked; apply(); });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(' ' + r[1]));
+      pop.appendChild(lab);
+    });
+    var go = document.createElement('button');
+    go.type = 'button'; go.className = 'print-pop-go';
+    go.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
+    go.addEventListener('click', function(){ apply(); close(); window.print(); });
+    pop.appendChild(go);
+    document.body.appendChild(pop);
+    var r = btn.getBoundingClientRect();
+    pop.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    if(en){ pop.style.left = Math.max(8, r.left + window.scrollX) + 'px'; }
+    else{ pop.style.left = Math.max(8, r.right + window.scrollX - pop.offsetWidth) + 'px'; }
+    document.addEventListener('click', outside, true);
+    document.addEventListener('keydown', escKey, true);
+    go.focus();
+  });
+  apply();
 })();
 })();
