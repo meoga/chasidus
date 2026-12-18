@@ -93,6 +93,7 @@ document.addEventListener('click', function(e){
 
 /* --- contents sidebar: highlight the section currently in view --- */
 var toc = document.querySelector('.toc');
+if(toc && window.innerWidth <= 900){ toc.removeAttribute('open'); }
 if(toc && 'IntersectionObserver' in window){
   var links = {};
   toc.querySelectorAll('a[href^="#sec-"]').forEach(function(a){

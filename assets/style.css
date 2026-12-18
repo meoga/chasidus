@@ -460,7 +460,9 @@ article.art figure figcaption{text-align:center}
   background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);
   padding:16px;box-shadow:var(--shadow-sm);
 }
-.toc-title{font-weight:800;font-size:.8rem;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
+.toc-title{font-weight:800;font-size:.8rem;color:var(--muted);margin:0 0 10px;letter-spacing:.03em;cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc:not([open]) .toc-title{margin-bottom:0}
 .toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
 .toc a{
   display:block;padding:6px 10px;border-radius:8px;color:var(--muted);
@@ -475,6 +477,7 @@ article.art figure figcaption{text-align:center}
 @media(max-width:900px){
   .art-layout{grid-template-columns:1fr}
   .toc{display:none}
+  details.toc{display:block;position:static;max-height:none}
 }
 
 /* ---------- picture lightbox ---------- */
