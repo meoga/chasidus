@@ -734,3 +734,14 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
     border-top:1px solid #999;padding-top:8px;margin-top:24px;
   }
 }
+
+/* Edited-first (2026-12-17, Motti): unedited entries muted + tagged in
+   lists/search/trees; edited entries stand out. */
+.unedited-tag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;background:var(--bg)}
+.rrow.unedited,.townrow.unedited,.dyn.unedited{opacity:.62}
+.rrow.unedited .nm,.townrow.unedited b,.dyn.unedited h3 a{color:var(--muted)}
+.rrow.edited{border-inline-start:4px solid var(--accent2)}
+.chip.unedited{opacity:.6;color:var(--muted)}
+.tnode.unedited{opacity:.65}
+.tnode.unedited b a{color:var(--muted)}
+.tnode.root.unedited{background:var(--muted)}

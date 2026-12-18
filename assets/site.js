@@ -98,7 +98,7 @@ function initHome(){
         if(!has30) keys.push(h.m + '-30');
       }
       var names = [];
-      keys.forEach(function(k){ (idx[k] || []).forEach(function(e){ names.push(e); }); });
+      keys.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p) names.push(e); }); });
       if(names.length){
         yz.innerHTML = head + '<ul class="yz-list">' + names.map(function(e){
           return '<li><a href="rebbe/' + e.id + '.html">' + e.name + '</a>' +
@@ -106,7 +106,7 @@ function initHome(){
         }).join('') + '</ul>';
       } else {
         var found = null;
-        for(var i = 1; i <= 7 && !found; i++){
+        for(var i = 1; i <= 60 && !found; i++){
           var d2 = new Date(today.getTime() + i*86400000);
           var iso2 = d2.getFullYear() + '-' + String(d2.getMonth()+1).padStart(2,'0') + '-' + String(d2.getDate()).padStart(2,'0');
           var h2 = heb[iso2];
@@ -114,9 +114,10 @@ function initHome(){
           var k2 = [h2.m + '-' + h2.d];
           if(h2.m === 'Adar II') k2.push('Adar-' + h2.d);
           var list = [];
-          k2.forEach(function(k){ (idx[k] || []).forEach(function(e){ list.push(e); }); });
+          k2.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p) list.push(e); }); });
           if(list.length) found = {h: h2, list: list};
         }
+        if(!found && yzCard){ yzCard.style.display = 'none'; return; }
         var html = head + '<p>' + T('js_yz_none') + '</p>';
         if(found){
           html += '<p>' + T('js_yz_next') + ' ' + found.h.dh + (LG() === 'he' ? ' ב' : ' ') + found.h.mh + ' — ' +
@@ -129,7 +130,7 @@ function initHome(){
   var rb = document.getElementById('randomRebbe');
   if(rb){
     fetch('search.json').then(function(r){ return r.json(); }).then(function(ix){
-      var rs = ix.filter(function(e){ return e.k === 'אדמו״ר'; });
+      var rs = ix.filter(function(e){ return e.k === 'אדמו״ר' && e.p; });
       if(!rs.length) return;
       rb.addEventListener('click', function(ev){
         ev.preventDefault();

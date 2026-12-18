@@ -1,5 +1,5 @@
 (function(){
-var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←'};
+var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←', 'js_unedited':'טרם עבר הגהה'};
 function T(k){ return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
 function LG(){ return (typeof window.chsLang === 'function') ? window.chsLang() : 'he'; }
 function getQ(){ var m = location.search.match(/[?&]q=([^&]*)/); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
@@ -50,9 +50,18 @@ function render(q, idx){
     }
     return sc + Math.max(0, 24 - title.length) / 10;
   }
-  var hits = idx.map(function(e){ return {e: e, s: score(e)}; })
+  // Edited-first (2026-12-17): edited exact > edited > unedited exact
+  // > unedited. Exact = full query phrase in the title. Unedited entries
+  // stay findable by exact name, below every edited hit.
+  var hits = idx.map(function(e){
+      return {e: e, s: score(e),
+              exact: norm(e.t).indexOf(nq) !== -1 ? 1 : 0};
+    })
     .filter(function(h){ return h.s > 0; })
-    .sort(function(a, b){ return b.s - a.s; })
+    .sort(function(a, b){
+      return ((b.e.p || 0) - (a.e.p || 0))
+          || (b.exact - a.exact) || (b.s - a.s);
+    })
     .map(function(h){ return h.e; });
   if(!hits.length){ box.innerHTML = '<p class="empty">' + T('js_search_none') + ' “' + esc(q) + '”.</p>'; return; }
 
@@ -81,8 +90,9 @@ function render(q, idx){
     tabsHtml +
     filtered.map(function(e){
       var kind = (LG() === 'en' && e.ke) ? e.ke : e.k;
-      return '<a class="rrow" href="' + e.u + '"><span><span class="nm">' + esc(e.t) +
-        '</span><br><span class="mt">' + esc(kind) + '</span></span><span class="go">' + T('js_search_open') + '</span></a>';
+      var tag = e.p ? '' : ' <span class="unedited-tag">' + T('js_unedited') + '</span>';
+      return '<a class="rrow ' + (e.p === 2 ? 'edited' : (e.p ? '' : 'unedited')) + '" href="' + e.u + '"><span><span class="nm">' + esc(e.t) +
+        '</span>' + tag + '<br><span class="mt">' + esc(kind) + '</span></span><span class="go">' + T('js_search_open') + '</span></a>';
     }).join('');
 }
 

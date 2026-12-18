@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meoga.github.io/chasidus/sitemap.xml
