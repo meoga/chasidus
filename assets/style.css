@@ -762,6 +762,13 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   /* Dynasty pages print whole: tree unclipped, member list compact. */
   .tree-scroll{overflow:visible}
   .rrow{padding:3px 0;border-bottom:none;break-inside:avoid}
+
+  /* Disciples (תלמידיו) in print: compact bulleted list, 3 columns,
+     not screen pill chips (Motti, 2026-12-17). */
+  .linkchips{display:block;columns:3;column-gap:28px;margin:8px 0}
+  .linkchips .chip{display:list-item;list-style:disc inside;
+    border:none;background:none;box-shadow:none;border-radius:0;
+    padding:1px 0;min-height:0;font-weight:600;break-inside:avoid}
   .print-footer{
     display:block;text-align:center;font-size:.8rem;color:#555;
     border-top:1px solid #999;padding-top:8px;margin-top:24px;

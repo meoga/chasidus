@@ -40,3 +40,9 @@
    collapses to ~9px and notes are clipped (Motti, 2026-12-17). */
 .fn-foot[data-footnote-marker]{
   display:list-item;list-style-position:inside;margin:0 0 4px;font-size:.9rem;line-height:1.5}
+
+/* Disciples in print: compact bulleted list, 3 columns. */
+.paged-root .linkchips{display:block;columns:3;column-gap:28px;margin:8px 0}
+.paged-root .linkchips .chip{display:list-item;list-style:disc inside;
+  border:none;background:none;box-shadow:none;border-radius:0;
+  padding:1px 0;min-height:0;font-weight:600;break-inside:avoid}
