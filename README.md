@@ -8,9 +8,9 @@ every town on a map — all linked to one another.
 ## What is here
 
 - **3,246 Rebbe pages** — biography, teachings, teachers, students, sources.
-  Pages that have not yet been proofread carry the note
-  "ערך זה טרם עבר הגהה — ייתכנו בו טעויות" (this entry has not yet been
-  proofread — it may contain errors). Rewritten entries are marked proofread.
+  Pages that have not yet been edited carry the note
+  "ערך זה טרם נערך — ייתכנו בו טעויות" (this entry has not yet been
+  edited — it may contain errors). Rewritten entries are marked edited.
 - **126 dynasties** — each with its family tree.
 - **1,091 towns** — where the Rebbes lived and taught, shown on a map
   with four eras: 1750, 1914, 1938, today.

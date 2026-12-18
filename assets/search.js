@@ -1,5 +1,5 @@
 (function(){
-var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←', 'js_unedited':'טרם עבר הגהה'};
+var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←', 'js_unedited':'טרם נערך'};
 function T(k){ return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
 function LG(){ return (typeof window.chsLang === 'function') ? window.chsLang() : 'he'; }
 function getQ(){ var m = location.search.match(/[?&]q=([^&]*)/); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }

@@ -7,7 +7,7 @@ function fill(d){
     el.setAttribute('data-n', d.count);
     el.textContent = window.chsT ? window.chsT('banner_count', {n: d.count})
       : (en ? d.count + ' entries fully edited'
-            : d.count + ' ערכים עברו הגהה');
+            : d.count + ' ערכים נערכו');
   });
   if(d.week > 0){
     document.querySelectorAll('[data-banner="weekwrap"]').forEach(function(el){
