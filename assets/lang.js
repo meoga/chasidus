@@ -40,6 +40,7 @@ if(document.readyState === 'loading'){
 function bindToggle(){
   var btn = document.getElementById('langToggle');
   if(!btn) return;
+
   btn.addEventListener('click', function(){
     var next = (lang() === 'he') ? 'en' : 'he';
     try { localStorage.setItem('chasidus-lang', next); } catch(e){}

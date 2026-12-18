@@ -212,13 +212,7 @@ if(document.readyState === 'loading'){
     });
   }
   function apply(){
-    if(opts.footnotes && opts.notes &&
-       window.CSS && CSS.supports && CSS.supports('float', 'footnote')){
-      buildFootnotes();
-    } else if(opts.footnotes){
-      /* Engine cannot float footnotes: keep endnotes, no broken layout. */
-      opts.footnotes = false;
-    }
+    if(opts.footnotes && opts.notes) buildFootnotes();
     document.body.classList.toggle('print-no-notes', !opts.notes);
     document.body.classList.toggle('print-no-biblio', !opts.biblio);
     document.body.classList.toggle('print-no-images', !opts.images);
@@ -232,6 +226,85 @@ if(document.readyState === 'loading'){
   }
   function outside(e){ if(pop && !pop.contains(e.target) && e.target !== btn) close(); }
   function escKey(e){ if(e.key === 'Escape') close(); }
+
+  /* Paged.js preview (Motti, 2026-12-17): true footnotes at page
+     bottom in the browser. Vendored MIT build, lazy-loaded only here.
+     RTL note: Paged.js pagination breaks under dir=rtl on <html>
+     (verified headless: 1 page), so the preview iframe shell is
+     dir=ltr and the article root carries dir=rtl. */
+  function assetBase(){
+    var s = document.querySelector('script[src*="assets/ui.js"]');
+    return s ? s.src.replace(/ui\.js.*$/, '') : 'assets/';
+  }
+  function pagedPreview(){
+    buildFootnotes();
+    var art = document.querySelector('article.art');
+    if(!art){ window.print(); return; }
+    var root = document.createElement('div');
+    root.className = 'paged-root print-footnotes' +
+      (opts.biblio ? '' : ' print-no-biblio') +
+      (opts.images ? '' : ' print-no-images');
+    root.setAttribute('dir', en ? 'ltr' : 'rtl');
+    root.appendChild(art.cloneNode(true));
+    var foot = document.querySelector('.print-footer');
+    if(foot) root.appendChild(foot.cloneNode(true));
+    var overlay = document.createElement('div');
+    overlay.className = 'paged-overlay';
+    var bar = document.createElement('div');
+    bar.className = 'paged-bar';
+    var printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = en ? 'Close' : 'סגירה';
+    var status = document.createElement('span');
+    status.textContent = en ? 'Preparing pages…' : 'מכין עמודים…';
+    bar.appendChild(printBtn); bar.appendChild(closeBtn); bar.appendChild(status);
+    var iframe = document.createElement('iframe');
+    iframe.className = 'paged-frame';
+    overlay.appendChild(bar); overlay.appendChild(iframe);
+    document.body.appendChild(overlay);
+    closeBtn.addEventListener('click', function(){ overlay.remove(); });
+    printBtn.addEventListener('click', function(){
+      iframe.contentWindow.focus(); iframe.contentWindow.print();
+    });
+    var doc = iframe.contentDocument;
+    doc.open();
+    doc.write('<!DOCTYPE html><html dir="ltr" lang="' + (en ? 'en' : 'he') +
+      '"><head><meta charset="utf-8"><style>' +
+      'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
+      '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}}' +
+      '</style></head><body></body></html>');
+    doc.close();
+    iframe.contentWindow.PagedConfig = {auto:false};
+    var base = assetBase();
+    var script = doc.createElement('script');
+    script.src = base + 'paged.polyfill.js';
+    script.onload = function(){
+      Promise.all([
+        fetch(base + 'style.css').then(function(r){ return r.text(); }),
+        fetch(base + 'print-paged.css').then(function(r){ return r.text(); })
+      ]).then(function(texts){
+        var mk = function(t){
+          return iframe.contentWindow.URL.createObjectURL(
+            new iframe.contentWindow.Blob([t], {type:'text/css'}));
+        };
+        var css = texts[0].replace(/@import[^;]+;/g, '');
+        var prev = new iframe.contentWindow.Paged.Previewer();
+        return prev.preview(root.outerHTML, [mk(css), mk(texts[1])], doc.body);
+      }).then(function(flow){
+        status.textContent = en ? flow.pages.length + ' pages'
+                                : flow.pages.length + ' עמודים';
+      }).catch(function(){
+        status.textContent = en ? 'Preview failed — printing endnotes instead'
+                                : 'התצוגה נכשלה — מדפיס הערות בסוף';
+        overlay.remove(); window.print();
+      });
+    };
+    script.onerror = function(){ overlay.remove(); window.print(); };
+    doc.head.appendChild(script);
+  }
   btn.addEventListener('click', function(){
     if(pop){ close(); return; }
     pop = document.createElement('div');
@@ -257,7 +330,11 @@ if(document.readyState === 'loading'){
     var go = document.createElement('button');
     go.type = 'button'; go.className = 'print-pop-go';
     go.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
-    go.addEventListener('click', function(){ apply(); close(); window.print(); });
+    go.addEventListener('click', function(){
+      apply(); close();
+      if(opts.footnotes && opts.notes){ pagedPreview(); }
+      else{ window.print(); }
+    });
     pop.appendChild(go);
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect();

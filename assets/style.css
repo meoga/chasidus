@@ -802,3 +802,8 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   @page{@footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}}
 }
 .fn-foot{display:none}
+.paged-overlay{position:fixed;inset:0;z-index:1300;background:#888;display:flex;flex-direction:column}
+.paged-bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--panel,#fff);color:var(--ink,#111);border-bottom:1px solid var(--line,#ccc)}
+.paged-bar button{padding:7px 14px;border-radius:8px;border:1px solid var(--accent2,#888);cursor:pointer;font:inherit}
+.paged-frame{flex:1;border:0;width:100%}
+@media print{.paged-overlay{display:none!important}}
