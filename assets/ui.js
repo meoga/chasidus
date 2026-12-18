@@ -292,7 +292,13 @@ if(document.readyState === 'loading'){
     var doc = iframe.contentDocument;
     doc.open();
     doc.write('<!DOCTYPE html><html dir="ltr" lang="' + (en ? 'en' : 'he') +
-      '"><head><meta charset="utf-8"><style>' +
+      '"><head><meta charset="utf-8">' +
+      /* Same fonts as the page itself; without these the preview fell
+         back to default fonts (Motti, 2026-12-17). */
+      '<link rel="preconnect" href="https://fonts.googleapis.com">' +
+      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+      '<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">' +
+      '<style>' +
       'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
       '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}}' +
       '</style></head><body></body></html>');
@@ -304,7 +310,9 @@ if(document.readyState === 'loading'){
     script.onload = function(){
       Promise.all([
         fetch(base + 'style.css').then(function(r){ return r.text(); }),
-        fetch(base + 'print-paged.css').then(function(r){ return r.text(); })
+        fetch(base + 'print-paged.css').then(function(r){ return r.text(); }),
+        /* Paginate with the real fonts loaded, not fallback metrics. */
+        doc.fonts ? doc.fonts.ready : Promise.resolve()
       ]).then(function(texts){
         var mk = function(t){
           return iframe.contentWindow.URL.createObjectURL(

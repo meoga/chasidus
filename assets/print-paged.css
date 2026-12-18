@@ -8,10 +8,10 @@
   @bottom-center{content:counter(page) " / " counter(pages);direction:ltr;font-size:9pt;color:#555;padding-top:4mm}
   @footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}
 }
-.paged-root{font-size:10.5pt;line-height:1.55;color:#000;background:#fff}
+.paged-root{font-size:12pt;color:#000;background:#fff}
 .paged-root article.art{box-shadow:none;border:0;padding:0;max-width:none}
 .paged-root article.art>h2:first-of-type{string-set:doctitle content(text)}
-.paged-root .art p{font-size:10.5pt;line-height:1.55;margin:0 0 8px;text-align:justify;hyphens:auto}
+.paged-root .art p{text-align:justify;hyphens:auto}
 .paged-root .art li{text-align:justify}
 .paged-root a{color:inherit;text-decoration:none}
 .paged-root .toc,.paged-root .relations,.paged-root .backbtn,.paged-root .crumbs{display:none!important}
@@ -21,9 +21,8 @@
 .paged-root .facts,.paged-root figure,.paged-root blockquote,.paged-root .unknown{break-inside:avoid}
 .paged-root .facts{border:1px solid #999;grid-template-columns:repeat(3,1fr);gap:6px}
 .paged-root .facts div{padding:6px 8px}
-.paged-root .facts dd{font-size:9.5pt}
 .paged-root .notes{margin-top:20px;padding-top:10px}
-.paged-root .notes ol,.paged-root .notes ul{font-size:8.5pt;line-height:1.4;color:#222}
+.paged-root .notes ol,.paged-root .notes ul{color:#222}
 .paged-root .notes li{padding:2px 0;border-bottom:none;text-align:justify}
 .paged-root .print-footer{display:block;text-align:center;font-size:.8rem;color:#555;border-top:1px solid #999;padding-top:8px;margin-top:24px}
 /* Toggles */
@@ -33,6 +32,11 @@
 .paged-root.print-no-images figure,.paged-root.print-no-images img{display:none!important}
 .paged-root.print-footnotes .notes:not(.bibliography){display:none!important}
 .paged-root.print-footnotes sup.fn{display:none!important}
-.paged-root.print-footnotes .fn-foot{display:inline;float:footnote;font-size:8.5pt;line-height:1.4;text-align:justify}
+.paged-root.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify}
 .paged-root.print-footnotes .fn-foot::footnote-call{content:counter(footnote);font-size:70%;vertical-align:super;line-height:none}
 .paged-root.print-footnotes .fn-foot::footnote-marker{content:counter(footnote) ". "}
+
+/* Footnote entries must be blocks in the footnote area, else the area
+   collapses to ~9px and notes are clipped (Motti, 2026-12-17). */
+.fn-foot[data-footnote-marker]{
+  display:list-item;list-style-position:inside;margin:0 0 4px;font-size:.9rem;line-height:1.5}

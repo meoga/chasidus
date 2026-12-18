@@ -728,10 +728,10 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
     }
   }
   article.art>h2:first-of-type{string-set:doctitle content(text)}
-  /* Smaller, print-friendly body (Motti, 2026-12-17), justified. */
-  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.55}
-  .art p{font-size:10.5pt;line-height:1.55;margin:0 0 8px;
-    text-align:justify;hyphens:auto}
+  /* Print body: pre-2026-12-17 typography restored at Motti's word
+     (12pt, screen line-height/margins); justified. */
+  body{background:#fff;color:#000;font-size:12pt}
+  .art p{text-align:justify;hyphens:auto}
   .art li{text-align:justify}
   /* Chrome, not content. */
   .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
@@ -750,20 +750,17 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   .facts,figure,blockquote,.burial,.unknown{break-inside:avoid;page-break-inside:avoid}
   .facts{border:1px solid #999;grid-template-columns:repeat(3,1fr);gap:6px}
   .facts div{padding:6px 8px}
-  .facts dd{font-size:9.5pt}
   .proof-note{border:1px solid #999}
   /* Compact references (Motti, 2026-12-17): tight spacing, no divider
      lines between notes or bibliography entries. */
   .notes{break-before:auto;margin-top:20px;padding-top:10px}
-  .notes ol,.notes ul{font-size:8.5pt;line-height:1.4;color:#222}
+  .notes ol,.notes ul{color:#222}
   .notes li{padding:2px 0;border-bottom:none;text-align:justify}
   .biblio{gap:0 24px}
   .biblio div{padding:4px 0;border-bottom:none}
-  .biblio p{font-size:8.5pt;line-height:1.4}
+
   /* Dynasty pages print whole: tree unclipped, member list compact. */
   .tree-scroll{overflow:visible}
-  .tree{font-size:9pt}
-  .rlist{font-size:9.5pt}
   .rrow{padding:3px 0;border-bottom:none;break-inside:avoid}
   .print-footer{
     display:block;text-align:center;font-size:.8rem;color:#555;
@@ -798,7 +795,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
      engine understands float:footnote, else endnotes print as usual. */
   body.print-footnotes .notes:not(.bibliography){display:none!important}
   body.print-footnotes sup.fn{display:none!important}
-  body.print-footnotes .fn-foot{display:inline;float:footnote;font-size:8.5pt;line-height:1.4;text-align:justify}
+  body.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify}
   body.print-footnotes .fn-foot::footnote-call{content:counter(footnote);font-size:70%;vertical-align:super;line-height:none}
   body.print-footnotes .fn-foot::footnote-marker{content:counter(footnote) ". "}
   @page{@footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}}
