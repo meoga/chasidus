@@ -92,6 +92,26 @@ document.addEventListener('click', function(e){
 });
 
 /* --- contents sidebar: highlight the section currently in view --- */
+/* Rebbe pages ship <nav class="toc">; unify with the topic/town
+   <details class="toc"> at runtime (Grokipedia-style Contents) so
+   narrow screens get a collapsible TOC instead of none at all. */
+var tocNav = document.querySelector('nav.toc');
+if(tocNav){
+  var det = document.createElement('details');
+  det.className = 'toc';
+  det.setAttribute('open', '');
+  if(tocNav.getAttribute('aria-label')){
+    det.setAttribute('aria-label', tocNav.getAttribute('aria-label'));
+  }
+  var tocTitle = tocNav.querySelector('.toc-title');
+  var sum = document.createElement('summary');
+  sum.className = 'toc-title';
+  sum.textContent = tocTitle ? tocTitle.textContent : 'תוכן';
+  det.appendChild(sum);
+  var tocList = tocNav.querySelector('ul');
+  if(tocList){ det.appendChild(tocList); }
+  tocNav.parentNode.replaceChild(det, tocNav);
+}
 var toc = document.querySelector('.toc');
 if(toc && window.innerWidth <= 900){ toc.removeAttribute('open'); }
 if(toc && 'IntersectionObserver' in window){

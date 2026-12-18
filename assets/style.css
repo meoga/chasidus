@@ -462,6 +462,8 @@ article.art figure figcaption{text-align:center}
 }
 .toc-title{font-weight:800;font-size:.8rem;color:var(--muted);margin:0 0 10px;letter-spacing:.03em;cursor:pointer;list-style:none}
 .toc summary::-webkit-details-marker{display:none}
+.toc summary.toc-title::after{content:"▾";float:inline-end;color:var(--muted)}
+details.toc:not([open]) summary.toc-title::after{content:"▸"}
 .toc:not([open]) .toc-title{margin-bottom:0}
 .toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
 .toc a{
