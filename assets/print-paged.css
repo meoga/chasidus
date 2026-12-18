@@ -30,6 +30,7 @@
 .paged-root.print-no-notes sup.fn{display:none!important}
 .paged-root.print-no-biblio .notes.bibliography{display:none!important}
 .paged-root.print-no-images figure,.paged-root.print-no-images img{display:none!important}
+.paged-root.print-no-facts .facts{display:none!important}
 .paged-root.print-footnotes .notes:not(.bibliography){display:none!important}
 .paged-root.print-footnotes sup.fn{display:none!important}
 .paged-root.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify}
@@ -40,6 +41,17 @@
    collapses to ~9px and notes are clipped (Motti, 2026-12-17). */
 .fn-foot[data-footnote-marker]{
   display:list-item;list-style-position:inside;margin:0 0 4px;font-size:.9rem;line-height:1.5}
+/* Hebrew footnotes right-aligned (Motti, 2026-12-17): Paged.js moves
+   notes into the page footnote area, outside the dir=rtl article root,
+   so they inherited the preview shell's dir=ltr and sat left-aligned.
+   The preview <html> carries lang, so key direction off that; English
+   pages keep LTR. */
+html:lang(he) .pagedjs_footnote_area,
+html:lang(he) .fn-foot[data-footnote-marker]{
+  direction:rtl;text-align:right}
+html:lang(en) .pagedjs_footnote_area,
+html:lang(en) .fn-foot[data-footnote-marker]{
+  direction:ltr;text-align:left}
 
 /* Disciples in print: compact bulleted list, 3 columns. */
 .paged-root .linkchips{display:block;columns:3;column-gap:28px;margin:8px 0}

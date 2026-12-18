@@ -210,7 +210,7 @@ if(document.readyState === 'loading'){
                  : 'אפשרויות הדפסה, או שמירה כ־PDF מתוך חלון ההדפסה';
   btn.removeAttribute('onclick');
   var KEY = 'chs-print-opts';
-  var opts = {notes:true, biblio:true, images:true, footnotes:true};
+  var opts = {notes:true, biblio:true, images:true, footnotes:true, facts:true};
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     for(var k in opts) if(typeof saved[k] === 'boolean') opts[k] = saved[k];
@@ -236,6 +236,7 @@ if(document.readyState === 'loading'){
     document.body.classList.toggle('print-no-notes', !opts.notes);
     document.body.classList.toggle('print-no-biblio', !opts.biblio);
     document.body.classList.toggle('print-no-images', !opts.images);
+    document.body.classList.toggle('print-no-facts', !opts.facts);
     document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
     try{ localStorage.setItem(KEY, JSON.stringify(opts)); }catch(e){}
   }
@@ -263,7 +264,8 @@ if(document.readyState === 'loading'){
     var root = document.createElement('div');
     root.className = 'paged-root print-footnotes' +
       (opts.biblio ? '' : ' print-no-biblio') +
-      (opts.images ? '' : ' print-no-images');
+      (opts.images ? '' : ' print-no-images') +
+      (opts.facts ? '' : ' print-no-facts');
     root.setAttribute('dir', en ? 'ltr' : 'rtl');
     root.appendChild(art.cloneNode(true));
     var foot = document.querySelector('.print-footer');
@@ -343,7 +345,8 @@ if(document.readyState === 'loading'){
       ['notes',  en ? 'Notes' : 'הערות'],
       ['biblio', en ? 'Selected bibliography' : 'מקורות נבחרים'],
       ['images', en ? 'Images' : 'תמונות'],
-      ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד']
+      ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד'],
+      ['facts', en ? 'Facts box' : 'תיבת עובדות']
     ];
     rows.forEach(function(r){
       var lab = document.createElement('label');

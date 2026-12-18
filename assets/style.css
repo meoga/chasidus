@@ -796,6 +796,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   body.print-no-notes sup.fn{display:none!important}
   body.print-no-biblio .notes.bibliography{display:none!important}
   body.print-no-images article.art figure,body.print-no-images article.art img{display:none!important}
+  body.print-no-facts article.art .facts{display:none!important}
   /* True footnotes (Motti, 2026-12-17): notes float to page bottom.
      float:footnote is supported by WeasyPrint/Prince; Chrome/Firefox
      print ignore it — JS only restructures when CSS.supports says the
