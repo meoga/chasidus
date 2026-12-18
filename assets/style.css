@@ -707,8 +707,27 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
     --accent:#000;--accent2:#444;--soft:#fff;--quote:#fff;--paper:#fff;
     --shadow:none;--shadow-sm:none;
   }
-  @page{margin:18mm}
-  body{background:#fff;color:#000;font-size:12pt}
+  /* Running header/footer (Motti, 2026-12-17): article title at top,
+     page numbers at bottom. Title comes from the article's own heading
+     via string-set; browsers without margin-box support simply omit
+     them, and the print-footer line at the end still carries the URL. */
+  @page{
+    margin:20mm 18mm 18mm;
+    @top-center{
+      content:string(doctitle);
+      font-size:9pt;color:#555;padding-bottom:4mm;
+    }
+    @bottom-center{
+      content:counter(page) " / " counter(pages);direction:ltr;
+      font-size:9pt;color:#555;padding-top:4mm;
+    }
+  }
+  article.art>h2:first-of-type{string-set:doctitle content(text)}
+  /* Smaller, print-friendly body (Motti, 2026-12-17), justified. */
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.55}
+  .art p{font-size:10.5pt;line-height:1.55;margin:0 0 8px;
+    text-align:justify;hyphens:auto}
+  .art li{text-align:justify}
   /* Chrome, not content. */
   .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
   .relations,.searchbar,.lightbox,.ref-pop,.link-pop{display:none!important}
@@ -724,11 +743,23 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   /* Keep headings with their text, boxes whole. */
   h2,h3{break-after:avoid;page-break-after:avoid}
   .facts,figure,blockquote,.burial,.unknown{break-inside:avoid;page-break-inside:avoid}
-  .facts{border:1px solid #999}
+  .facts{border:1px solid #999;grid-template-columns:repeat(3,1fr);gap:6px}
+  .facts div{padding:6px 8px}
+  .facts dd{font-size:9.5pt}
   .proof-note{border:1px solid #999}
-  .notes{break-before:auto}
-  /* The tree is a diagram: let it print whole instead of clipping. */
+  /* Compact references (Motti, 2026-12-17): tight spacing, no divider
+     lines between notes or bibliography entries. */
+  .notes{break-before:auto;margin-top:20px;padding-top:10px}
+  .notes ol,.notes ul{font-size:8.5pt;line-height:1.4;color:#222}
+  .notes li{padding:2px 0;border-bottom:none;text-align:justify}
+  .biblio{gap:0 24px}
+  .biblio div{padding:4px 0;border-bottom:none}
+  .biblio p{font-size:8.5pt;line-height:1.4}
+  /* Dynasty pages print whole: tree unclipped, member list compact. */
   .tree-scroll{overflow:visible}
+  .tree{font-size:9pt}
+  .rlist{font-size:9.5pt}
+  .rrow{padding:3px 0;border-bottom:none;break-inside:avoid}
   .print-footer{
     display:block;text-align:center;font-size:.8rem;color:#555;
     border-top:1px solid #999;padding-top:8px;margin-top:24px;

@@ -170,4 +170,21 @@ if(document.readyState === 'loading'){
 } else {
   initDirEnhancements();
 }
+
+/* --- print / PDF (Motti, 2026-12-17): label hints Save-as-PDF works
+   from the print dialog; footer gains the print date. --- */
+(function printPdf(){
+  var btn = document.querySelector('.print-btn');
+  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  if(btn){
+    btn.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
+    btn.title = en ? 'Print, or save as PDF from the print dialog'
+                   : 'הדפסה, או שמירה כ־PDF מתוך חלון ההדפסה';
+  }
+  var foot = document.querySelector('.print-footer');
+  if(foot){
+    var d = new Date().toLocaleDateString(en ? 'en-GB' : 'he-IL');
+    foot.textContent += en ? ' · Printed ' + d : ' · הודפס ' + d;
+  }
+})();
 })();
