@@ -7,7 +7,7 @@ var canHover = window.matchMedia &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 var data = null, loading = null, pop = null, current = null;
 var showTimer = null, hideTimer = null;
-var KEY_RE = /\/(en\/rebbe|rebbe|dynasty|town|shul)\/([^\/]+)\.html$/;
+var KEY_RE = /\/(en\/rebbe|en\/dynasty|rebbe|dynasty|town|shul)\/([^\/]+)\.html$/;
 
 function keyOf(a){
   var m;
