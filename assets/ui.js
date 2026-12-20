@@ -249,13 +249,11 @@ if(document.readyState === 'loading'){
     document.body.classList.toggle('print-no-images', !opts.images);
     document.body.classList.toggle('print-no-facts', !opts.facts);
     document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
-    /* Page size (Motti, 2026-12-20): Letter default, A4/Legal optional.
-       Injected @page wins over style.css, which sets margins only. */
+    /* Page size applies only to the Paged.js footnotes preview
+       (Motti, 2026-12-20): plain browser print must not get an
+       injected @page size -- the browser dialog controls paper. */
     var ps = document.getElementById('chs-print-pagesize');
-    if(!ps){ ps = document.createElement('style');
-             ps.id = 'chs-print-pagesize'; document.head.appendChild(ps); }
-    ps.textContent = '@media print{@page{size:' + PAGE_SIZES[opts.pageSize] +
-      (smallPage() ? ';margin:14mm 12mm 12mm' : '') + '}}';
+    if(ps) ps.remove();
     try{ localStorage.setItem(KEY, JSON.stringify(opts)); }catch(e){}
   }
   function close(){
@@ -430,17 +428,22 @@ if(document.readyState === 'loading'){
       ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד'],
       ['facts', en ? 'Facts box' : 'תיבת עובדות']
     ];
+    var sizeLab = null;
+    function syncSizeRow(){
+      if(sizeLab) sizeLab.style.display = opts.footnotes ? '' : 'none';
+    }
     rows.forEach(function(r){
       var lab = document.createElement('label');
       lab.className = 'print-pop-row';
       var cb = document.createElement('input');
       cb.type = 'checkbox'; cb.checked = opts[r[0]];
-      cb.addEventListener('change', function(){ opts[r[0]] = cb.checked; apply(); });
+      cb.addEventListener('change', function(){
+        opts[r[0]] = cb.checked; apply(); syncSizeRow(); });
       lab.appendChild(cb);
       lab.appendChild(document.createTextNode(' ' + r[1]));
       pop.appendChild(lab);
     });
-    var sizeLab = document.createElement('label');
+    sizeLab = document.createElement('label');
     sizeLab.className = 'print-pop-row';
     sizeLab.appendChild(document.createTextNode(
       (en ? 'Page size' : 'גודל עמוד') + ' '));
@@ -459,6 +462,7 @@ if(document.readyState === 'loading'){
       opts.pageSize = sizeSel.value; apply(); });
     sizeLab.appendChild(sizeSel);
     pop.appendChild(sizeLab);
+    syncSizeRow();
     var go = document.createElement('button');
     go.type = 'button'; go.className = 'print-pop-go';
     go.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
