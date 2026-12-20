@@ -13,8 +13,8 @@
    "name": "רבי ישראל פרלוב ה״ינוקא״ מסטולין",
    "dateH": "ב׳ תשרי תרפ״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Yisrael Perlov the Yanuka of Stolin",
+   "en": 1
   },
   {
    "id": "meir-drohobycz",
@@ -1405,8 +1405,8 @@
    "name": "רבי אברהם אלימלך פרלוב מקרלין",
    "dateH": "י״ד חשון תש״ג",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Avraham Elimelech Perlov of Karlin",
+   "en": 1
   },
   {
    "id": "aharon-weiss-mabnadykavbytaz",
@@ -1755,8 +1755,8 @@
    "name": "רבי אשר מסטולין",
    "dateH": "כ״ו חשון תקפ״ז",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Asher of Stolin",
+   "en": 1
   },
   {
    "id": "shvm-chaim-prvb-br-ahyn",
@@ -2393,8 +2393,8 @@
    "name": "רבי יוחנן פרלוב מלוצק",
    "dateH": "כ״א כסלו תשט״ז",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Yochanan Perlov of Lutsk",
+   "en": 1
   },
   {
    "id": "yaakov-anipoli",
@@ -6303,8 +6303,8 @@
    "name": "רבי אהרן הגדול מקרלין",
    "dateH": "י״ט ניסן תקל״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Aharon the Great of Karlin",
+   "en": 1
   },
   {
    "id": "shlomo-leib-lantshna",
@@ -6761,8 +6761,8 @@
    "name": "רבי יעקב חיים פרלוב",
    "dateH": "ו׳ אייר תש״ו",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Yaakov Chaim Perlov",
+   "en": 1
   },
   {
    "id": "leib-kesaler",
@@ -8121,8 +8121,8 @@
    "name": "רבי אהרן מקרלין",
    "dateH": "י״ז סיון תרל״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Aharon of Karlin",
+   "en": 1
   },
   {
    "id": "yehuda-unger-sokolov-ryysaha",
@@ -9187,8 +9187,8 @@
    "name": "רבי שלמה מקרלין",
    "dateH": "כ״ב תמוז תקנ״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Shlomo of Karlin",
+   "en": 1
   }
  ],
  "Tammuz-23": [
@@ -9637,8 +9637,8 @@
    "name": "רבי אהרן פרלוב",
    "dateH": "י״א אב תש״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Aharon Perlov",
+   "en": 1
   },
   {
    "id": "elazar-sambor",
@@ -9781,8 +9781,8 @@
    "name": "רבי אשר השני מסטולין",
    "dateH": "ט״ו אב תרל״ג",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Asher the Second of Stolin",
+   "en": 1
   },
   {
    "id": "baruch-ben-elisha-gorlitz",
@@ -11103,16 +11103,16 @@
    "name": "רבי משה פרלוב מסטולין",
    "dateH": "כ״ט אלול תש״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Moshe Perlov of Stolin",
+   "en": 1
   },
   {
    "id": "nachum-shlomo-perlov",
    "name": "רבי נחום שלמה פרלוב",
    "dateH": "כ״ט אלול תש״ב",
    "p": 1,
-   "name_en": "",
-   "en": 0
+   "name_en": "Rabbi Nachum Shlomo Perlov",
+   "en": 1
   }
  ]
 }
