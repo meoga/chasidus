@@ -789,6 +789,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 /* Print options popover (Motti, 2026-12-17) */
 .print-pop{position:absolute;z-index:1200;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;min-width:190px}
 .print-pop-row{display:flex;align-items:center;gap:6px;cursor:pointer}
+.print-pop-size{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--ink,#111)}
 .print-pop-go{margin-top:4px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent2,#888);background:var(--accent2,#555);color:#fff;cursor:pointer;font:inherit}
 @media print{
   .print-pop{display:none!important}

@@ -2,7 +2,7 @@
    for the footnotes-at-page-bottom preview. Paged.js does not apply
    @media print blocks, so the paginated preview uses this sheet. */
 @page{
-  size:A4;
+  size:letter; /* JS substitutes chosen size (Motti, 2026-12-20) */
   margin:20mm 18mm 18mm;
   @top-center{content:string(doctitle);font-size:9pt;color:#555;padding-bottom:4mm}
   @bottom-center{content:counter(page) " / " counter(pages);direction:ltr;font-size:9pt;color:#555;padding-top:4mm}

@@ -210,10 +210,13 @@ if(document.readyState === 'loading'){
                  : 'אפשרויות הדפסה, או שמירה כ־PDF מתוך חלון ההדפסה';
   btn.removeAttribute('onclick');
   var KEY = 'chs-print-opts';
-  var opts = {notes:true, biblio:true, images:true, footnotes:true, facts:true};
+  var opts = {notes:true, biblio:true, images:true, footnotes:true, facts:true,
+              pageSize:'letter'};
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     for(var k in opts) if(typeof saved[k] === 'boolean') opts[k] = saved[k];
+    if(['letter','A4','legal'].indexOf(saved.pageSize) >= 0)
+      opts.pageSize = saved.pageSize;
   }catch(e){}
   var pop = null;
   var footBuilt = false;
@@ -238,6 +241,12 @@ if(document.readyState === 'loading'){
     document.body.classList.toggle('print-no-images', !opts.images);
     document.body.classList.toggle('print-no-facts', !opts.facts);
     document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
+    /* Page size (Motti, 2026-12-20): Letter default, A4/Legal optional.
+       Injected @page wins over style.css, which sets margins only. */
+    var ps = document.getElementById('chs-print-pagesize');
+    if(!ps){ ps = document.createElement('style');
+             ps.id = 'chs-print-pagesize'; document.head.appendChild(ps); }
+    ps.textContent = '@media print{@page{size:' + opts.pageSize + '}}';
     try{ localStorage.setItem(KEY, JSON.stringify(opts)); }catch(e){}
   }
   function close(){
@@ -302,7 +311,8 @@ if(document.readyState === 'loading'){
       '<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">' +
       '<style>' +
       'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
-      '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}}' +
+      '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}' +
+      '@page{size:' + opts.pageSize + ';margin:0}}' +
       '</style></head><body></body></html>');
     doc.close();
     iframe.contentWindow.PagedConfig = {auto:false};
@@ -321,8 +331,10 @@ if(document.readyState === 'loading'){
             new iframe.contentWindow.Blob([t], {type:'text/css'}));
         };
         var css = texts[0].replace(/@import[^;]+;/g, '');
+        var pagedCss = texts[1].replace(/size:\s*[^;]+;/,
+                                        'size:' + opts.pageSize + ';');
         var prev = new iframe.contentWindow.Paged.Previewer();
-        return prev.preview(root.outerHTML, [mk(css), mk(texts[1])], doc.body);
+        return prev.preview(root.outerHTML, [mk(css), mk(pagedCss)], doc.body);
       }).then(function(flow){
         status.textContent = en ? flow.pages.length + ' pages'
                                 : flow.pages.length + ' עמודים';
@@ -358,6 +370,23 @@ if(document.readyState === 'loading'){
       lab.appendChild(document.createTextNode(' ' + r[1]));
       pop.appendChild(lab);
     });
+    var sizeLab = document.createElement('label');
+    sizeLab.className = 'print-pop-row';
+    sizeLab.appendChild(document.createTextNode(
+      (en ? 'Page size' : 'גודל עמוד') + ' '));
+    var sizeSel = document.createElement('select');
+    sizeSel.className = 'print-pop-size';
+    [['letter','Letter (8.5\u00d711\u2033)'],['A4','A4'],
+     ['legal','Legal (8.5\u00d714\u2033)']].forEach(function(s){
+      var o = document.createElement('option');
+      o.value = s[0]; o.textContent = s[1];
+      if(opts.pageSize === s[0]) o.selected = true;
+      sizeSel.appendChild(o);
+    });
+    sizeSel.addEventListener('change', function(){
+      opts.pageSize = sizeSel.value; apply(); });
+    sizeLab.appendChild(sizeSel);
+    pop.appendChild(sizeLab);
     var go = document.createElement('button');
     go.type = 'button'; go.className = 'print-pop-go';
     go.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
