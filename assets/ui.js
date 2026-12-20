@@ -215,9 +215,17 @@ if(document.readyState === 'loading'){
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     for(var k in opts) if(typeof saved[k] === 'boolean') opts[k] = saved[k];
-    if(['letter','A4','legal'].indexOf(saved.pageSize) >= 0)
+    if(['letter','A4','statement','booklet'].indexOf(saved.pageSize) >= 0)
       opts.pageSize = saved.pageSize;
   }catch(e){}
+  /* Statement = half-Letter 5.5x8.5in; booklet lays out Statement
+     pages, then imposes them 2-up on Letter landscape sheets for
+     folding (Motti, 2026-12-20). No CSS 'statement' keyword, so
+     explicit dimensions. */
+  var PAGE_SIZES = {letter:'letter', A4:'A4',
+                    statement:'5.5in 8.5in', booklet:'5.5in 8.5in'};
+  function smallPage(){ return opts.pageSize === 'statement' ||
+                               opts.pageSize === 'booklet'; }
   var pop = null;
   var footBuilt = false;
   function buildFootnotes(){
@@ -246,7 +254,8 @@ if(document.readyState === 'loading'){
     var ps = document.getElementById('chs-print-pagesize');
     if(!ps){ ps = document.createElement('style');
              ps.id = 'chs-print-pagesize'; document.head.appendChild(ps); }
-    ps.textContent = '@media print{@page{size:' + opts.pageSize + '}}';
+    ps.textContent = '@media print{@page{size:' + PAGE_SIZES[opts.pageSize] +
+      (smallPage() ? ';margin:14mm 12mm 12mm' : '') + '}}';
     try{ localStorage.setItem(KEY, JSON.stringify(opts)); }catch(e){}
   }
   function close(){
@@ -265,6 +274,59 @@ if(document.readyState === 'loading'){
   function assetBase(){
     var s = document.querySelector('script[src*="assets/ui.js"]');
     return s ? s.src.replace(/ui\.js.*$/, '') : 'assets/';
+  }
+  /* Booklet imposition: reorder the Statement pages Paged.js produced
+     into Letter-landscape sheets, 2-up, saddle-stitch order, padded
+     with blanks to a multiple of 4. Hebrew binds on the right, so the
+     first page sits on the right half of the outside sheet; English
+     mirrors. Print double-sided, flip on short edge, fold in half. */
+  function imposeBooklet(doc){
+    var pages = Array.prototype.slice.call(
+      doc.querySelectorAll('.pagedjs_page'));
+    if(!pages.length) return 0;
+    var total = Math.ceil(pages.length / 4) * 4;
+    /* Freeze page numbers as text: margin-box counters renumber in
+       DOM order once pages move into sheets. */
+    pages.forEach(function(p, i){
+      var mc = p.querySelector(
+        '.pagedjs_margin-bottom-center .pagedjs_margin-content');
+      if(mc) mc.textContent = (i + 1) + ' / ' + pages.length;
+    });
+    function pageAt(n){ /* 1-based; blank past the end */
+      if(n <= pages.length) return pages[n - 1];
+      var blank = doc.createElement('div');
+      blank.className = 'pagedjs_page booklet-blank';
+      return blank;
+    }
+    var wrap = doc.createElement('div');
+    wrap.className = 'booklet-sheets';
+    var sheets = 0;
+    for(var i = 0; i < total / 4; i++){
+      var a = 2 * i + 1, b = total - 2 * i;      /* outside: a | b */
+      var c = b - 1, d = a + 1;                  /* inside:  d | c */
+      /* Outside sheet, both languages: back cover left, page a right.
+         Inside sheet: English reads left-to-right (d left, c right);
+         Hebrew right-to-left (d right, c left). */
+      [[b, a], en ? [d, c] : [c, d]].forEach(function(halves){
+        var sheet = doc.createElement('div');
+        sheet.className = 'booklet-sheet';
+        halves.forEach(function(n){ sheet.appendChild(pageAt(n)); });
+        wrap.appendChild(sheet); sheets++;
+      });
+    }
+    doc.body.innerHTML = '';
+    doc.body.appendChild(wrap);
+    var st = doc.createElement('style');
+    st.textContent =
+      '.booklet-sheet{display:flex;width:11in;height:8.5in;' +
+      'margin:12px auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
+      '.booklet-sheet .pagedjs_page{margin:0;box-shadow:none;flex:none}' +
+      '.booklet-sheet .pagedjs_margin-bottom-center ' +
+      '.pagedjs_margin-content::after{content:none!important}' +
+      '@media print{.booklet-sheet{margin:0;box-shadow:none;' +
+      'page-break-after:always}}';
+    doc.head.appendChild(st);
+    return sheets;
   }
   function pagedPreview(){
     buildFootnotes();
@@ -312,7 +374,8 @@ if(document.readyState === 'loading'){
       '<style>' +
       'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
       '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}' +
-      '@page{size:' + opts.pageSize + ';margin:0}}' +
+      '@page{size:' + (opts.pageSize === 'booklet' ? 'letter landscape'
+                        : PAGE_SIZES[opts.pageSize]) + ';margin:0}}' +
       '</style></head><body></body></html>');
     doc.close();
     iframe.contentWindow.PagedConfig = {auto:false};
@@ -332,12 +395,19 @@ if(document.readyState === 'loading'){
         };
         var css = texts[0].replace(/@import[^;]+;/g, '');
         var pagedCss = texts[1].replace(/size:\s*[^;]+;/,
-                                        'size:' + opts.pageSize + ';');
+                                        'size:' + PAGE_SIZES[opts.pageSize] + ';');
+        if(smallPage())
+          pagedCss = pagedCss.replace(/margin:\s*20mm 18mm 18mm;/,
+                                      'margin:14mm 12mm 12mm;');
         var prev = new iframe.contentWindow.Paged.Previewer();
         return prev.preview(root.outerHTML, [mk(css), mk(pagedCss)], doc.body);
       }).then(function(flow){
-        status.textContent = en ? flow.pages.length + ' pages'
-                                : flow.pages.length + ' עמודים';
+        var sheets = opts.pageSize === 'booklet' ? imposeBooklet(doc) : 0;
+        status.textContent = en
+          ? flow.pages.length + ' pages' +
+            (sheets ? ' · ' + sheets + ' booklet sheets (print double-sided, flip on short edge)' : '')
+          : flow.pages.length + ' עמודים' +
+            (sheets ? ' · ' + sheets + ' דפי חוברת (הדפסה דו־צדדית, היפוך על הצלע הקצרה)' : '');
       }).catch(function(){
         status.textContent = en ? 'Preview failed — printing endnotes instead'
                                 : 'התצוגה נכשלה — מדפיס הערות בסוף';
@@ -376,8 +446,10 @@ if(document.readyState === 'loading'){
       (en ? 'Page size' : 'גודל עמוד') + ' '));
     var sizeSel = document.createElement('select');
     sizeSel.className = 'print-pop-size';
-    [['letter','Letter (8.5\u00d711\u2033)'],['A4','A4'],
-     ['legal','Legal (8.5\u00d714\u2033)']].forEach(function(s){
+    [['letter','Letter (8.5×11″)'],['A4','A4'],
+     ['statement','Statement (5.5×8.5″)'],
+     ['booklet', en ? 'Booklet (half-Letter, folded)'
+                    : 'חוברת (חצי־Letter, מקופלת)']].forEach(function(s){
       var o = document.createElement('option');
       o.value = s[0]; o.textContent = s[1];
       if(opts.pageSize === s[0]) o.selected = true;
