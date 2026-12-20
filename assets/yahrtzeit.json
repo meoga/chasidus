@@ -4565,8 +4565,8 @@
    "p": 0
   },
   {
-   "id": "moshe-tytalbavym-sighet-satmar",
-   "name": "רבי משה טיטלבוים מסיגעט-סטמאר",
+   "id": "moshe-sighet-satmar",
+   "name": "רבי משה טייטלבוים מסיגעט־סטמר",
    "dateH": "ז׳ ניסן תשס״ו",
    "p": 0
   }
@@ -7750,7 +7750,7 @@
    "id": "yoel-satmar",
    "name": "רבי יואל טייטלבוים מסטמר",
    "dateH": "כ״ו אב תשל״ט",
-   "p": 0
+   "p": 1
   },
   {
    "id": "yosef-david-lutsk",
