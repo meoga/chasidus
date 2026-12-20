@@ -7,7 +7,7 @@ var canHover = window.matchMedia &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 var data = null, loading = null, pop = null, current = null;
 var showTimer = null, hideTimer = null;
-var KEY_RE = /\/(en\/rebbe|en\/dynasty|rebbe|dynasty|town|shul)\/([^\/]+)\.html$/;
+var KEY_RE = /\/(en\/rebbe|en\/dynasty|en\/topic|rebbe|dynasty|town|shul|topic)\/([^\/]+)\.html$/;
 
 function keyOf(a){
   var m;
@@ -21,6 +21,10 @@ function eligible(a){
     return null;
   var k = keyOf(a);
   if(!k) return null;
+  /* Language isolation: no Hebrew preview card on an English page
+     (or the reverse) for a Hebrew-only target. */
+  var enPage = document.documentElement.lang === 'en';
+  if(enPage !== (k.indexOf('en/') === 0)) return null;
   var here = location.pathname.match(KEY_RE);
   if(here && here[1] + '/' + here[2] + '.html' === k) return null;
   return k;

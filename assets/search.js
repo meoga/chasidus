@@ -1,7 +1,7 @@
 (function(){
 var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←', 'js_unedited':'טרם נערך'};
 function T(k){ return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
-function LG(){ return (typeof window.chsLang === 'function') ? window.chsLang() : 'he'; }
+function LG(){ return document.documentElement.lang === 'en' ? 'en' : ((typeof window.chsLang === 'function') ? window.chsLang() : 'he'); }
 function getQ(){ var m = location.search.match(/[?&]q=([^&]*)/); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
 function norm(s){
   return (s || '').toLowerCase()
@@ -53,6 +53,10 @@ function render(q, idx){
   // Edited-first (2026-12-17): edited exact > edited > unedited exact
   // > unedited. Exact = full query phrase in the title. Unedited entries
   // stay findable by exact name, below every edited hit.
+  idx = idx.filter(function(e){
+    return LG() === 'en' ? e.u.indexOf('en/') === 0
+                         : e.u.indexOf('en/') !== 0;
+  });
   var hits = idx.map(function(e){
       return {e: e, s: score(e),
               exact: norm(e.t).indexOf(nq) !== -1 ? 1 : 0};
@@ -91,7 +95,7 @@ function render(q, idx){
     filtered.map(function(e){
       var kind = (LG() === 'en' && e.ke) ? e.ke : e.k;
       var tag = e.p ? '' : ' <span class="unedited-tag">' + T('js_unedited') + '</span>';
-      return '<a class="rrow ' + (e.p === 2 ? 'edited' : (e.p ? '' : 'unedited')) + '" href="' + e.u + '"><span><span class="nm">' + esc(e.t) +
+      return '<a class="rrow ' + (e.p === 2 ? 'edited' : (e.p ? '' : 'unedited')) + '" href="' + (LG() === 'en' ? '../' : '') + e.u + '"><span><span class="nm">' + esc(e.t) +
         '</span>' + tag + '<br><span class="mt">' + esc(kind) + '</span></span><span class="go">' + T('js_search_open') + '</span></a>';
     }).join('');
 }
@@ -99,7 +103,7 @@ function render(q, idx){
 var input = document.getElementById('q');
 var q = getQ();
 if(input) input.value = q;
-fetch('search.json').then(function(r){ return r.json(); }).then(function(idx){
+fetch(document.documentElement.lang === 'en' ? '../search.json' : 'search.json').then(function(r){ return r.json(); }).then(function(idx){
   render(q, idx);
   if(input) input.addEventListener('input', function(){
     activeKind = 'all';

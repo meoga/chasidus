@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Search · Encyclopedia Chasidica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../en/index.html">Encyclopedia Chasidica</a>
+<nav class="nav"><a href="../en/index.html">Home</a><a href="../en/rebbes.html">Rebbes</a><a href="../en/dynasties.html">Dynasties</a><a href="../en/topics.html">Topics</a><a href="../en/edited.html">Edited</a></nav>
+<div class="top-actions">
+<form class="searchbar" action="../en/search.html" method="get"><input type="search" name="q" placeholder="Search…" aria-label="Search"><button type="submit">Search</button></form>
+<a class="lang-toggle" href="../search.html" onclick="try{localStorage.setItem('chasidus-lang','he')}catch(e){}">עב</a>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="החלפת ערכת נושא">☾</button>
+<button class="print-btn" type="button" onclick="window.print()">Print</button>
+</div>
+</header>
+<div class="notice-banner">This site is under editing — not yet ready for full use · <span data-banner="count">… entries fully edited</span><span data-banner="weekwrap" hidden> · <span data-banner="week">… added this week</span></span> · <a href="../en/edited.html">See the edited entries →</a></div>
+<div class="sec-head"><h2>Search</h2><p>Across the English pages of the site</p></div><form class="searchbar" action="search.html" method="get" style="margin:22px auto 6px;max-width:560px"><input id="q" type="search" name="q" placeholder="Search: Rebbe, dynasty, book…" aria-label="Search"><button type="submit">Search</button></form><div id="results" class="res"></div>
+<footer>Encyclopedia Chasidica — every Rebbe, every dynasty, every town, all linked together. · <a href="../en/edited.html">Fully edited entries</a></footer>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/refs.js"></script>
+<script src="../assets/suggest.js"></script>
+<script src="../assets/banner.js" data-assets="../assets/"></script>
+<script src="../assets/previews.js" data-assets="../assets/"></script>
+<script src="../assets/search.js"></script>
+</body>
+</html>

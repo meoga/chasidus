@@ -70,7 +70,7 @@ function initMap(){
 function initHome(){
   var HE = {'js_yz_nohebrew':'לא נמצא תאריך עברי להיום.', 'js_yz_today':'היום', 'js_yz_died':'נפטר', 'js_yz_none':'היום אין יארצייטן באתר.', 'js_yz_next':'היארצייט הקרוב:', 'js_yz_fail':'לא הצלחנו לטעון את היארצייטן.'};
   function T(k){ return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
-  function LG(){ return (typeof window.chsLang === 'function') ? window.chsLang() : 'he'; }
+  function LG(){ return document.documentElement.lang === 'en' ? 'en' : ((typeof window.chsLang === 'function') ? window.chsLang() : 'he'); }
   var assets = (document.currentScript && document.currentScript.getAttribute('data-assets')) || 'assets/';
   var yz = document.getElementById('yahrtzeit');
   if(yz){
@@ -89,7 +89,7 @@ function initHome(){
         var isAdar = (h.m === 'Adar' || h.m === 'Adar I' || h.m === 'Adar II');
         fine.style.display = isAdar ? 'block' : 'none';
       }
-      var head = '<p class="hebrew-date">' + T('js_yz_today') + ', ' + h.dh + (LG() === 'he' ? ' ב' : ' ') + h.mh + ' ' + h.yh + '</p>';
+      var head = '<p class="hebrew-date">' + T('js_yz_today') + ', ' + h.dh + (LG() === 'he' ? ' ב' : ' ') + (LG() === 'en' ? (h.me || h.mh) : h.mh) + ' ' + h.yh + '</p>';
       var keys = [h.m + '-' + h.d];
       if(h.m === 'Adar II') keys.push('Adar-' + h.d);
       if((h.m === 'Cheshvan' || h.m === 'Kislev') && h.d === 29){
@@ -98,10 +98,10 @@ function initHome(){
         if(!has30) keys.push(h.m + '-30');
       }
       var names = [];
-      keys.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p) names.push(e); }); });
+      keys.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p && (LG() !== 'en' || e.en)) names.push(e); }); });
       if(names.length){
         yz.innerHTML = head + '<ul class="yz-list">' + names.map(function(e){
-          return '<li><a href="rebbe/' + e.id + '.html">' + e.name + '</a>' +
+          return '<li><a href="rebbe/' + e.id + '.html">' + (LG() === 'en' ? (e.name_en || e.name) : e.name) + '</a>' +
             ' <span class="muted">' + T('js_yz_died') + ' ' + (e.dateH || '').split(' ').pop() + '</span></li>';
         }).join('') + '</ul>';
       } else {
@@ -114,14 +114,14 @@ function initHome(){
           var k2 = [h2.m + '-' + h2.d];
           if(h2.m === 'Adar II') k2.push('Adar-' + h2.d);
           var list = [];
-          k2.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p) list.push(e); }); });
+          k2.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p && (LG() !== 'en' || e.en)) list.push(e); }); });
           if(list.length) found = {h: h2, list: list};
         }
         if(!found && yzCard){ yzCard.style.display = 'none'; return; }
         var html = head + '<p>' + T('js_yz_none') + '</p>';
         if(found){
-          html += '<p>' + T('js_yz_next') + ' ' + found.h.dh + (LG() === 'he' ? ' ב' : ' ') + found.h.mh + ' — ' +
-            found.list.map(function(e){ return '<a href="rebbe/' + e.id + '.html">' + e.name + '</a>'; }).join(', ') + '</p>';
+          html += '<p>' + T('js_yz_next') + ' ' + found.h.dh + (LG() === 'he' ? ' ב' : ' ') + (LG() === 'en' ? (found.h.me || found.h.mh) : found.h.mh) + ' — ' +
+            found.list.map(function(e){ return '<a href="rebbe/' + e.id + '.html">' + (LG() === 'en' ? (e.name_en || e.name) : e.name) + '</a>'; }).join(', ') + '</p>';
         }
         yz.innerHTML = html;
       }
@@ -129,13 +129,24 @@ function initHome(){
   }
   var rb = document.getElementById('randomRebbe');
   if(rb){
-    fetch('search.json').then(function(r){ return r.json(); }).then(function(ix){
-      var rs = ix.filter(function(e){ return e.k === 'אדמו״ר' && e.p; });
+    /* Random article (2026-12-20, Motti): every edited type — Rebbe,
+       dynasty, town, shul, topic — within the current language only.
+       p===2 is an edited article; list/home pages (p=1) and unedited
+       stubs (p=0) never enter the pool. */
+    var rlang = rb.getAttribute('data-lang') || LG();
+    var rroot = rb.getAttribute('data-root') || '';
+    fetch(rb.getAttribute('data-index') || 'search.json')
+      .then(function(r){ return r.json(); }).then(function(ix){
+      var rs = ix.filter(function(e){
+        return e.p === 2 && (rlang === 'en'
+          ? e.u.indexOf('en/') === 0
+          : e.u.indexOf('en/') !== 0);
+      });
       if(!rs.length) return;
       rb.addEventListener('click', function(ev){
         ev.preventDefault();
         var pick = rs[Math.floor(Math.random()*rs.length)];
-        location.href = pick.u;
+        location.href = rroot + pick.u;
       });
     });
   }

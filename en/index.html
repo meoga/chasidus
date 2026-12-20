@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encyclopedia Chasidica · Encyclopedia Chasidica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../en/index.html">Encyclopedia Chasidica</a>
+<nav class="nav"><a href="../en/index.html">Home</a><a href="../en/rebbes.html">Rebbes</a><a href="../en/dynasties.html">Dynasties</a><a href="../en/topics.html">Topics</a><a href="../en/edited.html">Edited</a></nav>
+<div class="top-actions">
+<form class="searchbar" action="../en/search.html" method="get"><input type="search" name="q" placeholder="Search…" aria-label="Search"><button type="submit">Search</button></form>
+<a class="lang-toggle" href="../index.html" onclick="try{localStorage.setItem('chasidus-lang','he')}catch(e){}">עב</a>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="החלפת ערכת נושא">☾</button>
+<button class="print-btn" type="button" onclick="window.print()">Print</button>
+</div>
+</header>
+<div class="notice-banner">This site is under editing — not yet ready for full use · <span data-banner="count">… entries fully edited</span><span data-banner="weekwrap" hidden> · <span data-banner="week">… added this week</span></span> · <a href="../en/edited.html">See the edited entries →</a></div>
+<div class="home-head"><h1>Encyclopedia Chasidica</h1><p class="home-sub">Every Rebbe, every dynasty, every town, all linked together.</p></div>
+<form class="searchbar" action="search.html" method="get"><input type="search" name="q" placeholder="Search: Rebbe, dynasty, book…" aria-label="Search"><button type="submit">Search</button></form>
+<div class="stat-cards"><a class="stat-card" href="rebbes.html"><b>33</b><span>Rebbes</span></a><a class="stat-card" href="dynasties.html"><b>5</b><span>Dynasties</span></a><a class="stat-card" href="topics.html"><b>3</b><span>Topics</span></a><a class="stat-card" href="edited.html"><b>39</b><span>Edited entries</span></a></div>
+<div class="home-cards"><section class="hcard"><h2>Yahrtzeits today</h2><div id="yahrtzeit"><p class="muted">Loading…</p></div></section><section class="hcard"><h2>Featured article</h2><h3><a href="rebbe/maggid.html">Dov Ber of Mezritch</a></h3><p class="muted">Rabbi Dov Ber ben Avraham · Successor of the Ba&#x27;al Shem Tov</p><p>Successor to the Ba&#x27;al Shem Tov, he built a court and house of study in Mezritch. His disciples carried Hasidism to Poland, Galicia, Lithuania, and Ukraine and founded almost every later dynasty.</p><p><a href="rebbe/maggid.html">Read the entry →</a></p></section><section class="hcard"><h2>Fully edited entries</h2><p class="muted">Every entry rewritten from sources and checked — readable from start to finish.</p><p>39 entries · <a href="edited.html">See them all →</a></p></section><section class="hcard"><h2>Recently updated</h2><div class="recent-row"><a href="rebbe/chozeh-lublin.html">The Chozeh of Lublin</a><span class="muted">2026-12-20</span></div><div class="recent-row"><a href="dynasty/satmar.html">Satmar</a><span class="muted">2026-12-20</span></div><div class="recent-row"><a href="rebbe/yoel-satmar.html">Rabbi Yoel Teitelbaum of Satmar</a><span class="muted">2026-12-20</span></div><div class="recent-row"><a href="rebbe/zusha.html">Rabbi Meshulam Zusha of Anipoli</a><span class="muted">2026-12-20</span></div><div class="recent-row"><a href="rebbe/elimelech.html">Elimelech of Lizhensk</a><span class="muted">2026-12-20</span></div></section><section class="hcard"><h2>Random article</h2><p class="muted">Don't know where to start? Let fate choose.</p><p><a id="randomRebbe" class="backbtn" href="edited.html" data-index="../search.json" data-root="../" data-lang="en">Show me a random article</a></p></section></div>
+<footer>Encyclopedia Chasidica — every Rebbe, every dynasty, every town, all linked together. · <a href="../en/edited.html">Fully edited entries</a></footer>
+</div>
+<script src="../assets/ui.js"></script>
+<script src="../assets/refs.js"></script>
+<script src="../assets/suggest.js"></script>
+<script src="../assets/banner.js" data-assets="../assets/"></script>
+<script src="../assets/previews.js" data-assets="../assets/"></script>
+<script src="../assets/site.js" data-assets="../assets/"></script>
+</body>
+</html>
