@@ -1,5 +1,5 @@
 (function(){
-var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←', 'js_unedited':'טרם נערך'};
+var HE = {'js_search_empty':'כתבו מונח חיפוש — רבי, עיר, שושלת או ספר.', 'js_search_none':'לא נמצא דבר עבור', 'js_search_results':'תוצאות עבור', 'js_search_open':'פתיחה ←', 'js_unedited':'טרם נערך', 'js_mention':'מוזכר בערך'};
 function T(k){ return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
 function LG(){ return document.documentElement.lang === 'en' ? 'en' : ((typeof window.chsLang === 'function') ? window.chsLang() : 'he'); }
 function getQ(){ var m = location.search.match(/[?&]q=([^&]*)/); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
@@ -50,27 +50,45 @@ function render(q, idx){
     }
     return sc + Math.max(0, 24 - title.length) / 10;
   }
-  // Edited-first (2026-12-17): edited exact > edited > unedited exact
-  // > unedited. Exact = full query phrase in the title. Unedited entries
-  // stay findable by exact name, below every edited hit.
+  // Title matches first (2026-12-20): a page ABOUT the term outranks
+  // pages merely mentioning it (מונטיפיורי has no page yet, so his
+  // mentions surface, labeled); within each tier, edited first.
   idx = idx.filter(function(e){
     return LG() === 'en' ? e.u.indexOf('en/') === 0
                          : e.u.indexOf('en/') !== 0;
   });
+  function titleHit(e){
+    var t = norm(e.t);
+    for(var i = 0; i < terms.length; i++)
+      for(var j = 0; j < terms[i].length; j++)
+        if(t.indexOf(terms[i][j]) !== -1) return 1;
+    return 0;
+  }
+  function snippet(e){
+    var x = e.x || '', nx = norm(x), at = nx.indexOf(nq);
+    if(at === -1)
+      for(var i = 0; i < terms.length && at === -1; i++)
+        for(var j = 0; j < terms[i].length && at === -1; j++)
+          at = nx.indexOf(terms[i][j]);
+    if(at === -1) return '';
+    var a = Math.max(0, at - 55), b = Math.min(x.length, at + 85);
+    return (a ? '…' : '') + x.slice(a, b).trim() + (b < x.length ? '…' : '');
+  }
   var hits = idx.map(function(e){
       return {e: e, s: score(e),
-              exact: norm(e.t).indexOf(nq) !== -1 ? 1 : 0};
+              exact: norm(e.t).indexOf(nq) !== -1 ? 1 : 0,
+              th: titleHit(e)};
     })
     .filter(function(h){ return h.s > 0; })
     .sort(function(a, b){
-      return ((b.e.p || 0) - (a.e.p || 0))
-          || (b.exact - a.exact) || (b.s - a.s);
-    })
-    .map(function(h){ return h.e; });
+      return (b.exact - a.exact) || (b.th - a.th)
+          || ((b.e.p || 0) - (a.e.p || 0)) || (b.s - a.s);
+    });
   if(!hits.length){ box.innerHTML = '<p class="empty">' + T('js_search_none') + ' “' + esc(q) + '”.</p>'; return; }
 
   var counts = { all: hits.length };
-  hits.forEach(function(e){
+  hits.forEach(function(h){
+    var e = h.e;
     var k = (LG() === 'en' && e.ke) ? e.ke : e.k;
     counts[k] = (counts[k] || 0) + 1;
   });
@@ -85,18 +103,24 @@ function render(q, idx){
     }).join('') +
   '</div>';
 
-  var filtered = (activeKind === 'all') ? hits : hits.filter(function(e){
-    var k = (LG() === 'en' && e.ke) ? e.ke : e.k;
+  var filtered = (activeKind === 'all') ? hits : hits.filter(function(h){
+    var k = (LG() === 'en' && h.e.ke) ? h.e.ke : h.e.k;
     return k === activeKind;
   });
 
   box.innerHTML = '<p>' + hits.length + ' ' + T('js_search_results') + ' “' + esc(q) + '”:</p>' +
     tabsHtml +
-    filtered.map(function(e){
+    filtered.slice(0, 100).map(function(h){
+      var e = h.e;
       var kind = (LG() === 'en' && e.ke) ? e.ke : e.k;
       var tag = e.p ? '' : ' <span class="unedited-tag">' + T('js_unedited') + '</span>';
+      var mt = esc(kind);
+      if(!h.th){
+        var sn = snippet(e);
+        mt += ' · ' + T('js_mention') + (sn ? ' — ' + esc(sn) : '');
+      }
       return '<a class="rrow ' + (e.p === 2 ? 'edited' : (e.p ? '' : 'unedited')) + '" href="' + (LG() === 'en' ? '../' : '') + e.u + '"><span><span class="nm">' + esc(e.t) +
-        '</span>' + tag + '<br><span class="mt">' + esc(kind) + '</span></span><span class="go">' + T('js_search_open') + '</span></a>';
+        '</span>' + tag + '<br><span class="mt">' + mt + '</span></span><span class="go">' + T('js_search_open') + '</span></a>';
     }).join('');
 }
 
