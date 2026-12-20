@@ -243,6 +243,9 @@ if(document.readyState === 'loading'){
     });
   }
   function apply(){
+    /* Footnotes are a sub-selection of notes (Motti, 2026-12-20):
+       notes off means footnotes off. */
+    if(!opts.notes) opts.footnotes = false;
     if(opts.footnotes && opts.notes) buildFootnotes();
     document.body.classList.toggle('print-no-notes', !opts.notes);
     document.body.classList.toggle('print-no-biblio', !opts.biblio);
@@ -423,20 +426,32 @@ if(document.readyState === 'loading'){
     pop.setAttribute('aria-label', en ? 'Print options' : 'אפשרויות הדפסה');
     var rows = [
       ['notes',  en ? 'Notes' : 'הערות'],
+      ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד'],
       ['biblio', en ? 'Selected bibliography' : 'מקורות נבחרים'],
       ['images', en ? 'Images' : 'תמונות'],
-      ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד'],
       ['facts', en ? 'Facts box' : 'תיבת עובדות']
     ];
     var sizeLab = null;
+    var cbs = {};
     function syncSizeRow(){
-      if(sizeLab) sizeLab.style.display = opts.footnotes ? '' : 'none';
+      /* Size only with notes+footnotes (Paged.js preview); footnotes
+         row disabled+unchecked while notes are off. */
+      if(cbs.footnotes){
+        cbs.footnotes.disabled = !opts.notes;
+        cbs.footnotes.checked = !!opts.footnotes;
+        cbs.footnotes.closest('label').classList.toggle(
+          'print-pop-disabled', !opts.notes);
+      }
+      if(sizeLab) sizeLab.style.display =
+        (opts.notes && opts.footnotes) ? '' : 'none';
     }
     rows.forEach(function(r){
       var lab = document.createElement('label');
-      lab.className = 'print-pop-row';
+      lab.className = 'print-pop-row' +
+        (r[0] === 'footnotes' ? ' print-pop-sub' : '');
       var cb = document.createElement('input');
       cb.type = 'checkbox'; cb.checked = opts[r[0]];
+      cbs[r[0]] = cb;
       cb.addEventListener('change', function(){
         opts[r[0]] = cb.checked; apply(); syncSizeRow(); });
       lab.appendChild(cb);
@@ -444,7 +459,7 @@ if(document.readyState === 'loading'){
       pop.appendChild(lab);
     });
     sizeLab = document.createElement('label');
-    sizeLab.className = 'print-pop-row';
+    sizeLab.className = 'print-pop-row print-pop-sub';
     sizeLab.appendChild(document.createTextNode(
       (en ? 'Page size' : 'גודל עמוד') + ' '));
     var sizeSel = document.createElement('select');
