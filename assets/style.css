@@ -730,10 +730,21 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   article.art>h2:first-of-type{string-set:doctitle content(text)}
   /* Print body: pre-2026-12-17 typography restored at Motti's word
      (12pt, screen line-height/margins); justified. */
-  body{background:#fff;color:#000;font-size:12pt}
+  body{background:#fff;color:#000;font-size:calc(12pt*var(--pf,1))}
+  /* Print font-size setting: --pf = chosen pt / 12 (default 1) */
+  .art p{font-size:calc(1.05rem*var(--pf,1))}
+  .art li,.notes li{font-size:calc(1rem*var(--pf,1))}
+  .art h2{font-size:calc(clamp(2.1rem,5vw,2.9rem)*var(--pf,1))}
+  .art h3{font-size:calc(1.5rem*var(--pf,1))}
+  .art .subtitle{font-size:calc(1.08rem*var(--pf,1))}
+  .art .dates,.art .variants{font-size:calc(1rem*var(--pf,1))}
+  blockquote{font-size:calc(1.22rem*var(--pf,1))}
+  .facts dt{font-size:calc(.78rem*var(--pf,1))}
+  .facts dd,.books,.burial{font-size:calc(1rem*var(--pf,1))}
   .art p{text-align:justify;hyphens:auto}
   .art li{text-align:justify}
   /* Chrome, not content. */
+  .map-links{display:none!important}
   .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
   .relations,.searchbar,.lightbox,.ref-pop,.link-pop{display:none!important}
   .wrap{max-width:none;padding:0}
@@ -799,14 +810,15 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   body.print-no-notes sup.fn{display:none!important}
   body.print-no-biblio .notes.bibliography{display:none!important}
   body.print-no-images article.art figure,body.print-no-images article.art img{display:none!important}
-  body.print-no-facts article.art .facts{display:none!important}
+  /* Facts box toggle covers ספריו + מקום קבורה too (Motti, 2026-12-21) */
+  body.print-no-facts article.art .facts,body.print-no-facts article.art .books,body.print-no-facts article.art .burial{display:none!important}
   /* True footnotes (Motti, 2026-12-17): notes float to page bottom.
      float:footnote is supported by WeasyPrint/Prince; Chrome/Firefox
      print ignore it — JS only restructures when CSS.supports says the
      engine understands float:footnote, else endnotes print as usual. */
   body.print-footnotes .notes:not(.bibliography){display:none!important}
   body.print-footnotes sup.fn{display:none!important}
-  body.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify}
+  body.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify;font-size:calc(.9rem*var(--pf,1))}
   body.print-footnotes .fn-foot::footnote-call{content:counter(footnote);font-size:70%;vertical-align:super;line-height:none}
   body.print-footnotes .fn-foot::footnote-marker{content:counter(footnote) ". "}
   @page{@footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}}

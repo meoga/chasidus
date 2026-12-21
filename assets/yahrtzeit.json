@@ -8597,14 +8597,6 @@
  ],
  "Tammuz-4": [
   {
-   "id": "pinchas-horowitz-haflaa",
-   "name": "הרה״ק רבי פנחס הלוי הורוויץ זי״ע, בעל ההפלאה",
-   "dateH": "ד׳ תמוז תקס״ה",
-   "p": 1,
-   "name_en": "Rabbi Pinchas Halevi Horowitz, author of Haflaah",
-   "en": 1
-  },
-  {
    "id": "avraham-yitzchak-mattasahvabm",
    "name": "רבי אברהם יצחק מטטאשובם",
    "dateH": "ד׳ תמוז תשנ״א",
@@ -8651,6 +8643,14 @@
    "p": 0,
    "name_en": "",
    "en": 0
+  },
+  {
+   "id": "pinchas-horowitz-haflaa",
+   "name": "רבי פנחס הורוויץ, בעל ההפלאה",
+   "dateH": "ד׳ תמוז תקס״ה",
+   "p": 1,
+   "name_en": "Rabbi Pinchas Horowitz, author of Haflaah",
+   "en": 1
   },
   {
    "id": "shalom-yosef-sara-ben",

@@ -1,8 +1,9 @@
 (function(){
 var s = document.currentScript;
 var assets = (s && s.getAttribute('data-assets')) || 'assets/';
-function fill(d){
+function fill(raw){
   var en = document.documentElement.lang === 'en';
+  var d = raw[en ? 'en' : 'he'] || raw;
   document.querySelectorAll('[data-banner="count"]').forEach(function(el){
     el.setAttribute('data-n', d.count);
     el.textContent = window.chsT ? window.chsT('banner_count', {n: d.count})

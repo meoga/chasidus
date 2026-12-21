@@ -211,21 +211,19 @@ if(document.readyState === 'loading'){
   btn.removeAttribute('onclick');
   var KEY = 'chs-print-opts';
   var opts = {notes:true, biblio:true, images:true, footnotes:true, facts:true,
-              pageSize:'letter'};
+              pageSize:'letter', fontPt:12};
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     for(var k in opts) if(typeof saved[k] === 'boolean') opts[k] = saved[k];
-    if(['letter','A4','statement','booklet'].indexOf(saved.pageSize) >= 0)
+    if(['letter','A4','statement'].indexOf(saved.pageSize) >= 0)
       opts.pageSize = saved.pageSize;
+    if([10,11,12,13].indexOf(saved.fontPt) >= 0) opts.fontPt = saved.fontPt;
   }catch(e){}
-  /* Statement = half-Letter 5.5x8.5in; booklet lays out Statement
-     pages, then imposes them 2-up on Letter landscape sheets for
-     folding (Motti, 2026-12-20). No CSS 'statement' keyword, so
-     explicit dimensions. */
-  var PAGE_SIZES = {letter:'letter', A4:'A4',
-                    statement:'5.5in 8.5in', booklet:'5.5in 8.5in'};
-  function smallPage(){ return opts.pageSize === 'statement' ||
-                               opts.pageSize === 'booklet'; }
+  /* Statement = half-Letter 5.5x8.5in. No CSS 'statement' keyword,
+     so explicit dimensions. (Booklet option removed 2026-12-20;
+     a saved 'booklet' falls back to Letter above.) */
+  var PAGE_SIZES = {letter:'letter', A4:'A4', statement:'5.5in 8.5in'};
+  function smallPage(){ return opts.pageSize === 'statement'; }
   var pop = null;
   var footBuilt = false;
   function buildFootnotes(){
@@ -236,6 +234,7 @@ if(document.readyState === 'loading'){
       if(!li || !sup) return;
       var span = document.createElement('span');
       span.className = 'fn-foot';
+      span.setAttribute('data-note', a.getAttribute('href').slice(1));
       var clone = li.cloneNode(true);
       clone.querySelectorAll('.backref').forEach(function(b){ b.remove(); });
       span.innerHTML = clone.innerHTML;
@@ -252,6 +251,10 @@ if(document.readyState === 'loading'){
     document.body.classList.toggle('print-no-images', !opts.images);
     document.body.classList.toggle('print-no-facts', !opts.facts);
     document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
+    /* Print font size (Motti, 2026-12-21): 10/11/12/13pt, default 12
+       = current. --pf scales body/headings/footnotes in print CSS;
+       Statement's smaller base multiplies by the same factor. */
+    document.body.style.setProperty('--pf', opts.fontPt / 12);
     /* Page size applies only to the Paged.js footnotes preview
        (Motti, 2026-12-20): plain browser print must not get an
        injected @page size -- the browser dialog controls paper. */
@@ -276,59 +279,6 @@ if(document.readyState === 'loading'){
     var s = document.querySelector('script[src*="assets/ui.js"]');
     return s ? s.src.replace(/ui\.js.*$/, '') : 'assets/';
   }
-  /* Booklet imposition: reorder the Statement pages Paged.js produced
-     into Letter-landscape sheets, 2-up, saddle-stitch order, padded
-     with blanks to a multiple of 4. Hebrew binds on the right, so the
-     first page sits on the right half of the outside sheet; English
-     mirrors. Print double-sided, flip on short edge, fold in half. */
-  function imposeBooklet(doc){
-    var pages = Array.prototype.slice.call(
-      doc.querySelectorAll('.pagedjs_page'));
-    if(!pages.length) return 0;
-    var total = Math.ceil(pages.length / 4) * 4;
-    /* Freeze page numbers as text: margin-box counters renumber in
-       DOM order once pages move into sheets. */
-    pages.forEach(function(p, i){
-      var mc = p.querySelector(
-        '.pagedjs_margin-bottom-center .pagedjs_margin-content');
-      if(mc) mc.textContent = (i + 1) + ' / ' + pages.length;
-    });
-    function pageAt(n){ /* 1-based; blank past the end */
-      if(n <= pages.length) return pages[n - 1];
-      var blank = doc.createElement('div');
-      blank.className = 'pagedjs_page booklet-blank';
-      return blank;
-    }
-    var wrap = doc.createElement('div');
-    wrap.className = 'booklet-sheets';
-    var sheets = 0;
-    for(var i = 0; i < total / 4; i++){
-      var a = 2 * i + 1, b = total - 2 * i;      /* outside: a | b */
-      var c = b - 1, d = a + 1;                  /* inside:  d | c */
-      /* Outside sheet, both languages: back cover left, page a right.
-         Inside sheet: English reads left-to-right (d left, c right);
-         Hebrew right-to-left (d right, c left). */
-      [[b, a], en ? [d, c] : [c, d]].forEach(function(halves){
-        var sheet = doc.createElement('div');
-        sheet.className = 'booklet-sheet';
-        halves.forEach(function(n){ sheet.appendChild(pageAt(n)); });
-        wrap.appendChild(sheet); sheets++;
-      });
-    }
-    doc.body.innerHTML = '';
-    doc.body.appendChild(wrap);
-    var st = doc.createElement('style');
-    st.textContent =
-      '.booklet-sheet{display:flex;width:11in;height:8.5in;' +
-      'margin:12px auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
-      '.booklet-sheet .pagedjs_page{margin:0;box-shadow:none;flex:none}' +
-      '.booklet-sheet .pagedjs_margin-bottom-center ' +
-      '.pagedjs_margin-content::after{content:none!important}' +
-      '@media print{.booklet-sheet{margin:0;box-shadow:none;' +
-      'page-break-after:always}}';
-    doc.head.appendChild(st);
-    return sheets;
-  }
   function pagedPreview(){
     buildFootnotes();
     var art = document.querySelector('article.art');
@@ -339,7 +289,21 @@ if(document.readyState === 'loading'){
       (opts.images ? '' : ' print-no-images') +
       (opts.facts ? '' : ' print-no-facts');
     root.setAttribute('dir', en ? 'ltr' : 'rtl');
-    root.appendChild(art.cloneNode(true));
+    root.style.setProperty('--pf', opts.fontPt / 12);
+    var artClone = art.cloneNode(true);
+    /* Same note cited repeatedly = one footnote (Motti's Maggid PDF
+       showed notes 1-3 identical). Later citations become a plain
+       superscript with the first footnote's number. */
+    var seenNotes = {}, noteSeq = 0;
+    artClone.querySelectorAll('.fn-foot').forEach(function(sp){
+      var id = sp.getAttribute('data-note') || sp.textContent;
+      if(seenNotes[id]){
+        var sup = document.createElement('sup');
+        sup.className = 'fn-dup'; sup.textContent = seenNotes[id];
+        sp.parentNode.replaceChild(sup, sp);
+      } else { seenNotes[id] = ++noteSeq; }
+    });
+    root.appendChild(artClone);
     var foot = document.querySelector('.print-footer');
     if(foot) root.appendChild(foot.cloneNode(true));
     var overlay = document.createElement('div');
@@ -375,8 +339,7 @@ if(document.readyState === 'loading'){
       '<style>' +
       'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
       '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}' +
-      '@page{size:' + (opts.pageSize === 'booklet' ? 'letter landscape'
-                        : PAGE_SIZES[opts.pageSize]) + ';margin:0}}' +
+      '@page{size:' + PAGE_SIZES[opts.pageSize] + ';margin:0}}' +
       '</style></head><body></body></html>');
     doc.close();
     iframe.contentWindow.PagedConfig = {auto:false};
@@ -397,18 +360,29 @@ if(document.readyState === 'loading'){
         var css = texts[0].replace(/@import[^;]+;/g, '');
         var pagedCss = texts[1].replace(/size:\s*[^;]+;/,
                                         'size:' + PAGE_SIZES[opts.pageSize] + ';');
-        if(smallPage())
+        if(smallPage()){
           pagedCss = pagedCss.replace(/margin:\s*20mm 18mm 18mm;/,
                                       'margin:14mm 12mm 12mm;');
+          /* Statement type scaled down (Motti, 2026-12-20): Letter
+             12pt body is huge on half-Letter. ~10pt body, headings
+             proportional, footnotes smaller. */
+          pagedCss += '.paged-root{font-size:calc(10pt*var(--pf,1))}' +
+            '.paged-root .art p{font-size:calc(10pt*var(--pf,1));line-height:1.65;margin:0 0 10px}' +
+            '.paged-root .art li{font-size:calc(10pt*var(--pf,1));line-height:1.65}' +
+            '.paged-root .art h2{font-size:calc(22pt*var(--pf,1))}' +
+            '.paged-root .art h3{font-size:calc(13.5pt*var(--pf,1));margin:22px 0 8px}' +
+            '.paged-root .art .subtitle{font-size:calc(10.5pt*var(--pf,1))}' +
+            '.paged-root .art .dates{font-size:calc(9.5pt*var(--pf,1))}' +
+            '.paged-root blockquote{font-size:calc(11pt*var(--pf,1));line-height:1.6}' +
+            '.paged-root .facts{grid-template-columns:repeat(2,1fr)}' +
+            '.fn-foot[data-footnote-marker]{font-size:calc(8.5pt*var(--pf,1));line-height:1.45}';
+        }
         var prev = new iframe.contentWindow.Paged.Previewer();
         return prev.preview(root.outerHTML, [mk(css), mk(pagedCss)], doc.body);
       }).then(function(flow){
-        var sheets = opts.pageSize === 'booklet' ? imposeBooklet(doc) : 0;
         status.textContent = en
-          ? flow.pages.length + ' pages' +
-            (sheets ? ' · ' + sheets + ' booklet sheets (print double-sided, flip on short edge)' : '')
-          : flow.pages.length + ' עמודים' +
-            (sheets ? ' · ' + sheets + ' דפי חוברת (הדפסה דו־צדדית, היפוך על הצלע הקצרה)' : '');
+          ? flow.pages.length + ' pages'
+          : flow.pages.length + ' עמודים';
       }).catch(function(){
         status.textContent = en ? 'Preview failed — printing endnotes instead'
                                 : 'התצוגה נכשלה — מדפיס הערות בסוף';
@@ -458,6 +432,24 @@ if(document.readyState === 'loading'){
       lab.appendChild(document.createTextNode(' ' + r[1]));
       pop.appendChild(lab);
     });
+    var fontLab = document.createElement('label');
+    fontLab.className = 'print-pop-row';
+    fontLab.appendChild(document.createTextNode(
+      (en ? 'Font size' : 'גודל גופן') + ' '));
+    var fontSel = document.createElement('select');
+    fontSel.className = 'print-pop-size';
+    [[10, en ? '10pt small' : '10 קטן'],[11,'11'],
+     [12, en ? '12pt regular' : '12 רגיל'],
+     [13, en ? '13pt large' : '13 גדול']].forEach(function(s){
+      var o = document.createElement('option');
+      o.value = s[0]; o.textContent = s[1];
+      if(opts.fontPt === s[0]) o.selected = true;
+      fontSel.appendChild(o);
+    });
+    fontSel.addEventListener('change', function(){
+      opts.fontPt = parseInt(fontSel.value, 10); apply(); });
+    fontLab.appendChild(fontSel);
+    pop.appendChild(fontLab);
     sizeLab = document.createElement('label');
     sizeLab.className = 'print-pop-row print-pop-sub';
     sizeLab.appendChild(document.createTextNode(
@@ -465,9 +457,7 @@ if(document.readyState === 'loading'){
     var sizeSel = document.createElement('select');
     sizeSel.className = 'print-pop-size';
     [['letter','Letter (8.5×11″)'],['A4','A4'],
-     ['statement','Statement (5.5×8.5″)'],
-     ['booklet', en ? 'Booklet (half-Letter, folded)'
-                    : 'חוברת (חצי־Letter, מקופלת)']].forEach(function(s){
+     ['statement','Statement (5.5×8.5″)']].forEach(function(s){
       var o = document.createElement('option');
       o.value = s[0]; o.textContent = s[1];
       if(opts.pageSize === s[0]) o.selected = true;

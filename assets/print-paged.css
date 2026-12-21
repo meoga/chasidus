@@ -8,7 +8,16 @@
   @bottom-center{content:counter(page) " / " counter(pages);direction:ltr;font-size:9pt;color:#555;padding-top:4mm}
   @footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}
 }
-.paged-root{font-size:12pt;color:#000;background:#fff}
+.paged-root{font-size:calc(12pt*var(--pf,1));color:#000;background:#fff}
+.paged-root .art p{font-size:calc(1.05rem*var(--pf,1))}
+.paged-root .art li,.paged-root .notes li{font-size:calc(1rem*var(--pf,1))}
+.paged-root .art h2{font-size:calc(clamp(2.1rem,5vw,2.9rem)*var(--pf,1))}
+.paged-root .art h3{font-size:calc(1.5rem*var(--pf,1))}
+.paged-root .art .subtitle{font-size:calc(1.08rem*var(--pf,1))}
+.paged-root .art .dates{font-size:calc(1rem*var(--pf,1))}
+.paged-root blockquote{font-size:calc(1.22rem*var(--pf,1))}
+.paged-root .facts dt{font-size:calc(.78rem*var(--pf,1))}
+.paged-root .facts dd,.paged-root .books,.paged-root .burial{font-size:calc(1rem*var(--pf,1))}
 .paged-root article.art{box-shadow:none;border:0;padding:0;max-width:none}
 .paged-root article.art>h2:first-of-type{string-set:doctitle content(text)}
 .paged-root .art p{text-align:justify;hyphens:auto}
@@ -30,7 +39,7 @@
 .paged-root.print-no-notes sup.fn{display:none!important}
 .paged-root.print-no-biblio .notes.bibliography{display:none!important}
 .paged-root.print-no-images figure,.paged-root.print-no-images img{display:none!important}
-.paged-root.print-no-facts .facts{display:none!important}
+.paged-root.print-no-facts .facts,.paged-root.print-no-facts .books,.paged-root.print-no-facts .burial{display:none!important}
 .paged-root.print-footnotes .notes:not(.bibliography){display:none!important}
 .paged-root.print-footnotes sup.fn{display:none!important}
 .paged-root.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify}
@@ -40,7 +49,7 @@
 /* Footnote entries must be blocks in the footnote area, else the area
    collapses to ~9px and notes are clipped (Motti, 2026-12-17). */
 .fn-foot[data-footnote-marker]{
-  display:list-item;list-style-position:inside;margin:0 0 4px;font-size:.9rem;line-height:1.5}
+  display:list-item;list-style-position:inside;margin:0 0 4px;font-size:calc(.9rem*var(--pf,1));line-height:1.5}
 /* Hebrew footnotes right-aligned (Motti, 2026-12-17): Paged.js moves
    notes into the page footnote area, outside the dir=rtl article root,
    so they inherited the preview shell's dir=ltr and sat left-aligned.
@@ -58,3 +67,6 @@ html:lang(en) .fn-foot[data-footnote-marker]{
 .paged-root .linkchips .chip{display:list-item;list-style:disc inside;
   border:none;background:none;box-shadow:none;border-radius:0;
   padding:1px 0;min-height:0;font-weight:600;break-inside:avoid}
+
+.paged-root .map-links{display:none!important}
+.paged-root sup.fn-dup{font-size:70%;vertical-align:super;line-height:none}
