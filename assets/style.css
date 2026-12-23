@@ -712,6 +712,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 }
 
 /* ---------- print (Motti, 2026-12-06) ---------- */
+.last-updated{font-size:.82rem;color:var(--muted);margin:28px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .print-footer{display:none}
 @media print{
   /* Force light colours on paper even in dark mode. */
