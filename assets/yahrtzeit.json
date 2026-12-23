@@ -9187,19 +9187,21 @@
  "Tevet-14": [
   {
    "id": "yosef-kotzk",
-   "name": "רבי יוסף מורגנשטרן מקוצק",
+   "name": "רבי אברהם יוסף מורגנשטרן מקוצק",
    "dateH": "י״ד טבת תרצ״ט",
    "p": 1,
-   "name_en": "Rabbi Yosef Morgenstern of Kotsk",
+   "name_en": "Rabbi Avraham Yosef Morgenstern of Kotsk",
    "en": 1,
    "sub": "בן רבי חיים ישראל מפילוב · רב ואדמו״ר בקוצק",
    "sub_en": "Son of Rabbi Chaim Yisrael of Pilov · Rabbi and Rebbe in Kotsk",
    "book": "",
    "book_en": "",
    "variants": [
+    "רבי יוסף מורגנשטרן",
     "רבי יוסלה מורגנשטרן"
    ],
    "variants_en": [
+    "Rabbi Yosef Morgenstern",
     "Rabbi Yosele Morgenstern"
    ],
    "dynasty": "kotzk",
