@@ -15,9 +15,9 @@
   var T = {
     he: { title: "הצע תיקון", page: "דף",
           details: "מה לא נכון או מה להוסיף?", detailsPh: "כתבו כאן…",
-          sources: "מקורות (לא חובה)",
+          sources: "מקורות",
           sourcesPh: "ספר, מאמר, אתר, עמוד…",
-          name: "שם (לא חובה)", email: "דוא״ל (לא חובה)",
+          name: "שם", email: "דוא״ל",
           emailHint: "מומלץ להשאיר כתובת דוא״ל — כדי שנוכל לשאול שאלה אם צריך, ולעדכן אתכם כשהתיקון יעלה לאוויר. לא חובה, והכתובת לא תפורסם.",
           send: "שליחה", sending: "שולח…", close: "סגירה",
           writeDetails: "כתבו מה לא נכון או מה להוסיף",
@@ -26,9 +26,9 @@
           thanks: "תודה! ההצעה נשלחה.", thanksSub: "נבדוק אותה בהקדם." },
     en: { title: "Suggest an edit", page: "Page",
           details: "What is wrong or what should be added?", detailsPh: "Write here…",
-          sources: "Sources (optional)",
+          sources: "Sources",
           sourcesPh: "Book, article, website, page…",
-          name: "Name (optional)", email: "Email (optional)",
+          name: "Name", email: "Email",
           emailHint: "Leaving an email address is recommended — so we can ask a question if needed, and let you know when the fix goes live. Not required, and the address will not be published.",
           send: "Send", sending: "Sending…", close: "Close",
           writeDetails: "Write what is wrong or what should be added",
@@ -160,9 +160,30 @@
     overlay.appendChild(dlg);
     document.body.appendChild(overlay);
 
-    function open() { overlay.classList.add("open"); details.focus(); }
+    function open(prefill) {
+      if (prefill) {
+        /* שאלות פתוחות (2026-12-22): a per-question "send a source"
+           link opens this dialog with the question already quoted,
+           so the reader only has to add the source. */
+        form.style.display = "";
+        thanks.style.display = "none";
+        send.disabled = false;
+        send.textContent = t.send;
+        details.value = (en ? "About the open question: "
+                            : "בנוגע לשאלה הפתוחה: ") + prefill + "\n" +
+                        (en ? "The source: " : "המקור: ");
+      }
+      overlay.classList.add("open");
+      (prefill ? sources : details).focus();
+    }
     function close() { overlay.classList.remove("open"); }
     btn.addEventListener("click", function (ev) { ev.preventDefault(); open(); });
+    document.querySelectorAll("a.oq-send").forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        open(a.getAttribute("data-q") || "");
+      });
+    });
     x.addEventListener("click", close);
     closeBtn.addEventListener("click", close);
     thanksClose.addEventListener("click", close);

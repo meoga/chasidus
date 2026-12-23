@@ -421,6 +421,9 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
   border-radius:var(--r-md);padding:18px 20px;margin:26px 0;clear:both;
 }
 .unknown h3{border:none;margin-top:0;padding-inline-start:0;font-size:1.25rem}
+.unknown .oq-intro{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.unknown .oq-send{font-size:.85rem;white-space:nowrap}
+@media print{.unknown .oq-send,.unknown .oq-intro{display:none}}
 .notes{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;clear:both}
 .notes h3{border:none;font-size:1.2rem;margin:0 0 10px;padding-inline-start:0}
 .notes ol,.notes ul{margin:0;padding-inline-start:22px;color:var(--muted);font-size:.875rem;line-height:1.6}
@@ -808,6 +811,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 .print-pop-row{display:flex;align-items:center;gap:6px;cursor:pointer}
 .print-pop-sub{padding-inline-start:1.5em}
 .print-pop-disabled{opacity:.5;cursor:default}
+.print-pop-hint{font-size:.82rem;opacity:.75;max-width:230px}
 .print-pop-size{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--ink,#111)}
 .print-pop-go{margin-top:4px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent2,#888);background:var(--accent2,#555);color:#fff;cursor:pointer;font:inherit}
 @media print{
@@ -818,6 +822,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   body.print-no-images article.art figure,body.print-no-images article.art img{display:none!important}
   /* Facts box toggle covers ספריו + מקום קבורה too (Motti, 2026-12-21) */
   body.print-no-facts article.art .facts,body.print-no-facts article.art .books,body.print-no-facts article.art .burial{display:none!important}
+  body.print-no-unknown article.art .unknown{display:none!important}
   /* True footnotes (Motti, 2026-12-17): notes float to page bottom.
      float:footnote is supported by WeasyPrint/Prince; Chrome/Firefox
      print ignore it — JS only restructures when CSS.supports says the
@@ -841,3 +846,57 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 html[lang="en"] body{font-family:Inter,Heebo,system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang="en"] .lang-toggle,html[lang="en"] .theme-toggle,html[lang="en"] .print-btn,
 html[lang="en"] blockquote .src{font-family:Inter,Heebo,system-ui,sans-serif}
+
+/* ---------- yahrtzeit calendar (2026-12-22) ---------- */
+.yz-controls{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin:18px 0 22px;box-shadow:var(--shadow-sm)}
+.yz-navrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.yz-navrow button,.yz-filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 15px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow-sm)}
+.yz-navrow button:hover,.yz-filters button:hover{border-color:var(--accent2);color:var(--accent2)}
+.yz-navrow button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+html[data-theme="dark"] .yz-navrow button.active{color:#10160f}
+.yz-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.yz-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-md);padding:7px 12px;min-width:76px;box-shadow:var(--shadow-sm)}
+.yz-chip span{font-size:.78rem;color:var(--muted);font-weight:600}
+.yz-chip b{font-size:.95rem;line-height:1.25}
+.yz-chip small{color:var(--accent2);font-weight:700;font-size:.78rem}
+.yz-chip.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.yz-chip.is-today{outline:2px solid var(--accent2);outline-offset:-2px}
+.yz-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:2px 0 12px}
+.yz-daybtn{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-sm);padding:5px 2px;min-height:2.6rem}
+.yz-daybtn b{font-size:.92rem;line-height:1.2}
+.yz-daybtn small{color:var(--accent2);font-weight:700;font-size:.72rem;line-height:1.2}
+.yz-daybtn .yz-zero{color:var(--line)}
+.yz-daybtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.yz-daybtn.active small{color:inherit}
+html[data-theme="dark"] .yz-daybtn.active{color:#10160f}
+.yz-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.yz-filters input[type="search"],.yz-filters select{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:.92rem;box-shadow:var(--shadow-sm)}
+.yz-filters input[type="search"]{flex:1 1 200px;min-width:0}
+.yz-check{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:.9rem}
+.yz-h2{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.6rem;margin:34px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.yz-day h3{font-size:1.12rem;margin:22px 0 10px}
+.yz-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:1px 10px;margin-inline-start:8px;vertical-align:middle}
+.yz-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.yz-card{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-sm)}
+.yz-card.edited{border-inline-start:4px solid var(--accent2)}
+.yz-card.unedited{opacity:.66}
+.yz-card.unedited h4 a{color:var(--muted)}
+.yz-badge{flex:0 0 58px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 4px;align-self:flex-start}
+.yz-badge b{display:block;font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.35rem;line-height:1.15;color:var(--accent)}
+.yz-badge span{font-size:.8rem;color:var(--muted);font-weight:600}
+.yz-card-body{min-width:0}
+.yz-card h4{margin:0 0 4px;font-size:1.05rem;line-height:1.4}
+.yz-card p{margin:0 0 4px;font-size:.9rem}
+.yz-sub{color:var(--muted)}
+.yz-book{color:var(--muted);font-size:.86rem}
+.yz-meta{color:var(--muted);font-size:.86rem}
+.yz-links{font-size:.88rem;font-weight:600}
+.yz-month{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);padding:6px 18px 14px;margin:10px 0}
+.yz-month summary{cursor:pointer;font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.25rem;font-weight:700;padding:10px 0}
+@media(max-width:640px){
+  .yz-controls{top:0;padding:10px}
+  .yz-grid{grid-template-columns:repeat(6,1fr)}
+  .yz-cards{grid-template-columns:1fr}
+  .yz-filters select{flex:1 1 140px;min-width:0}
+}
+@media print{.yz-controls{display:none}.yz-card{break-inside:avoid}}

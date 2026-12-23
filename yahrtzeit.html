@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יארצייטן · אנציקלופדיה חסידית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="index.html" data-i18n="brand">אנציקלופדיה חסידית</a>
+<nav class="nav"><a href="index.html" data-i18n="nav_home">ראשי</a><a href="rebbes.html" data-i18n="nav_rebbes">אדמו״רים</a><a href="dynasties.html" data-i18n="nav_dynasties">שושלות</a><a href="towns.html" data-i18n="nav_towns">ערים</a><a href="topics.html" data-i18n="nav_topics">נושאים</a><a href="timeline.html" data-i18n="nav_timeline">ציר זמן</a><a href="yahrtzeit.html" data-i18n="nav_yahrtzeit">יארצייטן</a><a href="sources.html" data-i18n="nav_sources">מקורות</a></nav>
+<div class="top-actions">
+<form class="searchbar" action="search.html" method="get"><input type="search" name="q" placeholder="חיפוש…" aria-label="חיפוש" data-i18n-ph="search_ph" data-i18n-aria="search_aria"><button type="submit" data-i18n="search_btn">חיפוש</button></form>
+<button id="langToggle" class="lang-toggle" type="button" data-twin="en/yahrtzeit.html">EN</button>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="החלפת ערכת נושא">☾</button>
+<button class="print-btn" type="button" onclick="window.print()">הדפס</button>
+</div>
+</header>
+<div class="notice-banner"><span data-i18n="banner_main">האתר נמצא בעריכה — טרם מוכן לשימוש מלא</span> · <span data-i18n="banner_count" data-banner="count">… ערכים נערכו</span><span data-banner="weekwrap" hidden> · <span data-i18n="banner_week" data-banner="week">… נוספו השבוע</span></span> · <a href="edited.html" data-i18n="banner_link">ראו את הערכים שנערכו ←</a></div>
+<p class="crumbs"><a href="index.html" data-i18n="nav_home">ראשי</a> / <span>יארצייטן</span></p><div class="sec-head"><h2>יארצייטן</h2><p id="yz-today-line"></p></div><p class="muted" id="yz-sunset"></p><p class="fine">יארצייט שחל באדר בשנה פשוטה מצוין באדר ב׳ בשנה מעוברת; יארצייט של ל׳ בחשון או בכסלו, בשנה שהחודש חסר בה, מצוין בכ״ט.</p><div id="yz-app" data-lang="he" data-assets="assets/"></div>
+<footer><span data-i18n="footer_pre">אנציקלופדיה חסידית — לתולדות החסידות, אדמו״ריה ושושלותיה.</span> · <a href="sources.html"><span data-i18n="footer_sources">המקורות</span></a> · <a href="edited.html"><span data-i18n="footer_edited">ערכים שנערכו</span></a></footer>
+</div>
+<script src="assets/lang.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/refs.js"></script>
+<script src="assets/suggest.js"></script>
+<script src="assets/banner.js" data-assets="assets/"></script>
+<script src="assets/previews.js" data-assets="assets/"></script>
+<script src="assets/yahrtzeit-page.js"></script>
+</body>
+</html>

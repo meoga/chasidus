@@ -40,6 +40,7 @@
 .paged-root.print-no-biblio .notes.bibliography{display:none!important}
 .paged-root.print-no-images figure,.paged-root.print-no-images img{display:none!important}
 .paged-root.print-no-facts .facts,.paged-root.print-no-facts .books,.paged-root.print-no-facts .burial{display:none!important}
+.paged-root.print-no-unknown .unknown{display:none!important}
 .paged-root.print-footnotes .notes:not(.bibliography){display:none!important}
 .paged-root.print-footnotes sup.fn{display:none!important}
 .paged-root.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify}

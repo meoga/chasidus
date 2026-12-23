@@ -210,8 +210,8 @@ if(document.readyState === 'loading'){
                  : 'אפשרויות הדפסה, או שמירה כ־PDF מתוך חלון ההדפסה';
   btn.removeAttribute('onclick');
   var KEY = 'chs-print-opts';
-  var opts = {notes:true, biblio:true, images:true, footnotes:true, facts:true,
-              pageSize:'letter', fontPt:12};
+  var opts = {notes:true, biblio:true, images:true, footnotes:true, facts:true, unknown:true,
+              booklet:false, pageSize:'letter', fontPt:12};
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     for(var k in opts) if(typeof saved[k] === 'boolean') opts[k] = saved[k];
@@ -220,10 +220,21 @@ if(document.readyState === 'loading'){
     if([10,11,12,13].indexOf(saved.fontPt) >= 0) opts.fontPt = saved.fontPt;
   }catch(e){}
   /* Statement = half-Letter 5.5x8.5in. No CSS 'statement' keyword,
-     so explicit dimensions. (Booklet option removed 2026-12-20;
-     a saved 'booklet' falls back to Letter above.) */
+     so explicit dimensions. */
   var PAGE_SIZES = {letter:'letter', A4:'A4', statement:'5.5in 8.5in'};
-  function smallPage(){ return opts.pageSize === 'statement'; }
+  /* Booklet (Motti, 2026-12-22, restored after Dec 20 removal):
+     paginate at half-sheet size, then impose 2-up on landscape
+     sheets. English binds at the left edge, Hebrew at the right
+     edge, so Hebrew imposition mirrors English (see imposeBooklet).
+     Duplex: flip on short edge. */
+  var BOOKLET = {
+    letter:{sheet:'11in 8.5in', page:'5.5in 8.5in',
+            sheetW:'11in', sheetH:'8.5in'},
+    A4:{sheet:'297mm 210mm', page:'148.5mm 210mm',
+        sheetW:'297mm', sheetH:'210mm'}
+  };
+  function bookletSpec(){ return BOOKLET[opts.pageSize] || BOOKLET.letter; }
+  function smallPage(){ return opts.pageSize === 'statement' || opts.booklet; }
   var pop = null;
   var footBuilt = false;
   function buildFootnotes(){
@@ -250,6 +261,7 @@ if(document.readyState === 'loading'){
     document.body.classList.toggle('print-no-biblio', !opts.biblio);
     document.body.classList.toggle('print-no-images', !opts.images);
     document.body.classList.toggle('print-no-facts', !opts.facts);
+    document.body.classList.toggle('print-no-unknown', !opts.unknown);
     document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
     /* Print font size (Motti, 2026-12-21): 10/11/12/13pt, default 12
        = current. --pf scales body/headings/footnotes in print CSS;
@@ -279,15 +291,64 @@ if(document.readyState === 'loading'){
     var s = document.querySelector('script[src*="assets/ui.js"]');
     return s ? s.src.replace(/ui\.js.*$/, '') : 'assets/';
   }
+  /* Impose paginated pages 2-up for fold-and-staple booklet.
+     Logical pages padded with blanks to a multiple of 4. For sheet i
+     of total/4, English (left-edge binding):
+       front [total-2i | 2i+1]   back [2i+2 | total-2i-1]
+     so page 2 falls behind the cover and the opened spread reads
+     [2|3]. Hebrew binds at the right edge: mirror each side,
+       front [2i+1 | total-2i]   back [total-2i-1 | 2i+2]
+     cover on the left half, page 2 behind it, spread reads [3|2]
+     right-to-left. Print duplex flip-on-short-edge either way. */
+  function imposeBooklet(doc){
+    var pages = [].slice.call(doc.querySelectorAll('.pagedjs_page'));
+    var n = pages.length;
+    var total = Math.ceil(n / 4) * 4;
+    var wrap = doc.createElement('div');
+    wrap.className = 'booklet-wrap';
+    function slot(pnum){
+      var d = doc.createElement('div');
+      d.className = 'booklet-slot';
+      d.setAttribute('data-page', pnum <= n ? pnum : 'blank');
+      if(pnum <= n){
+        var pg = pages[pnum - 1];
+        pg.style.margin = '0';
+        pg.style.boxShadow = 'none';
+        d.appendChild(pg);
+      } else {
+        d.className += ' booklet-blank';
+      }
+      return d;
+    }
+    for(var i = 0; i < total / 4; i++){
+      var sides = en
+        ? [[total - 2*i, 2*i + 1], [2*i + 2, total - 2*i - 1]]
+        : [[2*i + 1, total - 2*i], [total - 2*i - 1, 2*i + 2]];
+      sides.forEach(function(side, s){
+        var sheet = doc.createElement('div');
+        sheet.className = 'booklet-sheet';
+        sheet.setAttribute('data-sheet', i + 1);
+        sheet.setAttribute('data-side', s === 0 ? 'front' : 'back');
+        side.forEach(function(pnum){ sheet.appendChild(slot(pnum)); });
+        wrap.appendChild(sheet);
+      });
+    }
+    doc.body.innerHTML = '';
+    doc.body.appendChild(wrap);
+    return total / 4;
+  }
   function pagedPreview(){
-    buildFootnotes();
+    if(opts.footnotes && opts.notes) buildFootnotes();
     var art = document.querySelector('article.art');
     if(!art){ window.print(); return; }
     var root = document.createElement('div');
-    root.className = 'paged-root print-footnotes' +
+    root.className = 'paged-root' +
+      ((opts.footnotes && opts.notes) ? ' print-footnotes' : '') +
+      (opts.notes ? '' : ' print-no-notes') +
       (opts.biblio ? '' : ' print-no-biblio') +
       (opts.images ? '' : ' print-no-images') +
-      (opts.facts ? '' : ' print-no-facts');
+      (opts.facts ? '' : ' print-no-facts') +
+      (opts.unknown ? '' : ' print-no-unknown');
     root.setAttribute('dir', en ? 'ltr' : 'rtl');
     root.style.setProperty('--pf', opts.fontPt / 12);
     var artClone = art.cloneNode(true);
@@ -338,8 +399,18 @@ if(document.readyState === 'loading'){
       '<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">' +
       '<style>' +
       'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
-      '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}' +
-      '@page{size:' + PAGE_SIZES[opts.pageSize] + ';margin:0}}' +
+      (opts.booklet
+        ? '.booklet-sheet{display:flex;background:#fff;margin:12px auto;' +
+          'width:' + bookletSpec().sheetW + ';height:' + bookletSpec().sheetH + ';' +
+          'box-shadow:0 2px 12px rgba(0,0,0,.35);overflow:hidden}' +
+          '.booklet-slot{flex:0 0 50%;height:100%;overflow:hidden;background:#fff}' +
+          '@media screen{.booklet-slot+.booklet-slot{border-left:1px dashed #bbb}}' +
+          '@media print{body{background:#fff}.booklet-sheet{margin:0;box-shadow:none;' +
+          'page-break-after:always;break-after:page}' +
+          '.booklet-sheet:last-child{page-break-after:auto;break-after:auto}' +
+          '@page{size:' + bookletSpec().sheet + ';margin:0}}'
+        : '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}' +
+          '@page{size:' + PAGE_SIZES[opts.pageSize] + ';margin:0}}') +
       '</style></head><body></body></html>');
     doc.close();
     iframe.contentWindow.PagedConfig = {auto:false};
@@ -359,7 +430,8 @@ if(document.readyState === 'loading'){
         };
         var css = texts[0].replace(/@import[^;]+;/g, '');
         var pagedCss = texts[1].replace(/size:\s*[^;]+;/,
-                                        'size:' + PAGE_SIZES[opts.pageSize] + ';');
+          'size:' + (opts.booklet ? bookletSpec().page
+                                  : PAGE_SIZES[opts.pageSize]) + ';');
         if(smallPage()){
           pagedCss = pagedCss.replace(/margin:\s*20mm 18mm 18mm;/,
                                       'margin:14mm 12mm 12mm;');
@@ -380,9 +452,18 @@ if(document.readyState === 'loading'){
         var prev = new iframe.contentWindow.Paged.Previewer();
         return prev.preview(root.outerHTML, [mk(css), mk(pagedCss)], doc.body);
       }).then(function(flow){
-        status.textContent = en
-          ? flow.pages.length + ' pages'
-          : flow.pages.length + ' עמודים';
+        if(opts.booklet){
+          var sheets = imposeBooklet(doc);
+          status.textContent = en
+            ? flow.pages.length + ' pages · ' + sheets +
+              ' sheets — print double-sided (flip on short edge), fold & staple'
+            : flow.pages.length + ' עמודים · ' + sheets +
+              ' גיליונות — הדפסה דו־צדדית (היפוך על הצד הקצר), קיפול וסיכה; הכריכה מימין';
+        } else {
+          status.textContent = en
+            ? flow.pages.length + ' pages'
+            : flow.pages.length + ' עמודים';
+        }
       }).catch(function(){
         status.textContent = en ? 'Preview failed — printing endnotes instead'
                                 : 'התצוגה נכשלה — מדפיס הערות בסוף';
@@ -403,21 +484,32 @@ if(document.readyState === 'loading'){
       ['footnotes', en ? 'Footnotes at page bottom' : 'הערות בתחתית העמוד'],
       ['biblio', en ? 'Selected bibliography' : 'מקורות נבחרים'],
       ['images', en ? 'Images' : 'תמונות'],
-      ['facts', en ? 'Facts box' : 'תיבת עובדות']
+      ['facts', en ? 'Facts box' : 'תיבת עובדות'],
+      ['unknown', en ? 'Open questions' : 'שאלות פתוחות'],
+      ['booklet', en ? 'Booklet (fold & staple)' : 'חוברת (קיפול וסיכה)']
     ];
     var sizeLab = null;
+    var sizeSelRef = null;
+    var bookletHint = null;
     var cbs = {};
     function syncSizeRow(){
-      /* Size only with notes+footnotes (Paged.js preview); footnotes
-         row disabled+unchecked while notes are off. */
+      /* Size only with the Paged.js preview (notes+footnotes, or
+         booklet); footnotes row disabled+unchecked while notes off.
+         Booklet sheets are Letter/A4 landscape — no Statement. */
       if(cbs.footnotes){
         cbs.footnotes.disabled = !opts.notes;
         cbs.footnotes.checked = !!opts.footnotes;
         cbs.footnotes.closest('label').classList.toggle(
           'print-pop-disabled', !opts.notes);
       }
+      if(opts.booklet && opts.pageSize === 'statement'){
+        opts.pageSize = 'letter';
+        if(sizeSelRef) sizeSelRef.value = 'letter';
+        apply();
+      }
       if(sizeLab) sizeLab.style.display =
-        (opts.notes && opts.footnotes) ? '' : 'none';
+        ((opts.notes && opts.footnotes) || opts.booklet) ? '' : 'none';
+      if(bookletHint) bookletHint.style.display = opts.booklet ? '' : 'none';
     }
     rows.forEach(function(r){
       var lab = document.createElement('label');
@@ -432,6 +524,12 @@ if(document.readyState === 'loading'){
       lab.appendChild(document.createTextNode(' ' + r[1]));
       pop.appendChild(lab);
     });
+    bookletHint = document.createElement('div');
+    bookletHint.className = 'print-pop-hint';
+    bookletHint.textContent = en
+      ? 'Double-sided, flip on short edge; fold & staple at the left.'
+      : 'דו־צדדי, היפוך על הצד הקצר; קיפול וסיכה מימין.';
+    pop.appendChild(bookletHint);
     var fontLab = document.createElement('label');
     fontLab.className = 'print-pop-row';
     fontLab.appendChild(document.createTextNode(
@@ -465,6 +563,7 @@ if(document.readyState === 'loading'){
     });
     sizeSel.addEventListener('change', function(){
       opts.pageSize = sizeSel.value; apply(); });
+    sizeSelRef = sizeSel;
     sizeLab.appendChild(sizeSel);
     pop.appendChild(sizeLab);
     syncSizeRow();
@@ -473,7 +572,7 @@ if(document.readyState === 'loading'){
     go.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
     go.addEventListener('click', function(){
       apply(); close();
-      if(opts.footnotes && opts.notes){ pagedPreview(); }
+      if(opts.booklet || (opts.footnotes && opts.notes)){ pagedPreview(); }
       else{ window.print(); }
     });
     pop.appendChild(go);

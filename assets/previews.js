@@ -16,7 +16,7 @@ function keyOf(a){
 }
 function eligible(a){
   if(!a || !a.closest) return null;
-  if(!a.closest('.art')) return null;
+  if(!a.closest('.art, .yz-card')) return null;
   if(a.closest('.tree, .rlist, .relations, .notes, .toc, .linkchips, sup.fn'))
     return null;
   var k = keyOf(a);
