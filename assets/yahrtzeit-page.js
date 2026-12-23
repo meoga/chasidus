@@ -190,7 +190,20 @@ function render(){
  try{history.replaceState(null,'','#'+slug(h.m,h.d));}catch(e){}
 }
 function setSelected(d){selectedIso=iso(d);render();}
-function renderFiltered(){render();var c=app.querySelector('.yz-controls');if(c&&c.getBoundingClientRect().bottom<0){var m=app.querySelector('#yz-main');if(m)m.scrollIntoView();}}
+function scrollToResults(smooth){
+ /* Always bring results into view on search/filter/calendar clicks:
+    the panel is tall enough that filtered results otherwise sit
+    below the fold with no visible change. #yz-main carries a
+    scroll-margin-top (style.css) sized to the sticky header plus
+    the filter row, so the search box stays on screen above the
+    results while typing. Instant for keystrokes (smooth scrolling
+    fights typing), smooth for discrete clicks/changes. */
+ requestAnimationFrame(function(){
+   var m=app.querySelector('#yz-main');
+   if(m)m.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});
+ });
+}
+function renderFiltered(smooth){render();scrollToResults(smooth);}
 function gotoAbstract(m,d){
  var nd=nextOccurrence(m,d);
  if(nd){setSelected(nd);return;}
@@ -244,12 +257,12 @@ app.addEventListener('click',function(ev){
    else if(nav==='today')setSelected(today);
    else if(nav==='tomorrow')setSelected(addDays(today,1));
  }else if(b.getAttribute('data-iso'))setSelected(parseIso(b.getAttribute('data-iso')));
- else if(b.getAttribute('data-month'))gotoAbstract(b.getAttribute('data-month'),abstract?abstract.day:1);
- else if(b.getAttribute('data-day'))gotoAbstract(abstract?abstract.month:'Tevet',+b.getAttribute('data-day'));
+ else if(b.getAttribute('data-month')){gotoAbstract(b.getAttribute('data-month'),abstract?abstract.day:1);scrollToResults(true);}
+ else if(b.getAttribute('data-day')){gotoAbstract(abstract?abstract.month:'Tevet',+b.getAttribute('data-day'));scrollToResults(true);}
  else if(b.id==='yz-clear'){
    state={q:'',dynasty:'',town:'',edited:false};
    app.querySelector('#yz-q').value='';app.querySelector('#yz-dynasty').value='';
-   app.querySelector('#yz-town').value='';app.querySelector('#yz-edited').checked=false;render();
+   app.querySelector('#yz-town').value='';app.querySelector('#yz-edited').checked=false;render();scrollToResults(true);
  }
 });
 app.addEventListener('toggle',function(ev){
@@ -260,12 +273,12 @@ app.addEventListener('toggle',function(ev){
  }
 },true);
 app.addEventListener('input',function(ev){
- if(ev.target.id==='yz-q'){state.q=ev.target.value;renderFiltered();}
+ if(ev.target.id==='yz-q'){state.q=ev.target.value;renderFiltered(false);}
 });
 app.addEventListener('change',function(ev){
- if(ev.target.id==='yz-dynasty'){state.dynasty=ev.target.value;renderFiltered();}
- if(ev.target.id==='yz-town'){state.town=ev.target.value;renderFiltered();}
- if(ev.target.id==='yz-edited'){state.edited=ev.target.checked;renderFiltered();}
+ if(ev.target.id==='yz-dynasty'){state.dynasty=ev.target.value;renderFiltered(true);}
+ if(ev.target.id==='yz-town'){state.town=ev.target.value;renderFiltered(true);}
+ if(ev.target.id==='yz-edited'){state.edited=ev.target.checked;renderFiltered(true);}
 });
 Promise.all([
  fetch(assets+'hebcal.json').then(function(r){return r.json();}),
