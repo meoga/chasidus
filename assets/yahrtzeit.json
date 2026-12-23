@@ -3159,6 +3159,35 @@
  ],
  "Cheshvan-3": [
   {
+   "id": "yitzchak-zelig-sokolov",
+   "name": "רבי יצחק זליג מורגנשטרן מסוקולוב",
+   "dateH": "ג׳ חשון ת״ש",
+   "p": 1,
+   "name_en": "Rabbi Yitzchak Zelig Morgenstern of Sokołów",
+   "en": 1,
+   "sub": "בן רבי חיים ישראל מפילוב · רב ואדמו״ר בסוקולוב",
+   "sub_en": "Son of Rabbi Chaim Yisrael of Pilov · Rabbi and Rebbe in Sokołów",
+   "book": "תורתו לוקטה ב״שארית יצחק״ (תל אביב תשמ״ט)",
+   "book_en": "His teaching was collected in <i>She'erit Yitzchak</i> (Tel Aviv 5749)",
+   "variants": [
+    "הרבי מסוקולוב"
+   ],
+   "variants_en": [
+    "the Rebbe of Sokołów"
+   ],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "sokolov",
+   "town_name": "סוקולוב",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1867 — 1939"
+  },
+  {
    "id": "yisrael-friedman-ruzhin",
    "name": "רבי ישראל פרידמן מרוז׳ין",
    "dateH": "ג׳ חשון תרי״א",
@@ -3319,31 +3348,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "7 August 1853 — 1912"
-  },
-  {
-   "id": "yitzchak-zelig-sokolov",
-   "name": "רבי יצחק זליג מורגנשטרן מסוקולוב",
-   "dateH": "ג׳ חשון ת״ש",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור רביעי לרבי מנחם מנדל מקוצק; רב ואדמו״ר בסוקולוב",
-   "sub_en": "",
-   "book": "שארית יצחק (ליקוטי תורתו; תל אביב תשמ״ט)",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "sokolov",
-   "town_name": "סוקולוב",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1867–1939"
   },
   {
    "id": "moshe-simcha-alfasi-mavapvatsahnah",
@@ -9205,6 +9209,35 @@
  ],
  "Tevet-14": [
   {
+   "id": "yosef-kotzk",
+   "name": "רבי יוסף מורגנשטרן מקוצק",
+   "dateH": "י״ד טבת תרצ״ט",
+   "p": 1,
+   "name_en": "Rabbi Yosef Morgenstern of Kotsk",
+   "en": 1,
+   "sub": "בן רבי חיים ישראל מפילוב · רב ואדמו״ר בקוצק",
+   "sub_en": "Son of Rabbi Chaim Yisrael of Pilov · Rabbi and Rebbe in Kotsk",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "רבי יוסלה מורגנשטרן"
+   ],
+   "variants_en": [
+    "Rabbi Yosele Morgenstern"
+   ],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "kotzk",
+   "town_name": "קוצק",
+   "town_name_en": "Kotzk",
+   "town_en": 1,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "— 1939"
+  },
+  {
    "id": "vy-yitzchak-katzenellenbogen-mstepyn",
    "name": "רבי וי יצחק קצנלנבוגן מסטעפין",
    "dateH": "י״ד טבת תרל״ד",
@@ -9228,31 +9261,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 3 January 1874"
-  },
-  {
-   "id": "yosef-kotzk",
-   "name": "רבי יוסף מורגנשטרן מקוצק",
-   "dateH": "י״ד טבת תרצ״ט",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור רביעי לרבי מנחם מנדל מקוצק; רב ואדמו״ר בקוצק",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "kotzk",
-   "town_name": "קוצק",
-   "town_name_en": "Kotzk",
-   "town_en": 1,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "–1939"
   }
  ],
  "Tevet-15": [
@@ -9690,6 +9698,31 @@
    "datesG": "1787/88 — 1849"
   },
   {
+   "id": "mendel-meir-sokolov-kotzk",
+   "name": "רבי מנדל מאיר מורגנשטרן מסוקולוב־קוצק",
+   "dateH": "י״ט טבת תשע״ד",
+   "p": 1,
+   "name_en": "Rabbi Mendel Meir Morgenstern of Sokołów–Kotsk",
+   "en": 1,
+   "sub": "אדמו״ר לשרידי חסידי סוקולוב־קוצק בתל אביב · מהדיר שארית יצחק",
+   "sub_en": "Rebbe of the surviving Sokołów–Kotsk chassidim in Tel Aviv · editor of <i>She'erit Yitzchak</i>",
+   "book": "ההדיר: שארית יצחק לסבו רבי יצחק זליג מסוקולוב (תל אביב תשמ״ט)",
+   "book_en": "Edited: <i>She'erit Yitzchak</i> by his grandfather Rabbi Yitzchak Zelig of Sokołów (Tel Aviv 5749)",
+   "variants": [],
+   "variants_en": [],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "tel-aviv",
+   "town_name": "תל אביב",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1921–2013"
+  },
+  {
    "id": "shlomo-zalman-frankel-debica",
    "name": "רבי שלמה זלמן פרנקל מדמביץ",
    "dateH": "י״ט טבת תרצ״ח",
@@ -9788,31 +9821,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 7 January 1904"
-  },
-  {
-   "id": "mendel-meir-sokolov-kotzk",
-   "name": "רבי מנדל מאיר מורגנשטרן מסוקולוב־קוצק",
-   "dateH": "י״ט טבת תשע״ד",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור שישי לרבי מנחם מנדל מקוצק; אדמו״ר מסוקולוב־קוצק בתל אביב",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "tel-aviv",
-   "town_name": "תל אביב",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1921–2013"
   }
  ],
  "Tevet-20": [
@@ -13710,6 +13718,35 @@
  ],
  "Shevat-29": [
   {
+   "id": "tzvi-hirsch-likov",
+   "name": "רבי צבי הירש מורגנשטרן מליקוב",
+   "dateH": "כ״ט שבט",
+   "p": 1,
+   "name_en": "Rabbi Tzvi Hirsch Morgenstern of Likov",
+   "en": 1,
+   "sub": "בן רבי חיים ישראל מפילוב · אדמו״ר בליקוב · בעל ״עטרת צבי״",
+   "sub_en": "Son of Rabbi Chaim Yisrael of Pilov · Rebbe in Likov · Author of <i>Ateret Tzvi</i>",
+   "book": "״עטרת צבי״ על בראשית (תרצ״ד)",
+   "book_en": "<i>Ateret Tzvi</i> on Bereishis (5694)",
+   "variants": [
+    "רבי הירשלי מלוקוב"
+   ],
+   "variants_en": [
+    "Rabbi Hirschle of Łuków"
+   ],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "likov",
+   "town_name": "ליקוב (לוקוב)",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1858 — 1920"
+  },
+  {
    "id": "david-bukovsk",
    "name": "רבי דוד שפירא מבוקאווסק",
    "dateH": "כ״ט שבט תרפ״ד",
@@ -13808,31 +13845,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5620 — 4 February 1905"
-  },
-  {
-   "id": "tzvi-hirsch-likov",
-   "name": "רבי צבי הירש מורגנשטרן מליקוב",
-   "dateH": "כ״ט שבט",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בן רבי חיים ישראל מפילוב; אדמו״ר בליקוב; בעל 'עטרת צבי'",
-   "sub_en": "",
-   "book": "עטרת צבי",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "likov",
-   "town_name": "ליקוב (לוקוב)",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1858–1920"
   }
  ],
  "Shevat-30": [
@@ -14966,13 +14978,13 @@
    "id": "moshe-mordechai-pilov",
    "name": "רבי משה מרדכי מורגנשטרן מפילוב",
    "dateH": "י״ד אדר תרפ״ט",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בן רבי חיים ישראל מפילוב; אדמו״ר מפילוב; בעל 'מדרש משה'",
-   "sub_en": "",
-   "book": "מדרש משה ('מדרכי משה')",
-   "book_en": "",
+   "p": 1,
+   "name_en": "Rabbi Moshe Mordechai Morgenstern of Pilov",
+   "en": 1,
+   "sub": "בן רבי חיים ישראל מפילוב · אדמו״ר מפילוב · בעל ״מדרש משה״",
+   "sub_en": "Son of Rabbi Chaim Yisrael of Pilov · Rebbe of Pilov · Author of <i>Midrash Moshe</i>",
+   "book": "״מדרש משה״ ו״מדרכי משה״ על התורה",
+   "book_en": "<i>Midrash Moshe</i> and <i>Midrakhei Moshe</i> on the Torah",
    "variants": [],
    "variants_en": [],
    "dynasty": "kotzk",
@@ -14983,9 +14995,9 @@
    "town_name": "פילוב (פולאווי)",
    "town_name_en": "",
    "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1859–1929"
+   "burial_he": "וורשה, בית העלמין בגנשה",
+   "burial_en": "Poland, Warsaw (the Gęsia cemetery)",
+   "datesG": "1862 — 1929"
   },
   {
    "id": "shaul-yechezkel-malytashyk",
@@ -16073,6 +16085,34 @@
  ],
  "Adar-24": [
   {
+   "id": "yechiel-meir-kotzk",
+   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק־לומאז׳",
+   "dateH": "כ״ד אדר תשל״ד",
+   "p": 1,
+   "name_en": "Rabbi Yechiel Meir Morgenstern of Kotsk–Łomża",
+   "en": 1,
+   "sub": "בן רבי צבי הירש מלומאז׳ה · מייסד מדרש יחיאל־קאצק בבני ברק",
+   "sub_en": "Son of Rabbi Tzvi Hirsh of Łomża · founder of Midrash Yechiel–Kotsk in Bnei Brak",
+   "book": "ההדיר: דברי אבי״ב · ביכורי אבי״ב · ליקוטי אבי״ב · בינת משה; חיבר: תולדות חזקיה די סילוה",
+   "book_en": "Edited: <i>Divrei Aviv</i> · <i>Bikurei Aviv</i> · <i>Likutei Aviv</i> · <i>Binat Moshe</i>; authored: <i>Toldot Chizkiyah di Silva</i>",
+   "variants": [
+    "רבי יחיאל מאיר מורגנשטרן מלומאז׳־קוצק",
+    "רבי יחיאל מאיר מקאצק־לומאז׳"
+   ],
+   "variants_en": [],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "bnei-brak",
+   "town_name": "בני ברק",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1894–1974"
+  },
+  {
    "id": "avraham-mordechai-shalom-taub-mpvmryn",
    "name": "רבי אברהם מרדכי שלום טויב מפומרין",
    "dateH": "כ״ד אדר תרע״ז",
@@ -16146,34 +16186,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5663 — 9 March 1983"
-  },
-  {
-   "id": "yechiel-meir-kotzk",
-   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק־לומאז׳",
-   "dateH": "כ״ד אדר תשל״ד",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור רביעי לרבי מנחם מנדל מקוצק · מייסד מדרש יחיאל־קאצק בבני ברק",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [
-    "רבי יחיאל מאיר מורגנשטרן מלומאז׳־קוצק",
-    "רבי יחיאל מאיר מקאצק־לומאז׳"
-   ],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "bnei-brak",
-   "town_name": "בני ברק",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1894–1974"
   },
   {
    "id": "yitzchak-olesko",
@@ -18593,6 +18605,31 @@
  ],
  "Nissan-15": [
   {
+   "id": "yaakov-yehoshua-kotzk",
+   "name": "רבי יעקב יהושע מורגנשטרן מקוצק",
+   "dateH": "ט״ו ניסן תרס״ט",
+   "p": 1,
+   "name_en": "Rabbi Yaakov Yehoshua Morgenstern of Kotsk",
+   "en": 1,
+   "sub": "בן רבי דוד מקוצק · אדמו״ר אחרי פטירת אחיו רבי חיים ישראל מפילוב",
+   "sub_en": "Son of Rabbi David of Kotsk · rebbe after the death of his brother Rabbi Chaim Yisrael of Pilov",
+   "book": "",
+   "book_en": "",
+   "variants": [],
+   "variants_en": [],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "kotzk",
+   "town_name": "קוצק",
+   "town_name_en": "Kotzk",
+   "town_en": 1,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "—1907/1909"
+  },
+  {
    "id": "elisha-gorlitz",
    "name": "רבי אלישע הלברשטאם מגורליץ",
    "dateH": "ט״ו ניסן תש״א",
@@ -18616,31 +18653,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1860–1941"
-  },
-  {
-   "id": "yaakov-yehoshua-kotzk",
-   "name": "רבי יעקב יהושע מורגנשטרן מקוצק",
-   "dateH": "ט״ו ניסן תרס״ט",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בן רבי דוד מקוצק; סירב לכהן כאדמו״ר עד לאחר פטירת אחיו הצעיר",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "kotzk",
-   "town_name": "קוצק",
-   "town_name_en": "Kotzk",
-   "town_en": 1,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "–1909"
   },
   {
    "id": "yaakov-kyby",
@@ -23798,6 +23810,37 @@
  ],
  "Sivan-12": [
   {
+   "id": "chaim-yisrael-pilov",
+   "name": "רבי חיים ישראל מורגנשטרן מפילוב",
+   "dateH": "י״ב סיון תרס״ה",
+   "p": 1,
+   "name_en": "Rabbi Chaim Yisrael Morgenstern of Pilov",
+   "en": 1,
+   "sub": "בן רבי דוד מקוצק · האדמו״ר השלישי מקוצק · בעל ״שלום ירושלים״",
+   "sub_en": "Son of Rabbi David of Kotsk · Third Rebbe of Kotsk · Author of <i>Shalom Yerushalayim</i>",
+   "book": "״שלום ירושלים״ · ״מעשה המנורה״; ״אהבת דוד״ נשאר בכתב יד",
+   "book_en": "<i>Shalom Yerushalayim</i> · <i>Maaseh HaMenorah</i>; <i>Ahavat David</i> remained in manuscript",
+   "variants": [
+    "רבי ישראל מקוצק",
+    "רבי ישראל מפילוב"
+   ],
+   "variants_en": [
+    "Rabbi Yisrael of Kotsk",
+    "Rabbi Yisrael of Pilov"
+   ],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "pilov",
+   "town_name": "פילוב (פולאווי)",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "פילוב",
+   "burial_en": "Poland, Puławy (Pilov)",
+   "datesG": "1840 — 1906"
+  },
+  {
    "id": "avraham-weinberg-jerusalem",
    "name": "רבי אברהם וינברג מסלונים־ירושלים",
    "dateH": "י״ב סיון תשמ״א",
@@ -23846,31 +23889,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 1917"
-  },
-  {
-   "id": "chaim-yisrael-pilov",
-   "name": "רבי חיים ישראל מורגנשטרן מפילוב",
-   "dateH": "י״ב סיון תרס״ה",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בן רבי דוד מקוצק; האדמו״ר השלישי מקוצק; בעל 'שלום ירושלים'",
-   "sub_en": "",
-   "book": "שלום ירושלים",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "pilov",
-   "town_name": "פילוב (פולאווי)",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1840–1905"
   }
  ],
  "Sivan-13": [
@@ -27387,6 +27405,35 @@
  ],
  "Tammuz-22": [
   {
+   "id": "david-kotzk",
+   "name": "רבי דוד מורגנשטרן מקוצק",
+   "dateH": "כ״ב תמוז תרל״ג",
+   "p": 1,
+   "name_en": "Rabbi David Morgenstern of Kotsk",
+   "en": 1,
+   "sub": "בן רבי מנחם מנדל מקוצק · האדמו״ר השני מקוצק",
+   "sub_en": "Son of Rabbi Menachem Mendel of Kotsk · Second Rebbe of Kotsk",
+   "book": "לא הניח ספר; תורותיו לוקטו ב״לקוטים חדשים״ וב״נפלאות חדשות״",
+   "book_en": "He left no book; his teachings were collected in <i>Likutim Chadashim</i> and <i>Niflaot Chadashot</i>",
+   "variants": [
+    "רבי דוד׳ל מקוצק"
+   ],
+   "variants_en": [
+    "Rabbi Davidl of Kotsk"
+   ],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "kotzk",
+   "town_name": "קוצק",
+   "town_name_en": "Kotzk",
+   "town_en": 1,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1809 — 1873"
+  },
+  {
    "id": "shlomo-karlin",
    "name": "רבי שלמה מקרלין",
    "dateH": "כ״ב תמוז תקנ״ב",
@@ -27485,31 +27532,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1868 — 1943"
-  },
-  {
-   "id": "david-kotzk",
-   "name": "רבי דוד מורגנשטרן מקוצק",
-   "dateH": "כ״ב תמוז תרל״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בן רבי מנחם מנדל מקוצק; האדמו״ר השני מקוצק",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "kotzk",
-   "town_name": "קוצק",
-   "town_name_en": "Kotzk",
-   "town_en": 1,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1809–1873"
   },
   {
    "id": "yechiel-mkvlbsvp",
@@ -30247,6 +30269,34 @@
  ],
  "Av-24": [
   {
+   "id": "yechiel-meir-kotzk",
+   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק־לומאז׳",
+   "dateH": "כ״ד אב תשכ״ב",
+   "p": 1,
+   "name_en": "Rabbi Yechiel Meir Morgenstern of Kotsk–Łomża",
+   "en": 1,
+   "sub": "בן רבי צבי הירש מלומאז׳ה · מייסד מדרש יחיאל־קאצק בבני ברק",
+   "sub_en": "Son of Rabbi Tzvi Hirsh of Łomża · founder of Midrash Yechiel–Kotsk in Bnei Brak",
+   "book": "ההדיר: דברי אבי״ב · ביכורי אבי״ב · ליקוטי אבי״ב · בינת משה; חיבר: תולדות חזקיה די סילוה",
+   "book_en": "Edited: <i>Divrei Aviv</i> · <i>Bikurei Aviv</i> · <i>Likutei Aviv</i> · <i>Binat Moshe</i>; authored: <i>Toldot Chizkiyah di Silva</i>",
+   "variants": [
+    "רבי יחיאל מאיר מורגנשטרן מלומאז׳־קוצק",
+    "רבי יחיאל מאיר מקאצק־לומאז׳"
+   ],
+   "variants_en": [],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "bnei-brak",
+   "town_name": "בני ברק",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1894–1974"
+  },
+  {
    "id": "baruch-pinchas-biala-maskalyh",
    "name": "רבי ברוך פנחס רבינוביץ מסקאליה",
    "dateH": "כ״ד אב תר״פ",
@@ -30270,34 +30320,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1874 — 8 August 1920"
-  },
-  {
-   "id": "yechiel-meir-kotzk",
-   "name": "רבי יחיאל מאיר מורגנשטרן מקוצק־לומאז׳",
-   "dateH": "כ״ד אב תשכ״ב",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור רביעי לרבי מנחם מנדל מקוצק · מייסד מדרש יחיאל־קאצק בבני ברק",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [
-    "רבי יחיאל מאיר מורגנשטרן מלומאז׳־קוצק",
-    "רבי יחיאל מאיר מקאצק־לומאז׳"
-   ],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "bnei-brak",
-   "town_name": "בני ברק",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1894–1974"
   }
  ],
  "Av-25": [
@@ -30900,6 +30922,37 @@
  ],
  "Elul-3": [
   {
+   "id": "tzvi-hirsch-lomza",
+   "name": "רבי צבי הירש מורגנשטרן מלומאז׳ה",
+   "dateH": "ג׳ אלול תרפ״ו",
+   "p": 1,
+   "name_en": "Rabbi Tzvi Hirsch Morgenstern of Łomża",
+   "en": 1,
+   "sub": "בן רבי דוד מקוצק · אדמו״ר בראדזימין, בלומאז׳ה ובוורשה",
+   "sub_en": "Son of Rabbi David of Kotsk · Rebbe in Radzymin, Łomża, and Warsaw",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "רבי הירשלי מלומאז׳ה",
+    "הרבי מלאמאז"
+   ],
+   "variants_en": [
+    "Rabbi Hirschle of Łomża",
+    "the Rebbe of Łomża"
+   ],
+   "dynasty": "kotzk",
+   "dynasty_name": "קוצק",
+   "dynasty_name_en": "Kotsk",
+   "dynasty_en": 1,
+   "town": "lomza",
+   "town_name": "לומאז׳ה",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "וורשה, בית העלמין בגנשה",
+   "burial_en": "Poland, Warsaw (the Gęsia cemetery)",
+   "datesG": "1852 — 1926"
+  },
+  {
    "id": "baruch-katzenellenbogen-mkvnstntyn",
    "name": "רבי ברוך קצנלנבוגן מקונסטנטין",
    "dateH": "ג׳ אלול תרנ״א",
@@ -31123,31 +31176,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5573 — 4 September 1864"
-  },
-  {
-   "id": "tzvi-hirsch-lomza",
-   "name": "רבי צבי הירש מורגנשטרן מלומאז׳ה",
-   "dateH": "ג׳ אלול תרפ״ו",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בן רבי דוד מקוצק; אדמו״ר בראדזימין, בלומאז׳ה ובוורשה",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "kotzk",
-   "dynasty_name": "קוצק",
-   "dynasty_name_en": "Kotsk",
-   "dynasty_en": 1,
-   "town": "lomza",
-   "town_name": "לומאז׳ה",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1852–1926"
   }
  ],
  "Elul-4": [
