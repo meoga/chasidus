@@ -305,7 +305,20 @@ if(document.readyState === 'loading'){
     var n = pages.length;
     var total = Math.ceil(n / 4) * 4;
     var wrap = doc.createElement('div');
-    wrap.className = 'booklet-wrap';
+    /* Keep Paged.js's counter scope: .pagedjs_pages carries
+       counter-reset for pages/footnotes and --pagedjs-page-count.
+       Dropping it made every footer read "n / 0" (Motti's booklet
+       screenshot, 2026-12-22). Copy its inline --pagedjs-* vars. */
+    wrap.className = 'booklet-wrap pagedjs_pages';
+    var area = doc.querySelector('.pagedjs_pages');
+    if(area){
+      for(var vi = 0; vi < area.style.length; vi++){
+        var vn = area.style[vi];
+        if(vn.indexOf('--pagedjs') === 0)
+          wrap.style.setProperty(vn, area.style.getPropertyValue(vn));
+      }
+    }
+    wrap.style.setProperty('--pagedjs-page-count', n);
     function slot(pnum){
       var d = doc.createElement('div');
       d.className = 'booklet-slot';
@@ -314,6 +327,11 @@ if(document.readyState === 'loading'){
         var pg = pages[pnum - 1];
         pg.style.margin = '0';
         pg.style.boxShadow = 'none';
+        /* Imposed DOM order is not reading order, so the automatic
+           page counter would renumber pages by sheet position.
+           Pin each page's counter to its logical page number. */
+        pg.style.counterIncrement = 'none';
+        pg.style.counterReset = 'page ' + pnum;
         d.appendChild(pg);
       } else {
         d.className += ' booklet-blank';
@@ -335,6 +353,28 @@ if(document.readyState === 'loading'){
     }
     doc.body.innerHTML = '';
     doc.body.appendChild(wrap);
+    /* CRITICAL (Motti, 2026-12-22: booklet printed portrait Letter,
+       one half-page centered): Paged.js injects its own
+       @page{size:5.5in 8.5in} AFTER our preview <style>, so it won
+       the cascade and the landscape sheet never reached print.
+       Append the sheet @page LAST, after pagination/imposition,
+       so landscape Letter/A4 is what the print dialog receives.
+       Sheet height is 1px under the paper height in print so an
+       exact-size sheet cannot spill onto a blank page. */
+    var spec = bookletSpec();
+    var st = doc.createElement('style');
+    st.id = 'booklet-print-page';
+    st.textContent =
+      '@page{size:' + spec.sheet + ';margin:0}' +
+      '@media print{' +
+      'html,body{margin:0!important;padding:0!important;background:#fff}' +
+      '.booklet-wrap{margin:0;padding:0}' +
+      '.booklet-sheet{display:flex;width:' + spec.sheetW +
+      ';height:calc(' + spec.sheetH + ' - 1px);margin:0;box-shadow:none;' +
+      'overflow:hidden;page-break-after:always;break-after:page}' +
+      '.booklet-sheet:last-child{page-break-after:auto;break-after:auto}' +
+      '.booklet-slot{flex:0 0 50%;height:100%;overflow:hidden}}';
+    doc.head.appendChild(st);
     return total / 4;
   }
   function pagedPreview(){
@@ -373,6 +413,10 @@ if(document.readyState === 'loading'){
     bar.className = 'paged-bar';
     var printBtn = document.createElement('button');
     printBtn.type = 'button';
+    /* Disabled until pagination (+ booklet imposition and its
+       landscape @page) is done — printing mid-preparation sends
+       the un-imposed portrait pages to the dialog. */
+    printBtn.disabled = true;
     printBtn.textContent = en ? 'Print / PDF' : 'הדפס / PDF';
     var closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -406,9 +450,12 @@ if(document.readyState === 'loading'){
           '.booklet-slot{flex:0 0 50%;height:100%;overflow:hidden;background:#fff}' +
           '@media screen{.booklet-slot+.booklet-slot{border-left:1px dashed #bbb}}' +
           '@media print{body{background:#fff}.booklet-sheet{margin:0;box-shadow:none;' +
+          'height:calc(' + bookletSpec().sheetH + ' - 1px);' +
           'page-break-after:always;break-after:page}' +
-          '.booklet-sheet:last-child{page-break-after:auto;break-after:auto}' +
-          '@page{size:' + bookletSpec().sheet + ';margin:0}}'
+          '.booklet-sheet:last-child{page-break-after:auto;break-after:auto}}' +
+          /* Re-asserted last after imposition (Paged.js injects its
+             own portrait @page during pagination; see imposeBooklet). */
+          '@page{size:' + bookletSpec().sheet + ';margin:0}'
         : '@media print{body{background:#fff}.pagedjs_page{margin:0;box-shadow:none}' +
           '@page{size:' + PAGE_SIZES[opts.pageSize] + ';margin:0}}') +
       '</style></head><body></body></html>');
@@ -464,6 +511,7 @@ if(document.readyState === 'loading'){
             ? flow.pages.length + ' pages'
             : flow.pages.length + ' עמודים';
         }
+        printBtn.disabled = false;
       }).catch(function(){
         status.textContent = en ? 'Preview failed — printing endnotes instead'
                                 : 'התצוגה נכשלה — מדפיס הערות בסוף';
