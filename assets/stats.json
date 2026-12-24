@@ -3,16 +3,16 @@
  "generated": "build.py (automatic at every build)",
  "edited": {
   "he": {
-   "count": 89,
-   "week": 37
+   "count": 90,
+   "week": 38
   },
   "en": {
-   "count": 86,
+   "count": 87,
    "week": 13
   }
  },
- "bannerEdited": 89,
- "bannerWeek": 37,
+ "bannerEdited": 90,
+ "bannerWeek": 38,
  "byType": [
   {
    "label": "Rebbes / figures",
@@ -34,9 +34,9 @@
   },
   {
    "label": "Topics",
-   "edited": 3,
-   "editedEn": 3,
-   "total": 3
+   "edited": 4,
+   "editedEn": 4,
+   "total": 4
   },
   {
    "label": "Shuls",
@@ -48,11 +48,11 @@
  "counts": [
   {
    "label": "Fully edited entries (HE)",
-   "value": "89"
+   "value": "90"
   },
   {
    "label": "Fully edited entries (EN)",
-   "value": "86"
+   "value": "87"
   },
   {
    "label": "Rebbe / figure records",
@@ -68,7 +68,7 @@
   },
   {
    "label": "Sources",
-   "value": "105"
+   "value": "107"
   }
  ],
  "mostLinkedEdited": [
@@ -88,6 +88,11 @@
    "url": "https://meoga.github.io/chasidus/rebbe/chozeh-lublin.html"
   },
   {
+   "name": "רבי ישראל פרידמן מרוז׳ין",
+   "links": 12,
+   "url": "https://meoga.github.io/chasidus/rebbe/yisrael-friedman-ruzhin.html"
+  },
+  {
    "name": "רבי אלימלך מליז׳נסק",
    "links": 11,
    "url": "https://meoga.github.io/chasidus/rebbe/elimelech.html"
@@ -96,11 +101,6 @@
    "name": "רבי חיים ישראל מורגנשטרן מפילוב",
    "links": 11,
    "url": "https://meoga.github.io/chasidus/rebbe/chaim-yisrael-pilov.html"
-  },
-  {
-   "name": "רבי ישראל פרידמן מרוז׳ין",
-   "links": 11,
-   "url": "https://meoga.github.io/chasidus/rebbe/yisrael-friedman-ruzhin.html"
   },
   {
    "name": "רבי אהרן הגדול מקרלין",
@@ -377,7 +377,7 @@
  "mostMentionedTowns": [
   {
    "name": "ירושלים",
-   "mentions": "26",
+   "mentions": "27",
    "url": "https://meoga.github.io/chasidus/town/jerusalem.html"
   },
   {
@@ -491,12 +491,12 @@
    "url": "https://meoga.github.io/chasidus/town/frankfurt.html"
   },
   {
-   "name": "אלכסנדר",
-   "mentions": "5",
-   "url": "https://meoga.github.io/chasidus/town/alexander.html"
+   "name": "רוז׳ין",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/ruzhin.html"
   }
  ],
- "linkNote": "Automatic from the built site: how many of the 89 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 89 edited, 37 this week; EN 86 edited, 13 this week.",
+ "linkNote": "Automatic from the built site: how many of the 90 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 90 edited, 38 this week; EN 87 edited, 13 this week.",
  "missingNote": "Counts are distinct pages, not occurrences. Unedited persons/towns: links on the edited Hebrew pages, recomputed at every build. Missing persons/towns: Dec 15 2026 audit queues (fresh audit owed; counts are a floor), with pages created since dropping out automatically.",
  "queues": [
   {
@@ -510,12 +510,12 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "105 sources used on the site (71 books, 17 articles, 17 web) · 211 PDFs in sources/",
+ "sources": "107 sources used on the site (72 books, 18 articles, 17 web) · 211 PDFs in sources/",
  "sourcesCount": {
-  "total": 105,
+  "total": 107,
   "byType": {
-   "book": 71,
-   "article": 17,
+   "book": 72,
+   "article": 18,
    "web": 17
   },
   "pdfs": 211
