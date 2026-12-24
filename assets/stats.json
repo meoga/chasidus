@@ -461,6 +461,11 @@
    "url": "https://meoga.github.io/chasidus/town/tel-aviv.html"
   },
   {
+   "name": "אלכסנדר",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/alexander.html"
+  },
+  {
    "name": "לאנצוט",
    "mentions": "6",
    "url": "https://meoga.github.io/chasidus/town/lancut.html"
@@ -489,11 +494,6 @@
    "name": "פרנקפורט",
    "mentions": "6",
    "url": "https://meoga.github.io/chasidus/town/frankfurt.html"
-  },
-  {
-   "name": "רוז׳ין",
-   "mentions": "6",
-   "url": "https://meoga.github.io/chasidus/town/ruzhin.html"
   }
  ],
  "linkNote": "Automatic from the built site: how many of the 90 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 90 edited, 38 this week; EN 87 edited, 13 this week.",
