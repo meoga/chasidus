@@ -2,7 +2,7 @@
    Hebrew, full RTL (with automatic LTR support when EN is toggled).
    All colours come from the variables below so light and dark themes stay in sync. */
 
-@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&display=swap');
 
 :root{
   --bg:#faf7f2; --panel:#ffffff; --ink:#1e1a16; --muted:#6a6054;
@@ -31,8 +31,8 @@ body{
   background:var(--bg);
   color:var(--ink);
   font-family:Heebo,system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:1.03125rem;
-  line-height:1.65;
+  font-size:1.04rem;
+  line-height:1.75;
   -webkit-font-smoothing:antialiased;
   transition:background-color .2s ease,color .2s ease;
 }
@@ -81,7 +81,7 @@ a:hover{color:var(--accent2)}
 .top-actions .searchbar input{min-width:0;padding:8px 14px;font-size:.92rem}
 .top-actions .searchbar button{flex:none;padding:0 16px;font-size:.9rem}
 
-.lang-toggle,.theme-toggle,.print-btn{
+.lang-toggle,.theme-toggle{
   border:1px solid var(--line);background:var(--panel);color:var(--ink);
   border-radius:999px;padding:0 14px;min-height:2.5rem;
   font-family:Heebo,system-ui,sans-serif;font-weight:700;font-size:.88rem;
@@ -89,7 +89,7 @@ a:hover{color:var(--accent2)}
   display:inline-flex;align-items:center;justify-content:center;
   transition:border-color .15s ease,color .15s ease,transform .15s ease;
 }
-.lang-toggle:hover,.theme-toggle:hover,.print-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+.lang-toggle:hover,.theme-toggle:hover{border-color:var(--accent2);color:var(--accent2)}
 .theme-toggle{padding:0 11px}
 
 /* ---------- homepage ---------- */
@@ -289,21 +289,6 @@ html[data-theme="dark"] .filters button.active{color:#10160f}
 }
 .backbtn:hover{box-shadow:var(--shadow);border-color:var(--accent2)}
 
-/* Floating suggest-edits button (2026-12-01, Motti, Meorei Galicia model):
-   fixed to the viewport so it stays visible while scrolling a long entry. */
-.suggest-float{
-  position:fixed;bottom:20px;left:20px;z-index:60;
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--accent);color:#fff;
-  padding:12px 20px;border-radius:999px;
-  font-weight:700;font-size:1rem;text-decoration:none;
-  box-shadow:var(--shadow-lg);
-  transition:transform .15s ease,box-shadow .15s ease;
-}
-.suggest-float:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);color:#fff}
-html[data-theme="dark"] .suggest-float{color:#10160f}
-html[data-theme="dark"] .suggest-float:hover{color:#10160f}
-
 /* ---------- article pages ---------- */
 article.art{
   background:var(--panel);border:1px solid var(--line);
@@ -312,11 +297,10 @@ article.art{
 }
 .art h2{
   font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:clamp(1.9rem,4.5vw,2.5rem);line-height:1.15;margin:0 0 6px;
-  letter-spacing:-.01em;font-weight:600;
+  font-size:clamp(2.1rem,5vw,2.9rem);line-height:1.15;margin:0 0 6px;
+  letter-spacing:-.01em;font-weight:900;
 }
 .art .subtitle{color:var(--accent2);font-weight:700;font-size:1.08rem;margin:0 0 14px}
-.art .variants{font-size:.95rem;color:var(--muted);margin:0 0 14px}
 .art .dates{
   font-size:1rem;color:var(--muted);padding-bottom:16px;margin-bottom:12px;
   border-bottom:1px solid var(--line);
@@ -333,73 +317,26 @@ article.art{
 .facts dd{margin:4px 0 0;font-weight:600;line-height:1.5}
 .art h3{
   font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.875rem;line-height:1.25;font-weight:600;
-  margin:48px 0 14px;padding-bottom:6px;
+  font-size:1.5rem;line-height:1.25;font-weight:700;
+  margin:34px 0 12px;padding-bottom:6px;
   border-bottom:1px solid var(--line);
   border-inline-start:3px solid var(--accent2);padding-inline-start:12px;
   scroll-margin-top:88px;
 }
-.art p{margin:0 0 18px;font-size:1.03125rem;line-height:1.65}
-.art h4{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.375rem;line-height:1.3;font-weight:600;margin:32px 0 10px;scroll-margin-top:88px}
+.art p{margin:0 0 15px;font-size:1.05rem;line-height:1.8}
 blockquote{
   margin:22px 0;padding:18px 24px;background:var(--quote);
   border-radius:var(--r-md);border-inline-start:3px solid var(--accent2);
   font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.15rem;line-height:1.65;
+  font-size:1.22rem;line-height:1.75;
 }
 blockquote .src{
   display:block;margin-top:10px;font-family:Heebo,sans-serif;
   font-size:.84rem;color:var(--muted);font-weight:600;
 }
-sup.fn{color:var(--muted);font-weight:400;font-size:.7em;direction:ltr;unicode-bidi:isolate}
-sup.fn a{color:inherit;text-decoration:none;scroll-margin-top:88px}
-sup.fn a + a{margin-left:.45em}
-sup.fn + sup.fn{margin-left:.45em}
-sup.fn a:hover{color:var(--accent2);text-decoration:underline}
-sup.fn a:target{background:var(--soft);border-radius:4px}
-
-/* Reference popup (Dec 2026, revised): Grokipedia's card, copied from its
-   own pages — number badge, note text, domain of the first external link,
-   divider, footer "Go to reference ↓" / "Opens in new tab".
-   Positioned by assets/refs.js (position:fixed, left/top set inline). */
-.ref-pop{
-  position:fixed;z-index:60;max-width:min(340px,calc(100vw - 16px));
-  max-height:min(360px,60vh);display:flex;flex-direction:column;
-  background:var(--panel);color:var(--ink);
-  border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--shadow-lg);padding:14px 16px;
-  font-size:.9rem;line-height:1.6;
-}
-.ref-pop-top{display:flex;gap:10px;align-items:flex-start}
-.ref-pop-badge{flex:none;min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font-size:.85rem;font-weight:600}
-.ref-pop-text{flex:1;min-width:0}
-.ref-pop-body{overflow:auto}
-.ref-pop-body a{color:var(--accent)}
-.ref-pop-domain{color:var(--muted);font-size:.85rem;margin-top:2px}
-.ref-pop-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:.85rem}
-.ref-pop-go{font-weight:600}
-.ref-pop-newtab{color:var(--muted)}
-
-/* Internal-link preview popup (2026-12-16, Motti): Grokipedia-style card
-   on hovering an article-body link — thumbnail, title, subtitle/dates,
-   opening text. Positioned by assets/previews.js (fixed, left/top inline);
-   pointer-events none so it never steals the hover from the link. */
-.link-pop{
-  position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));
-  background:var(--panel);color:var(--ink);
-  border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--shadow-lg);overflow:hidden;pointer-events:none;
-  font-size:.9rem;line-height:1.55;
-}
-.link-pop-img{display:block;width:100%;height:130px;object-fit:cover}
-.link-pop-body{padding:12px 15px 13px}
-.link-pop-title{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.12rem;font-weight:700;line-height:1.3;
-}
-.link-pop-sub{color:var(--accent2);font-weight:600;font-size:.84rem;margin-top:2px}
-.link-pop-text{margin:7px 0 0;color:var(--muted)}
+sup.fn{color:var(--muted);font-weight:400;font-size:.7em}
+sup.fn a{color:inherit;text-decoration:none}
+sup.fn a + a{margin-inline-start:.2em}
 
 .relations{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;clear:both}
 .rel{
@@ -421,21 +358,10 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
   border-radius:var(--r-md);padding:18px 20px;margin:26px 0;clear:both;
 }
 .unknown h3{border:none;margin-top:0;padding-inline-start:0;font-size:1.25rem}
-.unknown .oq-intro{color:var(--muted);font-size:.92rem;margin:0 0 10px}
-.unknown .oq-send{font-size:.85rem;white-space:nowrap}
-@media print{.unknown .oq-send,.unknown .oq-intro{display:none}}
 .notes{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;clear:both}
 .notes h3{border:none;font-size:1.2rem;margin:0 0 10px;padding-inline-start:0}
-.notes ol,.notes ul{margin:0;padding-inline-start:22px;color:var(--muted);font-size:.875rem;line-height:1.6}
-.notes:not(.bibliography) ol{columns:2;column-gap:48px}
-.notes:not(.bibliography) li{break-inside:avoid}
-@media (max-width:700px){.notes:not(.bibliography) ol{columns:1}}
-.notes li{padding:11px 0;border-bottom:1px solid var(--line);scroll-margin-top:88px}
-.notes li:last-child{border-bottom:none}
-.notes li:target{background:var(--soft);border-radius:var(--r-sm)}
-.notes .backref{color:var(--muted);text-decoration:none;margin-inline-end:.45em}
-.notes .backref:hover{color:var(--accent2)}
-.ed-sec>h3{margin:28px 0 2px;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
+.notes ol{margin:0;padding-inline-start:22px;color:var(--muted);font-size:.9rem}
+.notes li{margin-bottom:6px}
 .fulltext{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 .fulltext h3{border:none;font-size:1.3rem;margin:0 0 8px;padding-inline-start:0}
 .fulltext-note{font-size:.88rem;color:var(--muted)}
@@ -468,11 +394,7 @@ article.art figure figcaption{text-align:center}
   background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);
   padding:16px;box-shadow:var(--shadow-sm);
 }
-.toc-title{font-weight:800;font-size:.8rem;color:var(--muted);margin:0 0 10px;letter-spacing:.03em;cursor:pointer;list-style:none}
-.toc summary::-webkit-details-marker{display:none}
-.toc summary.toc-title::after{content:"▾";float:inline-end;color:var(--muted)}
-details.toc:not([open]) summary.toc-title::after{content:"▸"}
-.toc:not([open]) .toc-title{margin-bottom:0}
+.toc-title{font-weight:800;font-size:.8rem;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
 .toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
 .toc a{
   display:block;padding:6px 10px;border-radius:8px;color:var(--muted);
@@ -487,7 +409,6 @@ details.toc:not([open]) summary.toc-title::after{content:"▸"}
 @media(max-width:900px){
   .art-layout{grid-template-columns:1fr}
   .toc{display:none}
-  details.toc{display:block;position:static;max-height:none}
 }
 
 /* ---------- picture lightbox ---------- */
@@ -522,28 +443,10 @@ figure img{cursor:zoom-in}
 .dyn-excerpt{
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
-/* The succession tree: a real branching diagram (Motti, 2026-12-06).
-   Nested lists; the connectors are drawn with ::before/::after lines —
-   the founder at the top, each successor branching below, a node with
-   several successors visibly splitting. The diagram geometry is LTR
-   (the connectors use physical left/right); the node text is RTL. */
-.tree-scroll{direction:ltr;overflow-x:auto;margin:12px 0;padding-bottom:6px}
-.tree{display:table;margin:0 auto;direction:ltr;text-align:center}
-.tree ul{display:flex;padding:0;padding-top:20px;position:relative;margin:0}
-.tree li{position:relative;padding:20px 4px 0;list-style:none;text-align:center}
-.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--accent2)}
-.tree li::after{right:auto;left:50%;border-left:2px solid var(--accent2)}
-.tree li:only-child::before,.tree li:only-child::after{display:none}
-.tree li:only-child{padding-top:0}
-.tree li:first-child::before,.tree li:last-child::after{border:0 none}
-.tree li:last-child::before{border-right:2px solid var(--accent2);border-radius:0 5px 0 0}
-.tree li:first-child::after{border-radius:5px 0 0 0}
-.tree ul ul::before{content:"";position:absolute;top:0;left:50%;width:0;height:20px;border-left:2px solid var(--accent2)}
+.tree{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:12px 0}
 .tnode{
-  display:inline-block;max-width:230px;vertical-align:top;
   border:1px solid var(--line);background:var(--soft);border-radius:var(--r-md);
-  padding:10px 14px;text-align:center;color:var(--ink);box-shadow:var(--shadow-sm);
-  direction:rtl;
+  padding:10px 16px;text-align:start;color:var(--ink);box-shadow:var(--shadow-sm);
 }
 .tnode b{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif}
 .tnode span{display:block;font-size:.82rem;color:var(--muted);font-weight:600}
@@ -551,22 +454,8 @@ figure img{cursor:zoom-in}
 .tnode.root span{color:#d9ecdd}
 html[data-theme="dark"] .tnode.root{color:#10160f}
 html[data-theme="dark"] .tnode.root span{color:#1b2620}
+.tconn{color:var(--accent2);font-size:1.1rem;line-height:1.2;padding-inline-start:22px}
 .tnote{color:var(--muted);font-size:.88rem;font-style:italic}
-
-/* ---------- dynasty timeline (events) ---------- */
-.dytl{list-style:none;margin:12px 0;padding:0}
-.dytl li{position:relative;padding-inline-start:30px;padding-bottom:20px}
-.dytl li:last-child{padding-bottom:2px}
-.dytl li::before{content:"";position:absolute;inset-inline-start:7px;top:24px;bottom:0;width:2px;background:var(--line)}
-.dytl li:last-child::before{display:none}
-.dytl li::after{content:"";position:absolute;inset-inline-start:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--accent2)}
-.dytl-yr{display:block;color:var(--accent2);font-weight:700;font-size:.92rem;white-space:nowrap}
-/* The Gregorian year in a timeline label is secondary (Motti, 2026-12-07):
-   the Hebrew year leads, the Gregorian follows small and muted. */
-.dytl-yr span{color:var(--muted);font-weight:400;font-size:.85em}
-.dytl-ev{display:block;line-height:1.6}
-.dytl-ev a{color:var(--ink);text-decoration:none;font-weight:700}
-.dytl-ev a:hover{color:var(--accent);text-decoration:underline}
 
 /* ---------- map ---------- */
 .map-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:20px}
@@ -620,8 +509,6 @@ html[data-theme="dark"] .tnode.root span{color:#1b2620}
 /* ---------- sources / footer / misc ---------- */
 .biblio{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 @media(max-width:700px){.biblio{grid-template-columns:1fr}}
-.bib-group{margin:26px 0 4px}
-.bib-group>h3{margin:0 0 2px;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .biblio div{padding:14px 0;border-bottom:1px solid var(--line)}
 .biblio h4{margin:0;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.15rem}
 .biblio p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
@@ -680,17 +567,6 @@ footer{
 }
 html[data-theme="dark"] .proof-note{color:#fbbf24}
 
-/* Site-wide "under editing" banner (2026-12-01, Motti at Tbyomi's suggestion) */
-.notice-banner{
-  background:color-mix(in srgb,#d97706 16%,var(--panel));
-  border:1px solid color-mix(in srgb,#d97706 40%,transparent);
-  border-radius:var(--r-md);padding:10px 16px;margin:14px 0;
-  color:#854d0e;font-size:.95rem;text-align:center;
-}
-.notice-banner a{color:inherit;font-weight:700}
-html[data-theme="dark"] .notice-banner{color:#fcd34d}
-.burial{clear:both;margin:14px 0;padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md);font-size:.95rem}
-
 /* ---------- small screens ---------- */
 @media(max-width:640px){
   .wrap{padding:0 14px 56px}
@@ -711,230 +587,58 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   #map.mini{height:280px}
 }
 
-/* ---------- print (Motti, 2026-12-06) ---------- */
-.last-updated{font-size:.82rem;color:var(--muted);margin:28px 0 0;padding-top:10px;border-top:1px solid var(--line)}
-.print-footer{display:none}
-@media print{
-  /* Force light colours on paper even in dark mode. */
-  :root,html[data-theme="dark"]{
-    --bg:#fff;--panel:#fff;--ink:#000;--muted:#444;--line:#999;
-    --accent:#000;--accent2:#444;--soft:#fff;--quote:#fff;--paper:#fff;
-    --shadow:none;--shadow-sm:none;
+/* ---------- single-row desktop header fix ---------- */
+@media(min-width:980px){
+  .topbar{
+    flex-wrap:nowrap;
+    gap:10px;
+    padding:9px 22px;
   }
-  /* Running header/footer (Motti, 2026-12-17): article title at top,
-     page numbers at bottom. Title comes from the article's own heading
-     via string-set; browsers without margin-box support simply omit
-     them, and the print-footer line at the end still carries the URL. */
-  @page{
-    margin:20mm 18mm 18mm;
-    @top-center{
-      content:string(doctitle);
-      font-size:9pt;color:#555;padding-bottom:4mm;
-    }
-    @bottom-center{
-      content:counter(page) " / " counter(pages);direction:ltr;
-      font-size:9pt;color:#555;padding-top:4mm;
-    }
+  .brand{
+    font-size:1.42rem;
+    white-space:nowrap;
+    flex-shrink:0;
   }
-  article.art>h2:first-of-type{string-set:doctitle content(text)}
-  /* Print body: pre-2026-12-17 typography restored at Motti's word
-     (12pt, screen line-height/margins); justified. */
-  body{background:#fff;color:#000;font-size:calc(12pt*var(--pf,1))}
-  /* Print font-size setting: --pf = chosen pt / 12 (default 1) */
-  .art p{font-size:calc(1.05rem*var(--pf,1))}
-  .art li,.notes li{font-size:calc(1rem*var(--pf,1))}
-  .art h2{font-size:calc(clamp(2.1rem,5vw,2.9rem)*var(--pf,1))}
-  .art h3{font-size:calc(1.5rem*var(--pf,1))}
-  .art .subtitle{font-size:calc(1.08rem*var(--pf,1))}
-  .art .dates,.art .variants{font-size:calc(1rem*var(--pf,1))}
-  blockquote{font-size:calc(1.22rem*var(--pf,1))}
-  .facts dt{font-size:calc(.78rem*var(--pf,1))}
-  .facts dd,.books,.burial{font-size:calc(1rem*var(--pf,1))}
-  .art p{text-align:justify;hyphens:auto}
-  .art li{text-align:justify}
-  /* Chrome, not content. */
-  .map-links{display:none!important}
-  .topbar,.notice-banner,footer,.suggest-float,.toc,.backbtn,.crumbs,
-  .relations,.searchbar,.lightbox,.ref-pop,.link-pop{display:none!important}
-  .wrap{max-width:none;padding:0}
-  .art-layout{display:block}
-  article.art{box-shadow:none;border:0;padding:0;max-width:none}
-  /* Links are dead on paper: plain text, no colour. Notes already carry
-     their full citations, so nothing is lost. */
-  a{color:inherit;text-decoration:none}
-  /* Pictures: un-float so they never split across pages; centre them. */
-  article.art figure{float:none!important;width:auto;max-width:340px;margin:16px auto;clear:both}
-  article.art figure img{max-width:100%}
-  /* Keep headings with their text, boxes whole. */
-  h2,h3{break-after:avoid;page-break-after:avoid}
-  .facts,figure,blockquote,.burial,.unknown{break-inside:avoid;page-break-inside:avoid}
-  .facts{border:1px solid #999;grid-template-columns:repeat(3,1fr);gap:6px}
-  .facts div{padding:6px 8px}
-  .proof-note{border:1px solid #999}
-  /* Compact references (Motti, 2026-12-17): tight spacing, no divider
-     lines between notes or bibliography entries. */
-  .notes{break-before:auto;margin-top:20px;padding-top:10px}
-  .notes ol,.notes ul{color:#222}
-  .notes:not(.bibliography) ol{columns:1}
-  .notes li{padding:2px 0;border-bottom:none;text-align:justify}
-  .biblio{gap:0 24px}
-  .biblio div{padding:4px 0;border-bottom:none}
-
-  /* Dynasty pages print whole: tree unclipped, member list compact. */
-  .tree-scroll{overflow:visible}
-  .rrow{padding:3px 0;border-bottom:none;break-inside:avoid}
-
-  /* Disciples (תלמידיו) in print: compact bulleted list, 3 columns,
-     not screen pill chips (Motti, 2026-12-17). */
-  .linkchips{display:block;columns:3;column-gap:28px;margin:8px 0}
-  .linkchips .chip{display:list-item;list-style:disc inside;
-    border:none;background:none;box-shadow:none;border-radius:0;
-    padding:1px 0;min-height:0;font-weight:600;break-inside:avoid}
-  .print-footer{
-    display:block;text-align:center;font-size:.8rem;color:#555;
-    border-top:1px solid #999;padding-top:8px;margin-top:24px;
+  .nav{
+    flex-wrap:nowrap;
+    gap:2px;
+    flex-shrink:0;
   }
-}
-
-/* Edited-first (2026-12-17, Motti): unedited entries muted + tagged in
-   lists/search/trees; edited entries stand out. */
-.unedited-tag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;background:var(--bg)}
-.rrow.unedited,.townrow.unedited,.dyn.unedited{opacity:.62}
-.rrow.unedited .nm,.townrow.unedited b,.dyn.unedited h3 a{color:var(--muted)}
-.rrow.edited{border-inline-start:4px solid var(--accent2)}
-.chip.unedited{opacity:.6;color:var(--muted)}
-.tnode.unedited{opacity:.65}
-.tnode.unedited b a{color:var(--muted)}
-.tnode.root.unedited{background:var(--muted)}
-
-/* Print options popover (Motti, 2026-12-17) */
-.print-pop{position:absolute;z-index:1200;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;min-width:190px}
-.print-pop-row{display:flex;align-items:center;gap:6px;cursor:pointer}
-.print-pop-sub{padding-inline-start:1.5em}
-.print-pop-disabled{opacity:.5;cursor:default}
-.print-pop-hint{font-size:.82rem;opacity:.75;max-width:230px}
-.print-pop-size{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--ink,#111)}
-.print-pop-go{margin-top:4px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent2,#888);background:var(--accent2,#555);color:#fff;cursor:pointer;font:inherit}
-@media print{
-  .print-pop{display:none!important}
-  body.print-no-notes .notes:not(.bibliography){display:none!important}
-  body.print-no-notes sup.fn{display:none!important}
-  body.print-no-biblio .notes.bibliography{display:none!important}
-  body.print-no-images article.art figure,body.print-no-images article.art img{display:none!important}
-  /* Facts box toggle covers ספריו + מקום קבורה too (Motti, 2026-12-21) */
-  body.print-no-facts article.art .facts,body.print-no-facts article.art .books,body.print-no-facts article.art .burial{display:none!important}
-  body.print-no-unknown article.art .unknown{display:none!important}
-  /* True footnotes (Motti, 2026-12-17): notes float to page bottom.
-     float:footnote is supported by WeasyPrint/Prince; Chrome/Firefox
-     print ignore it — JS only restructures when CSS.supports says the
-     engine understands float:footnote, else endnotes print as usual. */
-  body.print-footnotes .notes:not(.bibliography){display:none!important}
-  body.print-footnotes sup.fn{display:none!important}
-  body.print-footnotes .fn-foot{display:inline;float:footnote;text-align:justify;font-size:calc(.9rem*var(--pf,1))}
-  body.print-footnotes .fn-foot::footnote-call{content:counter(footnote);font-size:70%;vertical-align:super;line-height:none}
-  body.print-footnotes .fn-foot::footnote-marker{content:counter(footnote) ". "}
-  @page{@footnote{border-top:.5pt solid #999;padding-top:6pt;margin-top:12pt}}
-}
-.fn-foot{display:none}
-.paged-overlay{position:fixed;inset:0;z-index:1300;background:#888;display:flex;flex-direction:column}
-.paged-bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--panel,#fff);color:var(--ink,#111);border-bottom:1px solid var(--line,#ccc)}
-.paged-bar button{padding:7px 14px;border-radius:8px;border:1px solid var(--accent2,#888);cursor:pointer;font:inherit}
-.paged-frame{flex:1;border:0;width:100%}
-@media print{.paged-overlay{display:none!important}}
-
-/* English pages: Inter (Grokipedia typography, Motti 2026-12-21).
-   Hebrew pages keep Heebo. Serif titles unchanged. */
-html[lang="en"] body{font-family:Inter,Heebo,system-ui,-apple-system,"Segoe UI",sans-serif}
-html[lang="en"] .lang-toggle,html[lang="en"] .theme-toggle,html[lang="en"] .print-btn,
-html[lang="en"] blockquote .src{font-family:Inter,Heebo,system-ui,sans-serif}
-
-/* ---------- yahrtzeit calendar (2026-12-22) ---------- */
-.yz-controls{position:static;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin:18px 0 22px;box-shadow:var(--shadow-sm)}
-.yz-navrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.yz-navrow button,.yz-filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 15px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow-sm)}
-.yz-navrow button:hover,.yz-filters button:hover{border-color:var(--accent2);color:var(--accent2)}
-.yz-navrow button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-html[data-theme="dark"] .yz-navrow button.active{color:#10160f}
-.yz-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
-.yz-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-md);padding:7px 12px;min-width:76px;box-shadow:var(--shadow-sm)}
-.yz-chip span{font-size:.78rem;color:var(--muted);font-weight:600}
-.yz-chip b{font-size:.95rem;line-height:1.25}
-.yz-chip small{color:var(--accent2);font-weight:700;font-size:.78rem}
-.yz-chip.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
-.yz-chip.is-today{outline:2px solid var(--accent2);outline-offset:-2px}
-.yz-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:2px 0 12px}
-.yz-daybtn{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-sm);padding:5px 2px;min-height:2.6rem}
-.yz-daybtn b{font-size:.92rem;line-height:1.2}
-.yz-daybtn small{color:var(--accent2);font-weight:700;font-size:.72rem;line-height:1.2}
-.yz-daybtn .yz-zero{color:var(--line)}
-.yz-daybtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.yz-daybtn.active small{color:inherit}
-html[data-theme="dark"] .yz-daybtn.active{color:#10160f}
-.yz-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.yz-filters input[type="search"],.yz-filters select{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:.92rem;box-shadow:var(--shadow-sm)}
-.yz-filters input[type="search"]{flex:1 1 200px;min-width:0}
-.yz-check{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:.9rem}
-.yz-h2{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.6rem;margin:34px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.yz-day h3{font-size:1.12rem;margin:22px 0 10px}
-.yz-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:1px 10px;margin-inline-start:8px;vertical-align:middle}
-.yz-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.yz-card{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-sm)}
-.yz-card.edited{border-inline-start:4px solid var(--accent2)}
-.yz-card.unedited{opacity:.66}
-.yz-card.unedited h4 a{color:var(--muted)}
-.yz-badge{flex:0 0 58px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 4px;align-self:flex-start}
-.yz-badge b{display:block;font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.35rem;line-height:1.15;color:var(--accent)}
-.yz-badge span{font-size:.8rem;color:var(--muted);font-weight:600}
-.yz-card-body{min-width:0}
-.yz-card h4{margin:0 0 4px;font-size:1.05rem;line-height:1.4}
-.yz-card p{margin:0 0 4px;font-size:.9rem}
-.yz-sub{color:var(--muted)}
-.yz-book{color:var(--muted);font-size:.86rem}
-.yz-meta{color:var(--muted);font-size:.86rem}
-.yz-links{font-size:.88rem;font-weight:600}
-.yz-month{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);padding:6px 18px 14px;margin:10px 0}
-.yz-month summary{cursor:pointer;font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.25rem;font-weight:700;padding:10px 0}
-@media(max-width:640px){
-  .yz-controls{top:0;padding:10px}
-  .yz-grid{grid-template-columns:repeat(6,1fr)}
-  .yz-cards{grid-template-columns:1fr}
-  .yz-filters select{flex:1 1 140px;min-width:0}
-}
-@media print{.yz-controls{display:none}.yz-card{break-inside:avoid}}
-#yz-week-strip .yz-chip{flex:1 1 0;min-width:0}
-#yz-month-chips{flex-wrap:wrap;overflow:visible}
-#yz-month-chips .yz-chip{flex:1 1 64px;min-width:64px;padding:5px 6px}
-.yz-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.yz-chip.active span,.yz-chip.active small{color:inherit}
-html[data-theme="dark"] .yz-chip.active{color:#10160f}
-.yz-card{text-align:start}
-.yz-day,.yz-h2{scroll-margin-top:84px}
-
-
-/* yahrtzeit panel compact + search scroll (2026-12-23): panel was
-   ~380px tall, filtered results landed below the fold. Chips and
-   day buttons go single-line, day grid 15 across (2 rows). */
-.yz-controls{padding:10px 12px;margin:12px 0 14px}
-.yz-navrow{gap:6px;margin-bottom:6px}
-.yz-navrow button{min-height:2rem;padding:3px 12px;font-size:.88rem}
-.yz-strip{gap:6px;padding:2px 0 6px}
-.yz-chip{padding:4px 8px;min-height:2.2rem}
-#yz-week-strip .yz-chip{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:6px}
-#yz-month-chips .yz-chip{flex-direction:row;align-items:baseline;gap:5px;flex-basis:56px;min-width:56px;padding:3px 6px}
-.yz-chip b{font-size:.9rem}
-.yz-grid{grid-template-columns:repeat(15,1fr);gap:4px;margin:0 0 8px}
-.yz-daybtn{flex-direction:row;justify-content:center;align-items:baseline;gap:4px;min-height:1.9rem;padding:2px}
-.yz-daybtn b{font-size:.88rem}
-.yz-filters{gap:6px}
-.yz-filters input[type="search"],.yz-filters select{padding:6px 12px}
-.yz-filters button{min-height:2.1rem;padding:4px 12px}
-/* scrollIntoView target: clear the sticky header and leave the
-   filter row (directly above #yz-main) visible above results */
-#yz-main{scroll-margin-top:205px}
-.yz-day,.yz-h2{scroll-margin-top:205px}
-@media(max-width:640px){
-  .yz-controls{padding:8px}
-  .yz-grid{grid-template-columns:repeat(10,1fr)}
-  .yz-daybtn{flex-direction:column;align-items:center;gap:0;min-height:2.2rem}
-  #yz-main,.yz-day,.yz-h2{scroll-margin-top:175px}
+  .nav a{
+    padding:6px 10px;
+    font-size:.88rem;
+    min-height:2.2rem;
+    white-space:nowrap;
+  }
+  .top-actions{
+    flex-wrap:nowrap;
+    gap:6px;
+    flex:0 1 auto;
+  }
+  .top-actions .searchbar{
+    flex:0 1 168px;
+    min-width:110px;
+    max-width:200px;
+  }
+  .top-actions .searchbar input{
+    padding:6px 11px;
+    font-size:.86rem;
+    min-height:2.2rem;
+  }
+  .top-actions .searchbar button{
+    padding:0 11px;
+    font-size:.84rem;
+    min-height:2.2rem;
+    white-space:nowrap;
+  }
+  .top-actions > button,
+  .top-actions > a,
+  .lang-toggle,
+  .theme-toggle{
+    min-height:2.2rem;
+    padding:0 10px;
+    font-size:.82rem;
+    white-space:nowrap;
+  }
+  .theme-toggle{padding:0 9px}
 }
