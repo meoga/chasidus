@@ -18,7 +18,7 @@
    "label": "Rebbes / figures",
    "edited": 62,
    "editedEn": 62,
-   "total": 3254
+   "total": 3258
   },
   {
    "label": "Dynasties",
@@ -30,7 +30,7 @@
    "label": "Towns",
    "edited": 15,
    "editedEn": 15,
-   "total": 1101
+   "total": 1100
   },
   {
    "label": "Topics",
@@ -56,7 +56,7 @@
   },
   {
    "label": "Rebbe / figure records",
-   "value": "3,254"
+   "value": "3,258"
   },
   {
    "label": "Dynasties",
@@ -64,7 +64,7 @@
   },
   {
    "label": "Towns",
-   "value": "1,101"
+   "value": "1,100"
   },
   {
    "label": "Sources",
@@ -502,7 +502,7 @@
  "queues": [
   {
    "label": "Missing person pages",
-   "value": "327",
+   "value": "326",
    "note": "Dec 15 audit rows remaining (created pages drop out automatically; fresh audit owed)"
   },
   {
@@ -511,7 +511,7 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "111 sources used on the site (76 books, 18 articles, 17 web) · 214 PDFs in sources/",
+ "sources": "111 sources used on the site (76 books, 18 articles, 17 web) · 218 PDFs in sources/",
  "sourcesCount": {
   "total": 111,
   "byType": {
@@ -519,6 +519,6 @@
    "article": 18,
    "web": 17
   },
-  "pdfs": 214
+  "pdfs": 218
  }
 }
