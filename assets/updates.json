@@ -1,0 +1,92 @@
+{
+  "stats": {
+    "total_entries": 5479,
+    "fully_edited": 90
+  },
+  "items": [
+    {
+      "date": "2026-12-24",
+      "month_he": "דצמבר 2026",
+      "month_en": "December 2026",
+      "kind": "dynasty",
+      "title_he": "קרלין־סטולין",
+      "title_en": "Karlin-Stolin",
+      "url": "dynasty/karlin.html",
+      "section_he": "שושלת ומקורות",
+      "section_en": "Lineage & Sources",
+      "summary_he": "שכתוב מלא של דור המייסדים, הוספת תוכן עניינים והערות שוליים מן המקורות.",
+      "summary_en": "Full rewrite of the founding generation, anchored table of contents, and primary footnote citations.",
+      "verified": true
+    },
+    {
+      "date": "2026-12-22",
+      "month_he": "דצמבר 2026",
+      "month_en": "December 2026",
+      "kind": "rebbe",
+      "title_he": "הבעל שם טוב",
+      "title_en": "The Baal Shem Tov",
+      "url": "rebbe/besht.html",
+      "section_he": "ביוגרפיה ואוהל",
+      "section_en": "Biography & Ohel",
+      "summary_he": "נוסף כרטיס פרטים מובנה (מקום לידה, הורים, משפחה) ותמונת האוהל במז׳יבוז׳.",
+      "summary_en": "Added structured fact sidebar (birthplace, parents, family) and archival photo of the ohel.",
+      "verified": true
+    },
+    {
+      "date": "2026-12-20",
+      "month_he": "דצמבר 2026",
+      "month_en": "December 2026",
+      "kind": "rebbe",
+      "title_he": "המגיד ממזריטש",
+      "title_en": "The Maggid of Mezeritch",
+      "url": "rebbe/maggid.html",
+      "section_he": "תלמידים",
+      "section_en": "Disciples",
+      "summary_he": "הורחבו הקישורים לרשת התלמידים ואומתו תאריכי החיים מול מקורות היסטוריים.",
+      "summary_en": "Expanded disciple network cross-links and verified approximate lifespan dates.",
+      "verified": true
+    },
+    {
+      "date": "2026-12-18",
+      "month_he": "דצמבר 2026",
+      "month_en": "December 2026",
+      "kind": "town",
+      "title_he": "מז׳יבוז׳",
+      "title_en": "Medzhybizh",
+      "url": "town/medzhybizh.html",
+      "section_he": "גאוגרפיה ושמות חלופיים",
+      "section_en": "Geography & Alternate Names",
+      "summary_he": "אוחדו כתיבים חלופיים בעברית, אומתו קואורדינטות ונוספו קישורי מפה.",
+      "summary_en": "Standardized alternate Hebrew spellings, verified coordinates, and added map links.",
+      "verified": false
+    },
+    {
+      "date": "2026-11-28",
+      "month_he": "נובמבר 2026",
+      "month_en": "November 2026",
+      "kind": "dynasty",
+      "title_he": "צ׳רנוביל",
+      "title_en": "Chernobyl",
+      "url": "dynasty/chernobyl.html",
+      "section_he": "ענפים",
+      "section_en": "Branches",
+      "summary_he": "מופו חצרות הבת של שושלת טברסקי וקושרו ספרי היסוד כולל מאור עיניים.",
+      "summary_en": "Mapped daughter courts of the Twersky dynasty and linked early works including Meor Einayim.",
+      "verified": true
+    },
+    {
+      "date": "2026-11-15",
+      "month_he": "נובמבר 2026",
+      "month_en": "November 2026",
+      "kind": "timeline",
+      "title_he": "ציר הזמן",
+      "title_en": "Timeline",
+      "url": "timeline.html",
+      "section_he": "אימות תאריכים",
+      "section_en": "Date Verification",
+      "summary_he": "סודרו אבני דרך כרונולוגיות ונוספו קישורים לערכי האדמו״רים.",
+      "summary_en": "Cleaned up chronological milestones and added cross-links to corresponding Rebbe entries.",
+      "verified": false
+    }
+  ]
+}
