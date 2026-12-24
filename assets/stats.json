@@ -68,7 +68,7 @@
   },
   {
    "label": "Sources",
-   "value": "107"
+   "value": "108"
   }
  ],
  "mostLinkedEdited": [
@@ -510,11 +510,11 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "107 sources used on the site (72 books, 18 articles, 17 web) · 211 PDFs in sources/",
+ "sources": "108 sources used on the site (73 books, 18 articles, 17 web) · 211 PDFs in sources/",
  "sourcesCount": {
-  "total": 107,
+  "total": 108,
   "byType": {
-   "book": 72,
+   "book": 73,
    "article": 18,
    "web": 17
   },
