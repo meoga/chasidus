@@ -68,7 +68,7 @@
   },
   {
    "label": "Sources",
-   "value": "110"
+   "value": "111"
   }
  ],
  "mostLinkedEdited": [
@@ -446,6 +446,11 @@
    "url": "https://meoga.github.io/chasidus/town/rzeszow.html"
   },
   {
+   "name": "פרנקפורט",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/town/frankfurt.html"
+  },
+  {
    "name": "צאנז",
    "mentions": "7",
    "url": "https://meoga.github.io/chasidus/town/sanz.html"
@@ -489,11 +494,6 @@
    "name": "פילוב (פולאווי)",
    "mentions": "6",
    "url": "https://meoga.github.io/chasidus/town/pilov.html"
-  },
-  {
-   "name": "פרנקפורט",
-   "mentions": "6",
-   "url": "https://meoga.github.io/chasidus/town/frankfurt.html"
   }
  ],
  "linkNote": "Automatic from the built site: how many of the 90 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 90 edited, 30 this week; EN 87 edited, 13 this week.",
@@ -510,11 +510,11 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "110 sources used on the site (75 books, 18 articles, 17 web) · 214 PDFs in sources/",
+ "sources": "111 sources used on the site (76 books, 18 articles, 17 web) · 214 PDFs in sources/",
  "sourcesCount": {
-  "total": 110,
+  "total": 111,
   "byType": {
-   "book": 75,
+   "book": 76,
    "article": 18,
    "web": 17
   },
