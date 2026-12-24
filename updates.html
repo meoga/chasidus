@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עדכונים אחרונים · חסידות</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" data-i18n="brand">חסידות</a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="index.html" data-i18n="nav_home">ראשי</a>
+      <a href="dynasties.html" data-i18n="nav_dynasties">שושלות</a>
+      <a href="timeline.html" data-i18n="nav_timeline">ציר זמן</a>
+      <a href="sources.html" data-i18n="nav_sources">מקורות</a>
+      <a class="active" href="updates.html" data-i18n="nav_updates">עדכונים</a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang-toggle" id="langToggle" type="button">EN</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="החלפת ערכת נושא"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="upd-hero">
+      <div>
+        <div class="upd-eyebrow" id="updEyebrow">פעילות חיה · יומן עריכה</div>
+        <h1 id="updTitle">עדכונים אחרונים</h1>
+        <p id="updSub">רשימה כרונולוגית שוטפת של ערכים ששוכתבו, אימותי מקורות ותיקונים בכל חלקי האנציקלופדיה.</p>
+      </div>
+    </section>
+
+    <section class="live-spotlight" aria-label="העדכון האחרון">
+      <div class="live-latest-card">
+        <div class="live-latest-top">
+          <span class="upd-eyebrow" style="margin:0" id="latestLabel">העדכון האחרון</span>
+          <span class="feed-time" id="latestDate"></span>
+        </div>
+        <h2 id="latestTitle">טוען…</h2>
+        <div class="live-why">
+          <strong id="latestWhyLabel">מה התעדכן</strong>
+          <span id="latestSummary"></span>
+        </div>
+        <a id="latestLink" href="index.html">לקריאת הערך ←</a>
+      </div>
+      <div class="live-stats-card">
+        <div class="live-stat-row">
+          <span id="statTotalLabel">סך כל הערכים</span>
+          <strong id="statTotal">5,479</strong>
+        </div>
+        <div class="live-stat-row">
+          <span id="statEditedLabel">ערכים ערוכים</span>
+          <strong id="statEdited">90</strong>
+        </div>
+        <div class="live-stat-row">
+          <span id="statLastLabel">עדכון אחרון</span>
+          <strong id="statLast">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="upd-toolbar">
+      <div class="upd-filters" id="updFilters" role="tablist"></div>
+      <input class="upd-search" id="updSearch" type="search" placeholder="סינון עדכונים…">
+    </div>
+
+    <div id="updFeed"></div>
+  </main>
+
+  <footer class="foot" style="margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.88rem;color:var(--muted)">
+    <span id="footText">אנציקלופדיה חסידית — אנציקלופדיה של החסידות, אדמו״ריה ושושלותיה.</span>
+    <span style="display:flex;gap:16px">
+      <a href="sources.html" data-i18n="nav_sources">מקורות</a>
+      <a href="edited.html" id="footEdited">ערכים ערוכים</a>
+    </span>
+  </footer>
+</div>
+
+<script src="assets/lang.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/banner.js" data-assets="assets/"></script>
+<script src="assets/suggest.js"></script>
+<script>
+(function(){
+  'use strict';
+  var isEn = (typeof window.chsLang === 'function' && window.chsLang() === 'en');
+  var filter = 'all';
+  var allItems = [];
+
+  var L = isEn ? {
+    title: 'Recent Updates · Chasidus',
+    eyebrow: 'Live Activity · Editorial Log',
+    h1: 'Recent Updates',
+    sub: 'A running chronological log of newly rewritten entries, source verifications, and edits across the encyclopedia.',
+    latestLabel: 'Latest Edit',
+    whyLabel: 'What changed',
+    readLink: 'Read the entry →',
+    statTotal: 'Total entries',
+    statEdited: 'Fully edited',
+    statLast: 'Last update',
+    searchPh: 'Filter updates…',
+    foot: 'Encyclopedia Chasidica — an encyclopedia of Hasidism, its rebbes and dynasties.',
+    footEdited: 'Fully edited entries',
+    verified: 'Verified',
+    empty: 'No matching updates found.',
+    loadErr: 'Could not load updates.json.',
+    cats: [
+      ['all', 'All'], ['rebbe', 'Rebbes'], ['dynasty', 'Dynasties'], ['town', 'Towns'], ['timeline', 'Timeline']
+    ],
+    kindMap: { rebbe: 'Rebbe', dynasty: 'Dynasty', town: 'Town', timeline: 'Timeline' }
+  } : {
+    title: 'עדכונים אחרונים · חסידות',
+    eyebrow: 'פעילות חיה · יומן עריכה',
+    h1: 'עדכונים אחרונים',
+    sub: 'רשימה כרונולוגית שוטפת של ערכים ששוכתבו, אימותי מקורות ותיקונים בכל חלקי האנציקלופדיה.',
+    latestLabel: 'העדכון האחרון',
+    whyLabel: 'מה התעדכן',
+    readLink: 'לקריאת הערך ←',
+    statTotal: 'סך כל הערכים',
+    statEdited: 'ערכים ערוכים',
+    statLast: 'עדכון אחרון',
+    searchPh: 'סינון עדכונים…',
+    foot: 'אנציקלופדיה חסידית — אנציקלופדיה של החסידות, אדמו״ריה ושושלותיה.',
+    footEdited: 'רשימת הערכים הערוכים',
+    verified: 'אומת',
+    empty: 'לא נמצאו עדכונים תואמים.',
+    loadErr: 'לא ניתן לטעון את קובץ העדכונים.',
+    cats: [
+      ['all', 'הכל'], ['rebbe', 'אדמו״רים'], ['dynasty', 'שושלות'], ['town', 'ערים'], ['timeline', 'ציר זמן']
+    ],
+    kindMap: { rebbe: 'אדמו״ר', dynasty: 'שושלת', town: 'עיר', timeline: 'ציר זמן' }
+  };
+
+  document.title = L.title;
+  document.getElementById('updEyebrow').textContent = L.eyebrow;
+  document.getElementById('updTitle').textContent = L.h1;
+  document.getElementById('updSub').textContent = L.sub;
+  document.getElementById('latestLabel').textContent = L.latestLabel;
+  document.getElementById('latestWhyLabel').textContent = L.whyLabel;
+  document.getElementById('latestLink').textContent = L.readLink;
+  document.getElementById('statTotalLabel').textContent = L.statTotal;
+  document.getElementById('statEditedLabel').textContent = L.statEdited;
+  document.getElementById('statLastLabel').textContent = L.statLast;
+  document.getElementById('updSearch').setAttribute('placeholder', L.searchPh);
+  document.getElementById('footText').textContent = L.foot;
+  document.getElementById('footEdited').textContent = L.footEdited;
+
+  function renderFilters(){
+    var wrap = document.getElementById('updFilters');
+    wrap.innerHTML = '';
+    L.cats.forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'upd-pill' + (filter === pair[0] ? ' active' : '');
+      b.textContent = pair[1];
+      b.addEventListener('click', function(){
+        filter = pair[0];
+        renderFilters();
+        renderFeed();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderFeed(){
+    var q = (document.getElementById('updSearch').value || '').trim().toLowerCase();
+    var feed = document.getElementById('updFeed');
+    var rows = allItems.filter(function(item){
+      if(filter !== 'all' && item.kind !== filter) return false;
+      if(!q) return true;
+      return [item.title_he, item.title_en, item.summary_he, item.summary_en, item.section_he, item.section_en]
+        .some(function(v){ return (v || '').toLowerCase().indexOf(q) !== -1; });
+    });
+    feed.innerHTML = '';
+    if(!rows.length){
+      feed.innerHTML = '<div class="feed-list"><div class="feed-row"><p class="feed-summary">' + L.empty + '</p></div></div>';
+      return;
+    }
+    var curMonth = null;
+    var curList = null;
+    rows.forEach(function(item){
+      var m = isEn ? item.month_en : item.month_he;
+      if(m !== curMonth){
+        curMonth = m;
+        var mh = document.createElement('div');
+        mh.className = 'feed-month';
+        mh.textContent = m;
+        feed.appendChild(mh);
+        curList = document.createElement('div');
+        curList.className = 'feed-list';
+        feed.appendChild(curList);
+      }
+      var a = document.createElement('a');
+      a.className = 'feed-row';
+      a.href = item.url || '#';
+      var title = isEn ? (item.title_en || item.title_he) : item.title_he;
+      var sec = isEn ? (item.section_en || item.section_he) : item.section_he;
+      var sum = isEn ? (item.summary_en || item.summary_he) : item.summary_he;
+      var kindLbl = L.kindMap[item.kind] || item.kind;
+      var ver = item.verified ? ' <span class="feed-verified">✓ ' + L.verified + '</span>' : '';
+      a.innerHTML =
+        '<div class="feed-title-line">' +
+          '<span class="feed-title">' + title + '</span>' +
+          '<span class="feed-badge">' + kindLbl + '</span>' +
+          '<span class="feed-section">· ' + sec + '</span>' + ver +
+        '</div>' +
+        '<div class="feed-time">' + (item.date || '') + '</div>' +
+        '<p class="feed-summary">' + sum + '</p>';
+      curList.appendChild(a);
+    });
+  }
+
+  document.getElementById('updSearch').addEventListener('input', renderFeed);
+  renderFilters();
+
+  fetch('assets/updates.json').then(function(r){ return r.json(); }).then(function(data){
+    var st = data.stats || {};
+    if(st.total_entries) document.getElementById('statTotal').textContent = Number(st.total_entries).toLocaleString('en-US');
+    if(st.fully_edited) document.getElementById('statEdited').textContent = Number(st.fully_edited).toLocaleString('en-US');
+    allItems = data.items || [];
+    if(allItems.length){
+      var top = allItems[0];
+      document.getElementById('latestTitle').textContent = isEn ? (top.title_en || top.title_he) : top.title_he;
+      document.getElementById('latestDate').textContent = top.date || '';
+      document.getElementById('latestSummary').textContent = isEn ? (top.summary_en || top.summary_he) : top.summary_he;
+      document.getElementById('latestLink').href = top.url || 'index.html';
+      document.getElementById('statLast').textContent = top.date || '—';
+    }
+    renderFeed();
+  }).catch(function(){
+    document.getElementById('updFeed').innerHTML = '<div class="feed-list"><div class="feed-row"><p class="feed-summary">' + L.loadErr + '</p></div></div>';
+  });
+})();
+</script>
+</body>
+</html>
