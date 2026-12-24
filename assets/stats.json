@@ -118,6 +118,11 @@
    "url": "https://meoga.github.io/chasidus/rebbe/david-kotzk.html"
   },
   {
+   "name": "רבי מנחם מנדל מורגנשטרן מקוצק",
+   "links": 8,
+   "url": "https://meoga.github.io/chasidus/rebbe/menachem-mendel-kotzk.html"
+  },
+  {
    "name": "רבי ישראל פרלוב ה״ינוקא״ מסטולין",
    "links": 7,
    "url": "https://meoga.github.io/chasidus/rebbe/yisrael-yanuka-stolin.html"
@@ -126,17 +131,12 @@
    "name": "רבי מרדכי טברסקי מצ׳רנוביל",
    "links": 7,
    "url": "https://meoga.github.io/chasidus/rebbe/mordechai-tversky-chernobyl.html"
-  },
-  {
-   "name": "רבי שלמה מקרלין",
-   "links": 7,
-   "url": "https://meoga.github.io/chasidus/rebbe/shlomo-karlin.html"
   }
  ],
  "mostLinkedUnedited": [
   {
    "name": "רבי שניאור זלמן מלאדי",
-   "links": 13,
+   "links": 14,
    "url": "https://meoga.github.io/chasidus/rebbe/shneur-zalman.html"
   },
   {
@@ -198,7 +198,7 @@
  "mostMentionedPersons": [
   {
    "name": "רבי שניאור זלמן מלאדי",
-   "mentions": "13",
+   "mentions": "14",
    "url": "https://meoga.github.io/chasidus/rebbe/shneur-zalman.html"
   },
   {
@@ -257,6 +257,11 @@
    "url": "https://meoga.github.io/chasidus/rebbe/yehudi-peshischa.html"
   },
   {
+   "name": "רבי אברהם יעקב פרידמן מסדיגורא",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/rebbe/avraham-yaakov-friedman-sadigura.html"
+  },
+  {
    "name": "רבי מנחם מנדל מרימנוב",
    "mentions": "6",
    "url": "https://meoga.github.io/chasidus/rebbe/menachem-mendel-rimanov.html"
@@ -267,9 +272,24 @@
    "url": "https://meoga.github.io/chasidus/rebbe/avraham-hamalach.html"
   },
   {
+   "name": "רבי דוד שפירא מדינוב",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/david-dinov.html"
+  },
+  {
    "name": "רבי חיים אלעזר שפירא ממונקאטש",
    "mentions": "5",
    "url": "https://meoga.github.io/chasidus/rebbe/chaim-elazar-munkacs.html"
+  },
+  {
+   "name": "רבי יעקב אריה גוטרמן מראדזימין",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/yaakov-aryeh-radzimin.html"
+  },
+  {
+   "name": "רבי יצחק מאיר אלטר מגור",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/yitzchak-meir-ger.html"
   },
   {
    "name": "רבי מנחם מענדל שניאורסון מליובאוויטש",
@@ -282,6 +302,11 @@
    "url": "https://meoga.github.io/chasidus/rebbe/nachman-breslov.html"
   },
   {
+   "name": "רבי שמואל שמלכה מניקלשבורג",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/shmuel-sahmalkah-nikolsburg.html"
+  },
+  {
    "name": "רבי שמחה בונים מפשיסחא",
    "mentions": "5",
    "url": "https://meoga.github.io/chasidus/rebbe/simcha-bunim-peshischa.html"
@@ -291,37 +316,13 @@
    "mentions": "4"
   },
   {
+   "name": "רבי אברהם בורנשטין מסוכאטשוב",
+   "mentions": "4",
+   "url": "https://meoga.github.io/chasidus/rebbe/avraham-bornstein-sokhatchov.html"
+  },
+  {
    "name": "רבי אברהם מוויליפולי (בן המייסד)",
    "mentions": "4"
-  },
-  {
-   "name": "רבי אהרן טברסקי מטשרנובל",
-   "mentions": "4",
-   "url": "https://meoga.github.io/chasidus/rebbe/aharon-chernobyl.html"
-  },
-  {
-   "name": "רבי אהרן קצנלבוגן מבעלזא",
-   "mentions": "4",
-   "url": "https://meoga.github.io/chasidus/rebbe/aharon-katzenelbogen-belz.html"
-  },
-  {
-   "name": "רבי בן ציון פרנקל",
-   "mentions": "4"
-  },
-  {
-   "name": "רבי דוד שפירא מדינוב",
-   "mentions": "4",
-   "url": "https://meoga.github.io/chasidus/rebbe/david-dinov.html"
-  },
-  {
-   "name": "רבי יהושע העשיל תאומים־פרנקל מקומרנא",
-   "mentions": "4",
-   "url": "https://meoga.github.io/chasidus/rebbe/yehoshua-heshel-frankel-komarno.html"
-  },
-  {
-   "name": "רבי יעקב יוסף מפולנאה",
-   "mentions": "4",
-   "url": "https://meoga.github.io/chasidus/rebbe/yaakov-yosef.html"
   }
  ],
  "mostMentionedMissingPersons": [
