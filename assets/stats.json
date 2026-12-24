@@ -1,0 +1,523 @@
+{
+ "asOf": "2026-12-23",
+ "generated": "build.py (automatic at every build)",
+ "edited": {
+  "he": {
+   "count": 89,
+   "week": 37
+  },
+  "en": {
+   "count": 86,
+   "week": 13
+  }
+ },
+ "bannerEdited": 89,
+ "bannerWeek": 37,
+ "byType": [
+  {
+   "label": "Rebbes / figures",
+   "edited": 62,
+   "editedEn": 62,
+   "total": 3254
+  },
+  {
+   "label": "Dynasties",
+   "edited": 8,
+   "editedEn": 6,
+   "total": 134
+  },
+  {
+   "label": "Towns",
+   "edited": 15,
+   "editedEn": 15,
+   "total": 1101
+  },
+  {
+   "label": "Topics",
+   "edited": 3,
+   "editedEn": 3,
+   "total": 3
+  },
+  {
+   "label": "Shuls",
+   "edited": 1,
+   "editedEn": 0,
+   "total": 1
+  }
+ ],
+ "counts": [
+  {
+   "label": "Fully edited entries (HE)",
+   "value": "89"
+  },
+  {
+   "label": "Fully edited entries (EN)",
+   "value": "86"
+  },
+  {
+   "label": "Rebbe / figure records",
+   "value": "3,254"
+  },
+  {
+   "label": "Dynasties",
+   "value": "134"
+  },
+  {
+   "label": "Towns",
+   "value": "1,101"
+  },
+  {
+   "label": "Sources",
+   "value": "105"
+  }
+ ],
+ "mostLinkedEdited": [
+  {
+   "name": "המגיד ממזריטש",
+   "links": 23,
+   "url": "https://meoga.github.io/chasidus/rebbe/maggid.html"
+  },
+  {
+   "name": "רבי ישראל בעל שם טוב (הבעש״ט)",
+   "links": 20,
+   "url": "https://meoga.github.io/chasidus/rebbe/besht.html"
+  },
+  {
+   "name": "החוזה מלובלין",
+   "links": 16,
+   "url": "https://meoga.github.io/chasidus/rebbe/chozeh-lublin.html"
+  },
+  {
+   "name": "רבי אלימלך מליז׳נסק",
+   "links": 11,
+   "url": "https://meoga.github.io/chasidus/rebbe/elimelech.html"
+  },
+  {
+   "name": "רבי חיים ישראל מורגנשטרן מפילוב",
+   "links": 11,
+   "url": "https://meoga.github.io/chasidus/rebbe/chaim-yisrael-pilov.html"
+  },
+  {
+   "name": "רבי ישראל פרידמן מרוז׳ין",
+   "links": 11,
+   "url": "https://meoga.github.io/chasidus/rebbe/yisrael-friedman-ruzhin.html"
+  },
+  {
+   "name": "רבי אהרן הגדול מקרלין",
+   "links": 9,
+   "url": "https://meoga.github.io/chasidus/rebbe/aharon-karlin.html"
+  },
+  {
+   "name": "רבי אהרן מקרלין",
+   "links": 9,
+   "url": "https://meoga.github.io/chasidus/rebbe/aharon-karlin-2.html"
+  },
+  {
+   "name": "רבי דוד מורגנשטרן מקוצק",
+   "links": 9,
+   "url": "https://meoga.github.io/chasidus/rebbe/david-kotzk.html"
+  },
+  {
+   "name": "רבי ישראל פרלוב ה״ינוקא״ מסטולין",
+   "links": 7,
+   "url": "https://meoga.github.io/chasidus/rebbe/yisrael-yanuka-stolin.html"
+  },
+  {
+   "name": "רבי מרדכי טברסקי מצ׳רנוביל",
+   "links": 7,
+   "url": "https://meoga.github.io/chasidus/rebbe/mordechai-tversky-chernobyl.html"
+  },
+  {
+   "name": "רבי שלמה מקרלין",
+   "links": 7,
+   "url": "https://meoga.github.io/chasidus/rebbe/shlomo-karlin.html"
+  }
+ ],
+ "mostLinkedUnedited": [
+  {
+   "name": "רבי שניאור זלמן מלאדי",
+   "links": 13,
+   "url": "https://meoga.github.io/chasidus/rebbe/shneur-zalman.html"
+  },
+  {
+   "name": "רבי ישראל המגיד מקוז׳ניץ",
+   "links": 12,
+   "url": "https://meoga.github.io/chasidus/rebbe/yisrael-kozhnitz.html"
+  },
+  {
+   "name": "רבי אברהם יהושע העשיל מאפטא",
+   "links": 10,
+   "url": "https://meoga.github.io/chasidus/rebbe/avraham-yehoshua-heschel-apta.html"
+  },
+  {
+   "name": "רבי אורי השרף מסטרליסק",
+   "links": 10,
+   "url": "https://meoga.github.io/chasidus/rebbe/avry-hshrp-strelisk.html"
+  },
+  {
+   "name": "רבי חיים הלברשטאם מצאנז",
+   "links": 9,
+   "url": "https://meoga.github.io/chasidus/rebbe/chaim-sanz.html"
+  },
+  {
+   "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
+   "links": 9,
+   "url": "https://meoga.github.io/chasidus/rebbe/naftali-tzvi-ropshitz.html"
+  },
+  {
+   "name": "רבי לוי יצחק מברדיטשוב",
+   "links": 8,
+   "url": "https://meoga.github.io/chasidus/rebbe/levi-yitzchak.html"
+  },
+  {
+   "name": "רבי מנחם מענדל מוויטבסק",
+   "links": 8,
+   "url": "https://meoga.github.io/chasidus/rebbe/menachem-mendel-vitebsk.html"
+  },
+  {
+   "name": "רבי ברוך ממז׳יבוז׳",
+   "links": 7,
+   "url": "https://meoga.github.io/chasidus/rebbe/baruch-mezhibuzh.html"
+  },
+  {
+   "name": "רבי יחיאל מיכל מזלאטשוב",
+   "links": 7,
+   "url": "https://meoga.github.io/chasidus/rebbe/yechiel-michel-zlotchov.html"
+  },
+  {
+   "name": "רבי מנחם נחום מצ׳רנוביל",
+   "links": 7,
+   "url": "https://meoga.github.io/chasidus/rebbe/nachum-chernobyl.html"
+  },
+  {
+   "name": "היהודי הקדוש מפשיסחא",
+   "links": 6,
+   "url": "https://meoga.github.io/chasidus/rebbe/yehudi-peshischa.html"
+  }
+ ],
+ "mostMentionedPersons": [
+  {
+   "name": "רבי שניאור זלמן מלאדי",
+   "mentions": "13",
+   "url": "https://meoga.github.io/chasidus/rebbe/shneur-zalman.html"
+  },
+  {
+   "name": "רבי ישראל המגיד מקוז׳ניץ",
+   "mentions": "12",
+   "url": "https://meoga.github.io/chasidus/rebbe/yisrael-kozhnitz.html"
+  },
+  {
+   "name": "רבי אברהם יהושע העשיל מאפטא",
+   "mentions": "10",
+   "url": "https://meoga.github.io/chasidus/rebbe/avraham-yehoshua-heschel-apta.html"
+  },
+  {
+   "name": "רבי אורי השרף מסטרליסק",
+   "mentions": "10",
+   "url": "https://meoga.github.io/chasidus/rebbe/avry-hshrp-strelisk.html"
+  },
+  {
+   "name": "רבי חיים הלברשטאם מצאנז",
+   "mentions": "9",
+   "url": "https://meoga.github.io/chasidus/rebbe/chaim-sanz.html"
+  },
+  {
+   "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
+   "mentions": "9",
+   "url": "https://meoga.github.io/chasidus/rebbe/naftali-tzvi-ropshitz.html"
+  },
+  {
+   "name": "רבי לוי יצחק מברדיטשוב",
+   "mentions": "8",
+   "url": "https://meoga.github.io/chasidus/rebbe/levi-yitzchak.html"
+  },
+  {
+   "name": "רבי מנחם מענדל מוויטבסק",
+   "mentions": "8",
+   "url": "https://meoga.github.io/chasidus/rebbe/menachem-mendel-vitebsk.html"
+  },
+  {
+   "name": "רבי ברוך ממז׳יבוז׳",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/rebbe/baruch-mezhibuzh.html"
+  },
+  {
+   "name": "רבי יחיאל מיכל מזלאטשוב",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/rebbe/yechiel-michel-zlotchov.html"
+  },
+  {
+   "name": "רבי מנחם נחום מצ׳רנוביל",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/rebbe/nachum-chernobyl.html"
+  },
+  {
+   "name": "היהודי הקדוש מפשיסחא",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/rebbe/yehudi-peshischa.html"
+  },
+  {
+   "name": "רבי מנחם מנדל מרימנוב",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/rebbe/menachem-mendel-rimanov.html"
+  },
+  {
+   "name": "רבי אברהם המלאך",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/avraham-hamalach.html"
+  },
+  {
+   "name": "רבי חיים אלעזר שפירא ממונקאטש",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/chaim-elazar-munkacs.html"
+  },
+  {
+   "name": "רבי מנחם מענדל שניאורסון מליובאוויטש",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/menachem-mendel-lubavitch.html"
+  },
+  {
+   "name": "רבי נחמן מברסלב",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/nachman-breslov.html"
+  },
+  {
+   "name": "רבי שמחה בונים מפשיסחא",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/rebbe/simcha-bunim-peshischa.html"
+  },
+  {
+   "name": "הגאון מווילנא",
+   "mentions": "4"
+  },
+  {
+   "name": "רבי אברהם מוויליפולי (בן המייסד)",
+   "mentions": "4"
+  },
+  {
+   "name": "רבי אהרן טברסקי מטשרנובל",
+   "mentions": "4",
+   "url": "https://meoga.github.io/chasidus/rebbe/aharon-chernobyl.html"
+  },
+  {
+   "name": "רבי אהרן קצנלבוגן מבעלזא",
+   "mentions": "4",
+   "url": "https://meoga.github.io/chasidus/rebbe/aharon-katzenelbogen-belz.html"
+  },
+  {
+   "name": "רבי בן ציון פרנקל",
+   "mentions": "4"
+  },
+  {
+   "name": "רבי דוד שפירא מדינוב",
+   "mentions": "4",
+   "url": "https://meoga.github.io/chasidus/rebbe/david-dinov.html"
+  },
+  {
+   "name": "רבי יהושע העשיל תאומים־פרנקל מקומרנא",
+   "mentions": "4",
+   "url": "https://meoga.github.io/chasidus/rebbe/yehoshua-heshel-frankel-komarno.html"
+  },
+  {
+   "name": "רבי יעקב יוסף מפולנאה",
+   "mentions": "4",
+   "url": "https://meoga.github.io/chasidus/rebbe/yaakov-yosef.html"
+  }
+ ],
+ "mostMentionedMissingPersons": [
+  {
+   "name": "הגאון מווילנא",
+   "mentions": "4"
+  },
+  {
+   "name": "רבי אברהם מוויליפולי (בן המייסד)",
+   "mentions": "4"
+  },
+  {
+   "name": "רבי בן ציון פרנקל",
+   "mentions": "4"
+  },
+  {
+   "name": "רבי דוד טברסקי מזלאטפולי",
+   "mentions": "3"
+  },
+  {
+   "name": "החפץ חיים",
+   "mentions": "2"
+  },
+  {
+   "name": "ר׳ חיים מנדל קוסטרמיצקי",
+   "mentions": "2"
+  },
+  {
+   "name": "הגאון ר׳ חיים עוזר גרודזינסקי",
+   "mentions": "2"
+  },
+  {
+   "name": "לייב שרה׳ס",
+   "mentions": "2"
+  },
+  {
+   "name": "רבי יהודה לייב הכהן מהאניפולי",
+   "mentions": "2"
+  },
+  {
+   "name": "משה סופר מפשעווארסק",
+   "mentions": "2"
+  },
+  {
+   "name": "פריידא (בתו)",
+   "mentions": "2"
+  },
+  {
+   "name": "החזון איש",
+   "mentions": "2"
+  }
+ ],
+ "mostMentionedTowns": [
+  {
+   "name": "ירושלים",
+   "mentions": "26",
+   "url": "https://meoga.github.io/chasidus/town/jerusalem.html"
+  },
+  {
+   "name": "וורשה",
+   "mentions": "24",
+   "url": "https://meoga.github.io/chasidus/town/warsaw.html"
+  },
+  {
+   "name": "לבוב",
+   "mentions": "17",
+   "url": "https://meoga.github.io/chasidus/town/lviv.html"
+  },
+  {
+   "name": "לובלין",
+   "mentions": "16",
+   "url": "https://meoga.github.io/chasidus/town/lublin.html"
+  },
+  {
+   "name": "ניו יורק",
+   "mentions": "16",
+   "url": "https://meoga.github.io/chasidus/town/new-york.html"
+  },
+  {
+   "name": "סטולין",
+   "mentions": "11",
+   "url": "https://meoga.github.io/chasidus/town/stolin.html"
+  },
+  {
+   "name": "קרקוב",
+   "mentions": "11",
+   "url": "https://meoga.github.io/chasidus/town/krakow.html"
+  },
+  {
+   "name": "פינסק",
+   "mentions": "10",
+   "url": "https://meoga.github.io/chasidus/town/pinsk.html"
+  },
+  {
+   "name": "טבריה",
+   "mentions": "9",
+   "url": "https://meoga.github.io/chasidus/town/tiberias.html"
+  },
+  {
+   "name": "צפת",
+   "mentions": "9",
+   "url": "https://meoga.github.io/chasidus/town/safed.html"
+  },
+  {
+   "name": "בני ברק",
+   "mentions": "8",
+   "url": "https://meoga.github.io/chasidus/town/bnei-brak.html"
+  },
+  {
+   "name": "בראד",
+   "mentions": "8",
+   "url": "https://meoga.github.io/chasidus/town/brody.html"
+  },
+  {
+   "name": "מזריטש",
+   "mentions": "8",
+   "url": "https://meoga.github.io/chasidus/town/mezritch.html"
+  },
+  {
+   "name": "ריישא",
+   "mentions": "8",
+   "url": "https://meoga.github.io/chasidus/town/rzeszow.html"
+  },
+  {
+   "name": "צאנז",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/town/sanz.html"
+  },
+  {
+   "name": "ריביטיטש",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/town/ribititsch.html"
+  },
+  {
+   "name": "תל אביב",
+   "mentions": "7",
+   "url": "https://meoga.github.io/chasidus/town/tel-aviv.html"
+  },
+  {
+   "name": "לאנצוט",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/lancut.html"
+  },
+  {
+   "name": "מונקאטש",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/munkacs.html"
+  },
+  {
+   "name": "מז׳יבוז׳",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/medzhybizh.html"
+  },
+  {
+   "name": "סדיגורא",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/sadigura.html"
+  },
+  {
+   "name": "פילוב (פולאווי)",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/pilov.html"
+  },
+  {
+   "name": "פרנקפורט",
+   "mentions": "6",
+   "url": "https://meoga.github.io/chasidus/town/frankfurt.html"
+  },
+  {
+   "name": "אלכסנדר",
+   "mentions": "5",
+   "url": "https://meoga.github.io/chasidus/town/alexander.html"
+  }
+ ],
+ "linkNote": "Automatic from the built site: how many of the 89 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 89 edited, 37 this week; EN 86 edited, 13 this week.",
+ "missingNote": "Counts are distinct pages, not occurrences. Unedited persons/towns: links on the edited Hebrew pages, recomputed at every build. Missing persons/towns: Dec 15 2026 audit queues (fresh audit owed; counts are a floor), with pages created since dropping out automatically.",
+ "queues": [
+  {
+   "label": "Missing person pages",
+   "value": "327",
+   "note": "Dec 15 audit rows remaining (created pages drop out automatically; fresh audit owed)"
+  },
+  {
+   "label": "Missing town pages",
+   "value": "58",
+   "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
+  }
+ ],
+ "sources": "105 sources used on the site (71 books, 17 articles, 17 web) · 211 PDFs in sources/",
+ "sourcesCount": {
+  "total": 105,
+  "byType": {
+   "book": 71,
+   "article": 17,
+   "web": 17
+  },
+  "pdfs": 211
+ }
+}
