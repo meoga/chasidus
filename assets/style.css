@@ -1042,3 +1042,21 @@ html[data-theme="dark"] .upd-pill.active{color:#10160f}
   .live-spotlight{grid-template-columns:1fr}
   .feed-row{grid-template-columns:1fr}
 }
+
+/* ---------- safe header + map dark-mode polish ---------- */
+html[data-theme="dark"] .era-note{color:var(--muted) !important}
+html[data-theme="dark"] .era-desc{color:var(--ink) !important}
+@media(min-width:1180px){
+  .topbar{
+    flex-wrap:nowrap;
+    gap:10px;
+    padding:9px 22px;
+  }
+  .brand{font-size:1.42rem;white-space:nowrap;flex-shrink:0}
+  .nav{flex-wrap:nowrap;gap:2px;flex-shrink:0}
+  .nav a{padding:6px 9px;font-size:.87rem;min-height:2.2rem;white-space:nowrap}
+  .top-actions{flex-wrap:nowrap;gap:6px;flex:0 1 auto}
+  .top-actions .searchbar{flex:0 1 160px;min-width:110px;max-width:185px}
+  .top-actions .searchbar input{padding:6px 10px;font-size:.85rem;min-height:2.2rem}
+  .top-actions .searchbar button{padding:0 10px;font-size:.83rem;min-height:2.2rem;white-space:nowrap}
+}

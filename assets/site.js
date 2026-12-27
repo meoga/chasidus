@@ -9,47 +9,110 @@ function initMap(){
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       {maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     fetch(assets + 'towns.json').then(function(r){ return r.json(); }).then(function(towns){
+      var isEnMap = (document.documentElement.lang === 'en') || (typeof window.chsLang === 'function' && window.chsLang() === 'en');
       towns.filter(function(t){ return t.lat !== null && t.lon !== null; }).forEach(function(t){
-        var m = L.marker([t.lat, t.lon]).addTo(map);
-        m.bindPopup('<b><a href="' + t.url + '">' + t.name + '</a></b><br>' + (t.country || ''));
-        m.bindTooltip(t.name, {permanent: true, direction: 'top', offset: [0, -10],
-          className: 'town-label t' + (t.tier || 0)});
+        var tier = t.tier || 0;
+        var m = L.circleMarker([t.lat, t.lon], {
+          radius: tier >= 2 ? 5.5 : (tier === 1 ? 4 : 3),
+          fillColor: tier >= 2 ? '#154c33' : '#9e7432',
+          color: '#faf7f2',
+          weight: tier >= 2 ? 1.8 : 1,
+          fillOpacity: tier >= 2 ? 0.95 : 0.78
+        }).addTo(map);
+        var label = (isEnMap && t.name_en) ? t.name_en : t.name;
+        m.bindPopup('<b><a href="' + t.url + '">' + label + '</a></b><br>' + (t.country || ''));
+        m.bindTooltip(label, {permanent: true, direction: 'top', offset: [0, -7],
+          className: 'town-label t' + tier});
       });
       function setLabels(){
         var z = map.getZoom(), c = map.getContainer().classList;
         c.remove('labels-0', 'labels-1', 'labels-2');
-        c.add(z >= 8 ? 'labels-0' : (z >= 6 ? 'labels-1' : 'labels-2'));
+        c.add(z >= 9 ? 'labels-0' : (z >= 7 ? 'labels-1' : 'labels-2'));
       }
       map.on('zoomend', setLabels);
       setLabels();
     });
+    var isEnEra = (document.documentElement.lang === 'en') || (typeof window.chsLang === 'function' && window.chsLang() === 'en');
+    var ERA_EN = {
+      y1750: {
+        btn: 'Pre-Partition · 1750',
+        desc: 'In the lifetime of the Baal Shem Tov, almost every early Hasidic center lay within the Polish–Lithuanian Commonwealth.'
+      },
+      y1914: {
+        btn: 'Three Empires · 1914',
+        desc: 'On the eve of World War I, Hasidic courts spanned three empires: Russia, Austria-Hungary, and Germany.'
+      },
+      y1938: {
+        btn: 'Interwar · 1938',
+        desc: 'After World War I, the Hasidic heartland was divided among Poland, the Soviet Union, Czechoslovakia, Hungary, Romania, and Lithuania.'
+      },
+      today: {
+        btn: 'Modern Borders',
+        desc: 'Current international borders across Poland, Ukraine, Belarus, Lithuania, Romania, Moldova, Hungary, Slovakia, and Russia.'
+      }
+    };
+    var REGION_EN = {
+      'ממלכת פולין־ליטא': 'Polish–Lithuanian Commonwealth',
+      'פרוסיה': 'Prussia',
+      'האימפריה הרוסית': 'Russian Empire',
+      'הבסבורג — הונגריה ושלזיה': 'Habsburg Empire',
+      'האימפריה העות׳מאנית ומולדאביה': 'Ottoman / Moldavia',
+      'הקיסרות הגרמנית': 'German Empire',
+      'אוסטריה — גליציה ובוקובינה': 'Galicia & Bukovina',
+      'אוסטריה־הונגריה — הונגריה': 'Kingdom of Hungary',
+      'ממלכת רומניה': 'Kingdom of Romania',
+      'פולין': 'Poland',
+      'ברית המועצות': 'Soviet Union',
+      'ליטא': 'Lithuania',
+      'לטביה': 'Latvia',
+      'גרמניה — פרוסיה המזרחית': 'East Prussia',
+      'גרמניה': 'Germany',
+      'צ׳כוסלובקיה — רותניה הקרפטית': 'Czechoslovakia',
+      'הונגריה': 'Hungary',
+      'רומניה הגדולה': 'Greater Romania',
+      'אוקראינה': 'Ukraine',
+      'בלארוס': 'Belarus',
+      'רומניה': 'Romania',
+      'מולדובה': 'Moldova',
+      'סלובקיה': 'Slovakia',
+      'רוסיה': 'Russia'
+    };
     var eraLayer = null;
     function showEra(eras, key){
       if(eraLayer){ map.removeLayer(eraLayer); eraLayer = null; }
       var e = eras[key];
       if(!e) return;
+      try { localStorage.setItem('chasidus-map-era', key); } catch(err){}
       eraLayer = L.layerGroup();
       (e.regions || []).forEach(function(r){
         if(r.poly && r.poly.length > 3){
           var latlngs = r.poly.map(function(p){ return [p[1], p[0]]; });
-          L.polygon(latlngs, {color: r.color || '#14532d', weight: 3,
+          L.polygon(latlngs, {color: r.color || '#14532d', weight: 2.5,
             fillColor: r.color || '#14532d', fillOpacity: 0.16}).addTo(eraLayer);
         }
         if(r.label){
+          var rName = (isEnEra && REGION_EN[r.name]) ? REGION_EN[r.name] : r.name;
           L.marker([r.label[1], r.label[0]], {interactive: false,
-            icon: L.divIcon({className: 'era-label', html: r.name, iconSize: null})}).addTo(eraLayer);
+            icon: L.divIcon({className: 'era-label', html: rName, iconSize: null})}).addTo(eraLayer);
         }
       });
       eraLayer.addTo(map);
       var d = document.getElementById('eraDesc');
-      if(d) d.textContent = e.desc || '';
+      if(d) d.textContent = (isEnEra && ERA_EN[key]) ? ERA_EN[key].desc : (e.desc || '');
       var bar = document.getElementById('eraBar');
       if(bar) Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
-        b.classList.toggle('on', b.getAttribute('data-era') === key);
+        var k = b.getAttribute('data-era');
+        if(isEnEra && ERA_EN[k]) b.textContent = ERA_EN[k].btn;
+        b.classList.toggle('on', k === key);
       });
     }
     fetch(assets + 'eras.json').then(function(r){ return r.json(); }).then(function(eras){
-      showEra(eras, 'y1914');
+      var savedEra = 'y1914';
+      try {
+        var tmp = localStorage.getItem('chasidus-map-era');
+        if(tmp && eras[tmp]) savedEra = tmp;
+      } catch(err){}
+      showEra(eras, savedEra);
       var bar = document.getElementById('eraBar');
       if(bar) bar.addEventListener('click', function(ev){
         var b = ev.target.closest ? ev.target.closest('button[data-era]') : null;
