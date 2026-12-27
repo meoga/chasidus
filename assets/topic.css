@@ -1,6 +1,6 @@
 /* Topic pages — 3-column Wikipedia-style layout with always-open TOC */
 .art > h1 {
-  font-family: "David Libre", Georgia, serif;
+  font-family: var(--font-display, "Noto Serif Hebrew", serif);
   font-size: clamp(1.9rem, 3.6vw, 2.55rem);
   line-height: 1.18;
   margin: 0 0 6px;
