@@ -5,6 +5,36 @@
   },
   "items": [
     {
+      "date": "2026-12-27",
+      "date_he": "י״ז בטבת תשפ״ז · 27 בדצמבר 2026",
+      "month_he": "דצמבר 2026",
+      "month_en": "December 2026",
+      "kind": "rebbe",
+      "title_he": "רבי ישראל פרידמן מרוז׳ין",
+      "title_en": "Rabbi Yisrael Friedman of Ruzhin",
+      "url": "rebbe/yisrael-friedman-ruzhin.html",
+      "section_he": "תיבת העובדות",
+      "section_en": "Facts box",
+      "summary_he": "תוקן כיתוב נשיו בתיבת העובדות לפי הערת קורא",
+      "summary_en": "Corrected the wives label in the facts box per a reader's note.",
+      "verified": true
+    },
+    {
+      "date": "2026-12-27",
+      "date_he": "י״ז בטבת תשפ״ז · 27 בדצמבר 2026",
+      "month_he": "דצמבר 2026",
+      "month_en": "December 2026",
+      "kind": "town",
+      "title_he": "ערי החסידות",
+      "title_en": "Towns of Chassidus",
+      "url": "towns.html",
+      "section_he": "קואורדינטות ותאריכים",
+      "section_en": "Coordinates & dates",
+      "summary_he": "קואורדינטות בעמודי הערים מוצגות כעת בכיוון שמאל־לימין, ובתאריכים בעברית ~ במקום c.",
+      "summary_en": "Town-page coordinates now render left-to-right, and Hebrew dates use ~ instead of c.",
+      "verified": true
+    },
+    {
       "date": "2026-12-24",
       "date_he": "י״ד בטבת תשפ״ז · 24 בדצמבר 2026",
       "month_he": "דצמבר 2026",
