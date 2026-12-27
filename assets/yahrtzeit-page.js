@@ -4,6 +4,21 @@ var app = document.getElementById('yz-app');
 if(!app) return;
 var en = app.getAttribute('data-lang') === 'en';
 var assets = app.getAttribute('data-assets') || 'assets/';
+try {
+  var _scr = document.currentScript;
+  if(_scr && _scr.src) assets = new URL('.', _scr.src).href;
+} catch(e) {}
+function fetchJson(name){
+  function go(url){
+    return fetch(url).then(function(r){
+      if(!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+  return go(assets + name).catch(function(){
+    return go('/assets/' + name);
+  });
+}
 var MONTHS = ['Tishrei','Cheshvan','Kislev','Tevet','Shevat','Adar','Adar I','Adar II','Nissan','Iyar','Sivan','Tammuz','Av','Elul'];
 var MONTH_HE = {Tishrei:'תשרי',Cheshvan:'חשון',Kislev:'כסלו',Tevet:'טבת',Shevat:'שבט',Adar:'אדר','Adar I':'אדר א׳','Adar II':'אדר ב׳',Nissan:'ניסן',Iyar:'אייר',Sivan:'סיון',Tammuz:'תמוז',Av:'אב',Elul:'אלול'};
 var DH = ['','א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ז׳','ח׳','ט׳','י׳','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ׳','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל׳'];
@@ -84,7 +99,7 @@ function cardHtml(e, isoStr){
   var sub = en ? (e.sub_en || e.sub) : e.sub;
   var dyn = en ? (e.dynasty_name_en || e.dynasty_name) : e.dynasty_name;
   var town = en ? (e.town_name_en || e.town_name) : e.town_name;
-  var href = (en ? '../rebbe/' : 'rebbe/') + e.id + '.html';
+  var href = (en ? '../rebbe/' : 'rebbe/') + e.id;
   var badge = e.p
     ? '<span class="yzr-badge">' + (en ? 'Edited' : 'ערוך') + '</span>'
     : '<span class="yzr-badge stub">' + (en ? 'Not yet edited' : 'טרם נערך') + '</span>';
@@ -266,8 +281,8 @@ app.addEventListener('change', function(ev){
 });
 
 Promise.all([
-  fetch(assets + 'hebcal.json').then(function(r){ return r.json(); }),
-  fetch(assets + 'yahrtzeit.json').then(function(r){ return r.json(); })
+  fetchJson('hebcal.json'),
+  fetchJson('yahrtzeit.json')
 ]).then(function(pair){
   heb = pair[0]; idx = pair[1];
   dates = Object.keys(heb).sort().map(function(k){ return {iso:k, date:parseIso(k), h:heb[k]}; });

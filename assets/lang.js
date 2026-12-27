@@ -15,8 +15,9 @@ function apply(){
      counterpart under en/; a stored English choice goes there instead
      of showing English chrome over Hebrew cards/lists/search. */
   if(l === 'en' && !/\/en\//.test(location.pathname)){
-    var m = location.pathname.match(/\/(index|rebbes|dynasties|topics|edited|search)\.html$/);
-    if(m){ location.replace('en/' + m[1] + '.html' + location.search); return; }
+    if(location.pathname === '/' || location.pathname.endsWith('/index.html')){ location.replace('en/' + location.search); return; }
+    var m = location.pathname.match(/\/(index|rebbes|dynasties|topics|edited|search)(?:\.html)?$/);
+    if(m){ location.replace('en/' + (m[1] === 'index' ? '' : m[1]) + location.search); return; }
   }
   document.documentElement.lang = l;
   document.documentElement.dir = (l === 'en') ? 'ltr' : 'rtl';
@@ -70,7 +71,7 @@ function bindToggle(){
       var pre = '';
       if(css){ var h = css.getAttribute('href') || '';
         var i = h.indexOf('assets/'); if(i !== -1) pre = h.slice(0, i); }
-      location.href = pre + 'en/index.html'; return;
+      location.href = pre + 'en/'; return;
     }
     location.reload();
   });

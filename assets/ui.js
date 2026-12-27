@@ -644,7 +644,7 @@ if(document.readyState === 'loading'){
 })();
 /* === Rebbe pages: 3-column infobox + favicon === */
 (function(){
-  var isRebbe = /\/rebbe\/[^/]+\.html$/i.test(location.pathname);
+  var isRebbe = /\/rebbe\/[^/]+(?:\.html)?$/i.test(location.pathname);
   if (!isRebbe) return;
 
   // Ensure favicon is linked

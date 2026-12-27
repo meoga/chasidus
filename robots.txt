@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://meoga.github.io/chasidus/sitemap.xml
+Sitemap: https://chasidica.entziklopedya.com/sitemap.xml

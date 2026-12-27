@@ -10,12 +10,12 @@
 <body>
 <div class="wrap">
   <header class="topbar">
-    <a class="brand" href="index.html" data-i18n="brand">חסידות</a>
+    <a class="brand" href="./" data-i18n="brand">חסידות</a>
     <nav class="nav" aria-label="ניווט ראשי">
-      <a href="index.html" data-i18n="nav_home">ראשי</a>
-      <a href="dynasties.html" data-i18n="nav_dynasties">שושלות</a>
-      <a href="timeline.html" data-i18n="nav_timeline">ציר זמן</a>
-      <a href="sources.html" data-i18n="nav_sources">מקורות</a>
+      <a href="./" data-i18n="nav_home">ראשי</a>
+      <a href="dynasties" data-i18n="nav_dynasties">שושלות</a>
+      <a href="timeline" data-i18n="nav_timeline">ציר זמן</a>
+      <a href="sources" data-i18n="nav_sources">מקורות</a>
       
     </nav>
     <div class="top-actions">
@@ -44,7 +44,7 @@
           <strong id="latestWhyLabel">מה התעדכן</strong>
           <span id="latestSummary"></span>
         </div>
-        <a id="latestLink" href="index.html">לקריאת הערך ←</a>
+        <a id="latestLink" href="./">לקריאת הערך ←</a>
       </div>
       <div class="live-stats-card">
         <div class="live-stat-row">
@@ -73,8 +73,8 @@
   <footer class="foot" style="margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.88rem;color:var(--muted)">
     <span id="footText">אנציקלופדיה חסידית — אנציקלופדיה של החסידות, אדמו״ריה ושושלותיה.</span>
     <span style="display:flex;gap:16px">
-      <a href="sources.html" data-i18n="nav_sources">מקורות</a>
-      <a href="edited.html" id="footEdited">ערכים ערוכים</a>
+      <a href="sources" data-i18n="nav_sources">מקורות</a>
+      <a href="edited" id="footEdited">ערכים ערוכים</a>
     </span>
   </footer>
 </div>
@@ -108,9 +108,9 @@
     empty: 'No matching updates found.',
     loadErr: 'Could not load updates.json.',
     cats: [
-      ['all', 'All'], ['rebbe', 'Rebbes'], ['dynasty', 'Dynasties'], ['town', 'Towns'], ['timeline', 'Timeline']
+      ['all', 'All'], ['rebbe', 'Rebbes'], ['dynasty', 'Dynasties'], ['town', 'Towns'], ['topic', 'Topics'], ['timeline', 'Timeline']
     ],
-    kindMap: { rebbe: 'Rebbe', dynasty: 'Dynasty', town: 'Town', timeline: 'Timeline' }
+    kindMap: { rebbe: 'Rebbe', dynasty: 'Dynasty', town: 'Town', topic: 'Topic', timeline: 'Timeline' }
   } : {
     title: 'עדכונים אחרונים · חסידות',
     eyebrow: 'פעילות חיה · יומן עריכה',
@@ -129,9 +129,9 @@
     empty: 'לא נמצאו עדכונים תואמים.',
     loadErr: 'לא ניתן לטעון את קובץ העדכונים.',
     cats: [
-      ['all', 'הכל'], ['rebbe', 'אדמו״רים'], ['dynasty', 'שושלות'], ['town', 'ערים'], ['timeline', 'ציר זמן']
+      ['all', 'הכל'], ['rebbe', 'אדמו״רים'], ['dynasty', 'שושלות'], ['town', 'ערים'], ['topic', 'נושאים'], ['timeline', 'ציר זמן']
     ],
-    kindMap: { rebbe: 'אדמו״ר', dynasty: 'שושלת', town: 'עיר', timeline: 'ציר זמן' }
+    kindMap: { rebbe: 'אדמו״ר', dynasty: 'שושלת', town: 'עיר', topic: 'נושא', timeline: 'ציר זמן' }
   };
 
   document.title = L.title;
@@ -195,7 +195,7 @@
       }
       var a = document.createElement('a');
       a.className = 'feed-row';
-      a.href = item.url || '#';
+      a.href = (item.url || '#').replace(/\/index\.html$/, '/').replace(/^index\.html$/, './').replace(/\.html$/, '');
       var title = isEn ? (item.title_en || item.title_he) : item.title_he;
       var sec = isEn ? (item.section_en || item.section_he) : item.section_he;
       var sum = isEn ? (item.summary_en || item.summary_he) : item.summary_he;
@@ -216,7 +216,15 @@
   document.getElementById('updSearch').addEventListener('input', renderFeed);
   renderFilters();
 
-  fetch('assets/updates.json').then(function(r){ return r.json(); }).then(function(data){
+  function fetchUpdates(url){
+    return fetch(url).then(function(r){
+      if(!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+  fetchUpdates('assets/updates.json').catch(function(){
+    return fetchUpdates('/assets/updates.json');
+  }).then(function(data){
     var st = data.stats || {};
     if(st.total_entries) document.getElementById('statTotal').textContent = Number(st.total_entries).toLocaleString('en-US');
     if(st.fully_edited) document.getElementById('statEdited').textContent = Number(st.fully_edited).toLocaleString('en-US');
@@ -226,7 +234,7 @@
       document.getElementById('latestTitle').textContent = isEn ? (top.title_en || top.title_he) : top.title_he;
       document.getElementById('latestDate').textContent = top.date || '';
       document.getElementById('latestSummary').textContent = isEn ? (top.summary_en || top.summary_he) : top.summary_he;
-      document.getElementById('latestLink').href = top.url || 'index.html';
+      document.getElementById('latestLink').href = (top.url || './').replace(/\/index\.html$/, '/').replace(/^index\.html$/, './').replace(/\.html$/, '');
       document.getElementById('statLast').textContent = top.date || '—';
     }
     renderFeed();

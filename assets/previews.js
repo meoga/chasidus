@@ -7,12 +7,12 @@ var canHover = window.matchMedia &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 var data = null, loading = null, pop = null, current = null;
 var showTimer = null, hideTimer = null;
-var KEY_RE = /\/(en\/rebbe|en\/dynasty|en\/topic|rebbe|dynasty|town|shul|topic)\/([^\/]+)\.html$/;
+var KEY_RE = /\/(en\/rebbe|en\/dynasty|en\/topic|rebbe|dynasty|town|shul|topic)\/([^\/]+?)(?:\.html)?$/;
 
 function keyOf(a){
   var m;
   try { m = new URL(a.href).pathname.match(KEY_RE); } catch(e){ return null; }
-  return m ? m[1] + '/' + m[2] + '.html' : null;
+  return m ? m[1] + '/' + m[2] : null;
 }
 function eligible(a){
   if(!a || !a.closest) return null;
@@ -26,7 +26,7 @@ function eligible(a){
   var enPage = document.documentElement.lang === 'en';
   if(enPage !== (k.indexOf('en/') === 0)) return null;
   var here = location.pathname.match(KEY_RE);
-  if(here && here[1] + '/' + here[2] + '.html' === k) return null;
+  if(here && here[1] + '/' + here[2] === k) return null;
   return k;
 }
 function load(){

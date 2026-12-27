@@ -172,7 +172,7 @@ function initHome(){
       keys.forEach(function(k){ (idx[k] || []).forEach(function(e){ if(e.p && (LG() !== 'en' || e.en)) names.push(e); }); });
       if(names.length){
         yz.innerHTML = head + '<ul class="yz-list">' + names.map(function(e){
-          return '<li><a href="rebbe/' + e.id + '.html">' + (LG() === 'en' ? (e.name_en || e.name) : e.name) + '</a>' +
+          return '<li><a href="rebbe/' + e.id + '">' + (LG() === 'en' ? (e.name_en || e.name) : e.name) + '</a>' +
             ' <span class="muted">' + T('js_yz_died') + ' ' + (e.dateH || '').split(' ').pop() + '</span></li>';
         }).join('') + '</ul>';
       } else {
@@ -193,7 +193,7 @@ function initHome(){
         if(found){
           var nextDate = (LG() === 'en') ? (found.h.d + ' ' + (found.h.me || found.h.m)) : (found.h.dh + ' ב' + found.h.mh);
           html += '<p>' + T('js_yz_next') + ' ' + nextDate + ' — ' +
-            found.list.map(function(e){ return '<a href="rebbe/' + e.id + '.html">' + (LG() === 'en' ? (e.name_en || e.name) : e.name) + '</a>'; }).join(', ') + '</p>';
+            found.list.map(function(e){ return '<a href="rebbe/' + e.id + '">' + (LG() === 'en' ? (e.name_en || e.name) : e.name) + '</a>'; }).join(', ') + '</p>';
         }
         yz.innerHTML = html;
       }
@@ -213,7 +213,7 @@ function initHome(){
         var sum = isEnRec ? (item.summary_en || item.summary_he) : item.summary_he;
         var dateTxt = isEnRec ? (item.date || '') : (item.date_he || item.date || '');
         var tag = kindLbl[item.kind] || item.kind || '';
-        return '<a class="ec-recent-card" href="' + (item.url || '#') + '">' +
+        return '<a class="ec-recent-card" href="' + ((item.url || '#').replace(/\/index\.html$/, '/').replace(/^index\.html$/, './').replace(/\.html$/, '')) + '">' +
           '<div class="ec-recent-meta"><span class="ec-recent-tag">' + tag + '</span><span>' + dateTxt + '</span></div>' +
           '<h3>' + title + '</h3>' +
           '<p>' + sum + '</p>' +
