@@ -4,12 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>יארצייטן · אנציקלופדיה חסידית</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<style>
+  .yzr-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .yzr-eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
+  .yzr-hero h1{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:clamp(2rem,4.5vw,2.8rem);font-weight:900;margin:0;line-height:1.08}
+  .yzr-sub{color:var(--muted);font-size:.94rem;margin:6px 0 0}
+  .yzr-daynav{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .yzr-pill{height:36px;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+  .yzr-pill:hover{border-color:var(--accent2);color:var(--accent2)}
+  .yzr-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  html[data-theme="dark"] .yzr-pill.active{color:#10160f}
+  .yzr-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+  .yzr-search{flex:1 1 220px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;outline:none}
+  .yzr-search:focus{border-color:var(--accent2)}
+  .yzr-sel{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.85rem;max-width:185px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .yzr-count{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-start:auto}
+  .yzr-drawer{display:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg,16px);padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+  .yzr-drawer.open{display:block}
+  .yzr-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .yzr-cal-nav{display:inline-flex;align-items:center;gap:6px}
+  .yzr-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px;text-align:center;font-size:.76rem;font-weight:700;color:var(--muted)}
+  .yzr-daygrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .yzr-blank{min-height:46px}
+  .yzr-daycell{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 4px;min-height:48px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .yzr-daycell:hover{border-color:var(--accent2)}
+  .yzr-daycell.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  html[data-theme="dark"] .yzr-daycell.active{color:#10160f}
+  .yzr-daycell small{font-size:.7rem;opacity:.75;font-variant-numeric:tabular-nums}
+  .yzr-weekstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:22px}
+  .yzr-wkbtn{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md,12px);padding:10px 8px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .yzr-wkbtn:hover{border-color:var(--accent2)}
+  .yzr-wkbtn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:var(--shadow-sm)}
+  html[data-theme="dark"] .yzr-wkbtn.active{color:#10160f}
+  .yzr-wkbtn .wd{font-size:.74rem;opacity:.78}
+  .yzr-wkbtn .dt{font-family:"Frank Ruhl Libre",serif;font-size:1rem;font-weight:700}
+  .yzr-wkbtn .ct{font-size:.72rem;opacity:.82;font-variant-numeric:tabular-nums}
+  .yzr-tonight{background:color-mix(in srgb,var(--accent) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:var(--r-md,12px);padding:12px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem}
+  .yzr-sechead{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px;gap:10px}
+  .yzr-sechead h2{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.55rem;margin:0;font-weight:900}
+  .yzr-dayhead{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.22rem;margin:22px 0 10px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px}
+  .yzr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .yzr-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md,12px);padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease,transform .15s ease}
+  .yzr-card:hover{border-color:var(--accent2);transform:translateY(-1px)}
+  .yzr-card.edited{border-inline-start:4px solid var(--accent2)}
+  .yzr-cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .yzr-card h3{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.22rem;margin:0;line-height:1.28;font-weight:700}
+  .yzr-card h3 a{color:var(--accent);text-decoration:none}
+  .yzr-card h3 a:hover{color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
+  .yzr-badge{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent2) 15%,transparent);color:var(--accent2);white-space:nowrap;flex-shrink:0}
+  .yzr-badge.stub{background:var(--soft);color:var(--muted)}
+  .yzr-card p{font-size:.88rem;color:var(--muted);margin:0}
+  .yzr-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;color:var(--muted)}
+  .yzr-cardfoot{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+  .yzr-ics{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:2rem;font-size:.76rem;font-weight:600}
+  .yzr-ics:hover{border-color:var(--accent);color:var(--accent)}
+  .yzr-year{margin-top:42px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg,16px);padding:22px 24px;box-shadow:var(--shadow-sm)}
+  .yzr-year h2{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.45rem;margin:0 0 16px}
+  .yzr-mbars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+  .yzr-mrow{display:grid;grid-template-columns:76px 1fr 40px;align-items:center;gap:10px;font-size:.86rem;cursor:pointer;padding:2px 4px;border-radius:6px}
+  .yzr-mrow:hover{background:var(--soft)}
+  .yzr-mbg{height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .yzr-mfill{height:100%;background:var(--accent);border-radius:999px}
+  .yzr-mcnt{text-align:end;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
+  @media(max-width:820px){.yzr-weekstrip{grid-template-columns:repeat(4,minmax(0,1fr))}.yzr-grid,.yzr-mbars{grid-template-columns:1fr}}
+  @media(max-width:520px){.yzr-weekstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -24,7 +89,8 @@
 </div>
 </header>
 <div class="notice-banner"><span data-i18n="banner_main">האתר נמצא בעריכה — טרם מוכן לשימוש מלא</span> · <span data-i18n="banner_count" data-banner="count">… ערכים נערכו</span><span data-banner="weekwrap" hidden> · <span data-i18n="banner_week" data-banner="week">… נוספו השבוע</span></span> · <a href="edited.html" data-i18n="banner_link">ראו את הערכים שנערכו ←</a></div>
-<p class="crumbs"><a href="index.html" data-i18n="nav_home">ראשי</a> / <span>יארצייטן</span></p><div class="sec-head"><h2>יארצייטן</h2><p id="yz-today-line"></p></div><p class="muted" id="yz-sunset"></p><p class="fine">יארצייט שחל באדר בשנה פשוטה מצוין באדר ב׳ בשנה מעוברת; יארצייט של ל׳ בחשון או בכסלו, בשנה שהחודש חסר בה, מצוין בכ״ט.</p><div id="yz-app" data-lang="he" data-assets="assets/"></div>
+<p class="crumbs"><a href="index.html" data-i18n="nav_home">ראשי</a> / <span>יארצייטן</span></p>
+<div id="yz-app" data-lang="he" data-assets="assets/"></div>
 <footer><span data-i18n="footer_pre">אנציקלופדיה חסידית — לתולדות החסידות, אדמו״ריה ושושלותיה.</span> · <a href="sources.html"><span data-i18n="footer_sources">המקורות</span></a> · <a href="edited.html"><span data-i18n="footer_edited">ערכים שנערכו</span></a></footer>
 </div>
 <script src="assets/lang.js"></script>
