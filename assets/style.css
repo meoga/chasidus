@@ -941,3 +941,131 @@ html[data-theme="dark"] .yz-chip.active{color:#10160f}
   .yz-daybtn{flex-direction:column;align-items:center;gap:0;min-height:2.2rem}
   #yz-main,.yz-day,.yz-h2{scroll-margin-top:175px}
 }
+/* === Rebbe pages: 3-column layout + cleanups === */
+.art .dates:has(b:empty):has(bdi:empty) { display: none; }
+.relations .rel[href$="/town/unknown.html"] { display: none; }
+
+.rebbe-infobox {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent2, var(--accent));
+  border-radius: var(--r-md, 12px);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.rebbe-infobox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.rebbe-infobox-title {
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--accent2, var(--accent));
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rebbe-infobox dl.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.rebbe-infobox dl.facts > div {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rebbe-infobox dl.facts dt {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0;
+}
+.rebbe-infobox dl.facts dd {
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+.rebbe-infobox dl.facts dd a {
+  color: var(--accent2, var(--accent));
+  text-decoration: none;
+}
+.rebbe-infobox dl.facts dd a:hover { text-decoration: underline; }
+
+@media (min-width: 1120px) {
+  .art-layout.has-rebbe-infobox {
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr) 280px;
+    gap: 28px;
+    align-items: start;
+  }
+  .wrap:has(.art-layout.has-rebbe-infobox) { max-width: 1340px; }
+  .art-layout.has-rebbe-infobox > .toc {
+    grid-column: 1;
+    position: sticky;
+    top: 80px;
+  }
+  .art-layout.has-rebbe-infobox > .art {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .art-layout.has-rebbe-infobox > .rebbe-infobox {
+    grid-column: 3;
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+    overflow: auto;
+  }
+  .art-layout.has-rebbe-infobox .rebbe-infobox dl.facts {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .art-layout.has-rebbe-infobox .rebbe-infobox dl.facts > div {
+    padding-bottom: 9px;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .art-layout.has-rebbe-infobox .rebbe-infobox dl.facts > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1119px) {
+  .art-layout.has-rebbe-infobox {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px 24px;
+    align-items: start;
+  }
+  .art-layout.has-rebbe-infobox > .toc { grid-column: 1; grid-row: 1 / span 2; }
+  .art-layout.has-rebbe-infobox > .rebbe-infobox { grid-column: 2; grid-row: 1; }
+  .art-layout.has-rebbe-infobox > .art { grid-column: 2; grid-row: 2; min-width: 0; }
+}
+@media (max-width: 900px) {
+  .art-layout.has-rebbe-infobox {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .art-layout.has-rebbe-infobox > .toc { order: 1; width: 100%; position: static; }
+  .art-layout.has-rebbe-infobox > .rebbe-infobox { order: 2; width: 100%; }
+  .art-layout.has-rebbe-infobox > .art { order: 3; width: 100%; }
+}
+@media print {
+  .art-layout.has-rebbe-infobox { display: block !important; }
+  .rebbe-infobox { position: static !important; max-height: none !important; margin: 12px 0; break-inside: avoid; }
+}
