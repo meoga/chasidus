@@ -156,7 +156,13 @@ function attachDirFilter(container, itemSelector){
   cnt.textContent = items.length + ' / ' + items.length;
   bar.appendChild(inp);
   bar.appendChild(cnt);
-  container.parentNode.insertBefore(bar, container);
+  if(container.querySelector('.topbar')){
+    var firstMatch = container.querySelector(itemSelector);
+    if(firstMatch){ container.insertBefore(bar, firstMatch); }
+    else { container.appendChild(bar); }
+  } else {
+    container.parentNode.insertBefore(bar, container);
+  }
   inp.addEventListener('input', function(){
     var q = norm(inp.value).trim();
     var shown = 0;
