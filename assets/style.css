@@ -1228,3 +1228,20 @@ html[data-theme="dark"] .unedited-tag {
   color: var(--ink);
   border-color: var(--line);
 }
+/* Hide empty dates row (dangling middot ·) on rebbe/ pages */
+.art .dates:has(b:empty):has(bdi:empty) {
+  display: none;
+}
+
+/* Hide "unknown town" placeholder relation card */
+.relations .rel[href$="/town/unknown.html"] {
+  display: none;
+}
+
+/* Alternative: soften instead of hiding (comment out the rule above to use)
+.relations .rel[href$="/town/unknown.html"] {
+  opacity: .55;
+  border-style: dashed;
+  pointer-events: none;
+}
+*/
