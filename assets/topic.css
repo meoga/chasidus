@@ -1,0 +1,215 @@
+/* Topic pages — 3-column Wikipedia-style layout with always-open TOC */
+.art > h1 {
+  font-family: "David Libre", Georgia, serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  line-height: 1.18;
+  margin: 0 0 6px;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.topic-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.topic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--accent2, var(--accent));
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+/* Always-open non-collapsible TOC */
+nav.toc .toc-title {
+  cursor: default;
+  user-select: auto;
+}
+nav.toc .toc-title::after {
+  content: none;
+}
+
+/* Quick-facts infobox */
+.topic-glance {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent2, var(--accent));
+  border-radius: var(--r-md, 12px);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.topic-glance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.topic-glance-title {
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--accent2, var(--accent));
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.topic-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 20px;
+  margin: 0;
+}
+.topic-glance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.topic-glance-item dt {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.topic-glance-item dd {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 500;
+}
+.topic-glance-item dd a {
+  color: var(--accent2, var(--accent));
+  text-decoration: none;
+}
+.topic-glance-item dd a:hover {
+  text-decoration: underline;
+}
+
+/* Related entries grid */
+.topic-related {
+  margin: 28px 0 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.topic-related > h3 {
+  margin: 0 0 12px;
+  border: 0;
+  padding: 0;
+}
+.topic-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.topic-rel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 10px);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+}
+.topic-rel-card:hover {
+  border-color: var(--accent2, var(--accent));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.topic-rel-type {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.topic-rel-name {
+  font-size: .94rem;
+  font-weight: 700;
+  color: var(--accent2, var(--accent));
+}
+
+/* Desktop 3-column layout: TOC right · Prose center · Infobox left */
+@media (min-width: 1120px) {
+  .wrap { max-width: 1320px; }
+  .art-layout {
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr) 268px;
+    gap: 28px;
+    align-items: start;
+  }
+  .art-layout > .toc {
+    grid-column: 1;
+    position: sticky;
+    top: 80px;
+  }
+  .art-layout > .art {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .art-layout > .topic-glance {
+    grid-column: 3;
+    position: sticky;
+    top: 80px;
+    margin: 0;
+    max-height: calc(100vh - 100px);
+    overflow: auto;
+  }
+  .topic-glance .topic-glance-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .topic-glance .topic-glance-item {
+    padding-bottom: 9px;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .topic-glance .topic-glance-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+/* Tablet: TOC right · Infobox above prose */
+@media (min-width: 901px) and (max-width: 1119px) {
+  .art-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px 24px;
+    align-items: start;
+  }
+  .art-layout > .toc {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .art-layout > .topic-glance {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .art-layout > .art {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+}
+
+/* Mobile: TOC -> Infobox -> Prose */
+@media (max-width: 900px) {
+  .art-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .art-layout > .toc { order: 1; width: 100%; position: static; }
+  .art-layout > .topic-glance { order: 2; width: 100%; margin: 0; }
+  .art-layout > .art { order: 3; width: 100%; }
+  .topic-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
