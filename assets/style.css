@@ -1211,3 +1211,20 @@ html[data-theme="dark"] .ec-search button{color:#10160f}
   .ec-random{flex-direction:column;align-items:flex-start}
   .ec-stat-sep{display:none}
 }
+/* Dark-mode readability for unedited cards */
+html[data-theme="dark"] .rrow.unedited,
+html[data-theme="dark"] .townrow.unedited,
+html[data-theme="dark"] .dyn.unedited,
+html[data-theme="dark"] .yz-card.unedited {
+  opacity: .88;
+}
+html[data-theme="dark"] .rrow.unedited .nm,
+html[data-theme="dark"] .townrow.unedited b,
+html[data-theme="dark"] .dyn.unedited h3 a,
+html[data-theme="dark"] .yz-card.unedited h4 a {
+  color: var(--ink);
+}
+html[data-theme="dark"] .unedited-tag {
+  color: var(--ink);
+  border-color: var(--line);
+}
