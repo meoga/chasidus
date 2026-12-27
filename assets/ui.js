@@ -642,3 +642,39 @@ if(document.readyState === 'loading'){
   apply();
 })();
 })();
+/* === Rebbe pages: 3-column infobox + favicon === */
+(function(){
+  var isRebbe = /\/rebbe\/[^/]+\.html$/i.test(location.pathname);
+  if (!isRebbe) return;
+
+  // Ensure favicon is linked
+  if (!document.querySelector('link[rel="icon"]')) {
+    var en = document.documentElement.getAttribute('lang') === 'en';
+    var fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.type = 'image/svg+xml';
+    fav.href = (en ? '../../' : '../') + 'assets/favicon.svg';
+    document.head.appendChild(fav);
+  }
+
+  // Move dl.facts into a sticky 3rd-column infobox inside .art-layout
+  var layout = document.querySelector('.art-layout');
+  var art = layout ? layout.querySelector('article.art') : null;
+  var facts = art ? art.querySelector('dl.facts') : null;
+  if (layout && art && facts && !layout.querySelector('.rebbe-infobox')) {
+    var isEn = document.documentElement.getAttribute('lang') === 'en';
+    var titleText = isEn ? 'Quick Facts' : 'פרטים עיקריים';
+    var aside = document.createElement('aside');
+    aside.className = 'rebbe-infobox';
+    aside.setAttribute('aria-label', titleText);
+    aside.innerHTML =
+      '<div class="rebbe-infobox-head">' +
+      '<span class="rebbe-infobox-title">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
+      titleText + '</span></div>';
+    aside.appendChild(facts);
+    layout.appendChild(aside);
+    layout.classList.add('has-rebbe-infobox');
+  }
+})();
