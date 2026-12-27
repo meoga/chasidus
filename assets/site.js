@@ -199,6 +199,28 @@ function initHome(){
       }
     }).catch(function(){ yz.innerHTML = '<p>' + T('js_yz_fail') + '</p>'; });
   }
+  var recentGrid = document.getElementById('recentGrid');
+  if(recentGrid){
+    var isEnRec = (LG() === 'en');
+    fetch(assets + 'updates.json').then(function(r){ return r.json(); }).then(function(data){
+      var items = (data && data.items ? data.items : []).slice(0, 6);
+      if(!items.length){ recentGrid.innerHTML = ''; return; }
+      var kindLbl = isEnRec
+        ? {rebbe:'Rebbe', dynasty:'Dynasty', town:'Town', timeline:'Timeline', topic:'Topic'}
+        : {rebbe:'אדמו״ר', dynasty:'שושלת', town:'עיר', timeline:'ציר זמן', topic:'נושא'};
+      recentGrid.innerHTML = items.map(function(item){
+        var title = isEnRec ? (item.title_en || item.title_he) : item.title_he;
+        var sum = isEnRec ? (item.summary_en || item.summary_he) : item.summary_he;
+        var dateTxt = isEnRec ? (item.date || '') : (item.date_he || item.date || '');
+        var tag = kindLbl[item.kind] || item.kind || '';
+        return '<a class="ec-recent-card" href="' + (item.url || '#') + '">' +
+          '<div class="ec-recent-meta"><span class="ec-recent-tag">' + tag + '</span><span>' + dateTxt + '</span></div>' +
+          '<h3>' + title + '</h3>' +
+          '<p>' + sum + '</p>' +
+        '</a>';
+      }).join('');
+    }).catch(function(){});
+  }
   var rb = document.getElementById('randomRebbe');
   if(rb){
     /* Random article (2026-12-20, Motti): every edited type — Rebbe,
