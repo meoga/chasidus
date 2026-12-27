@@ -2,9 +2,11 @@
    Hebrew, full RTL (with automatic LTR support when EN is toggled).
    All colours come from the variables below so light and dark themes stay in sync. */
 
-@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;600;700;800&family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root{
+  --font-display:"Noto Serif Hebrew",serif;
+  --font-body:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;
   --bg:#faf7f2; --panel:#ffffff; --ink:#1e1a16; --muted:#6a6054;
   --line:#e6dfd3; --accent:#154c33; --accent2:#9e7432;
   --soft:#f2ede4; --quote:#f5f1e8; --paper:#fdfbf7;
@@ -30,7 +32,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:Heebo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:var(--font-body);
   font-size:1.03125rem;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
@@ -54,7 +56,7 @@ a:hover{color:var(--accent2)}
   display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
 }
 .brand{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-weight:900;font-size:1.7rem;line-height:1;
   color:var(--ink);text-decoration:none;letter-spacing:-.01em;
   display:inline-flex;align-items:center;
@@ -84,7 +86,7 @@ a:hover{color:var(--accent2)}
 .lang-toggle,.theme-toggle,.print-btn{
   border:1px solid var(--line);background:var(--panel);color:var(--ink);
   border-radius:999px;padding:0 14px;min-height:2.5rem;
-  font-family:Heebo,system-ui,sans-serif;font-weight:700;font-size:.88rem;
+  font-family:var(--font-body);font-weight:700;font-size:.88rem;
   cursor:pointer;flex:none;box-shadow:var(--shadow-sm);
   display:inline-flex;align-items:center;justify-content:center;
   transition:border-color .15s ease,color .15s ease,transform .15s ease;
@@ -103,7 +105,7 @@ a:hover{color:var(--accent2)}
   box-shadow:var(--shadow-sm);
 }
 .home-head h1{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:clamp(2.8rem,7vw,4.4rem);
   margin:0;line-height:1.05;font-weight:900;letter-spacing:-.015em;
 }
@@ -140,7 +142,7 @@ html[data-theme="dark"] .searchbar button{color:#10160f}
   transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;
 }
 .entries a:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--accent2)}
-.entries a b{color:var(--accent2);font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.2rem}
+.entries a b{color:var(--accent2);font-family:var(--font-display);font-size:1.2rem}
 
 .view{display:none;margin-top:26px}.view.active{display:block}
 .sec-head{
@@ -148,7 +150,7 @@ html[data-theme="dark"] .searchbar button{color:#10160f}
   display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
 }
 .sec-head h2{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:clamp(1.65rem,3.8vw,2.1rem);margin:0;line-height:1.2;font-weight:700;
 }
 .sec-head p{margin:0;color:var(--muted);font-size:.92rem}
@@ -177,7 +179,7 @@ html[data-theme="dark"] .filters button.active{color:#10160f}
 }
 .stat-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--accent2)}
 .stat-card b{
-  display:block;font-family:"Frank Ruhl Libre","Rubik",serif;
+  display:block;font-family:var(--font-display);
   font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);
 }
 .stat-card span{color:var(--muted);font-size:.88rem;font-weight:500}
@@ -211,12 +213,12 @@ html[data-theme="dark"] .filters button.active{color:#10160f}
 }
 .hcard:hover{box-shadow:var(--shadow)}
 .hcard h2{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:1.35rem;margin:0 0 14px;padding-bottom:10px;
   border-bottom:1px solid var(--line);font-weight:700;
 }
 .hcard h3{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:1.45rem;margin:0 0 8px;line-height:1.3;font-weight:700;
 }
 .hcard h3 a{color:var(--ink);text-decoration:none}
@@ -273,7 +275,7 @@ html[data-theme="dark"] .filters button.active{color:#10160f}
 }
 .rrow:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--accent2)}
 .rrow .nm{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:1.3rem;font-weight:700;line-height:1.3;
 }
 .rrow .mt{color:var(--muted);font-size:.88rem}
@@ -311,7 +313,7 @@ article.art{
   box-shadow:var(--shadow-sm);
 }
 .art h2{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:clamp(1.9rem,4.5vw,2.5rem);line-height:1.15;margin:0 0 6px;
   letter-spacing:-.01em;font-weight:600;
 }
@@ -332,7 +334,7 @@ article.art{
 .facts dt{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.02em}
 .facts dd{margin:4px 0 0;font-weight:600;line-height:1.5}
 .art h3{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:1.875rem;line-height:1.25;font-weight:600;
   margin:48px 0 14px;padding-bottom:6px;
   border-bottom:1px solid var(--line);
@@ -340,16 +342,16 @@ article.art{
   scroll-margin-top:88px;
 }
 .art p{margin:0 0 18px;font-size:1.03125rem;line-height:1.65}
-.art h4{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+.art h4{font-family:var(--font-display);
   font-size:1.375rem;line-height:1.3;font-weight:600;margin:32px 0 10px;scroll-margin-top:88px}
 blockquote{
   margin:22px 0;padding:18px 24px;background:var(--quote);
   border-radius:var(--r-md);border-inline-start:3px solid var(--accent2);
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:1.15rem;line-height:1.65;
 }
 blockquote .src{
-  display:block;margin-top:10px;font-family:Heebo,sans-serif;
+  display:block;margin-top:10px;font-family:var(--font-body);
   font-size:.84rem;color:var(--muted);font-weight:600;
 }
 sup.fn{color:var(--muted);font-weight:400;font-size:.7em;direction:ltr;unicode-bidi:isolate}
@@ -395,7 +397,7 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
 .link-pop-img{display:block;width:100%;height:130px;object-fit:cover}
 .link-pop-body{padding:12px 15px 13px}
 .link-pop-title{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-size:1.12rem;font-weight:700;line-height:1.3;
 }
 .link-pop-sub{color:var(--accent2);font-weight:600;font-size:.84rem;margin-top:2px}
@@ -411,7 +413,7 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
 .rel:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--accent2);color:var(--ink)}
 .rel-label{font-size:.76rem;font-weight:700;color:var(--muted)}
 .rel-name{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
+  font-family:var(--font-display);
   font-weight:700;font-size:1.12rem;line-height:1.35;color:var(--accent);
 }
 
@@ -435,7 +437,7 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
 .notes li:target{background:var(--soft);border-radius:var(--r-sm)}
 .notes .backref{color:var(--muted);text-decoration:none;margin-inline-end:.45em}
 .notes .backref:hover{color:var(--accent2)}
-.ed-sec>h3{margin:28px 0 2px;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
+.ed-sec>h3{margin:28px 0 2px;font-family:var(--font-display);font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .fulltext{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 .fulltext h3{border:none;font-size:1.3rem;margin:0 0 8px;padding-inline-start:0}
 .fulltext-note{font-size:.88rem;color:var(--muted)}
@@ -517,7 +519,7 @@ figure img{cursor:zoom-in}
   transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;
 }
 .dyn:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--accent2)}
-.dyn h3{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.55rem;margin:0 0 6px;line-height:1.3}
+.dyn h3{font-family:var(--font-display);font-size:1.55rem;margin:0 0 6px;line-height:1.3}
 .dyn p{color:var(--muted);margin:0 0 10px;font-size:.95rem}
 .dyn-excerpt{
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
@@ -545,7 +547,7 @@ figure img{cursor:zoom-in}
   padding:10px 14px;text-align:center;color:var(--ink);box-shadow:var(--shadow-sm);
   direction:rtl;
 }
-.tnode b{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif}
+.tnode b{font-family:var(--font-display)}
 .tnode span{display:block;font-size:.82rem;color:var(--muted);font-weight:600}
 .tnode.root{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tnode.root span{color:#d9ecdd}
@@ -585,7 +587,7 @@ html[data-theme="dark"] .tnode.root span{color:#1b2620}
   transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;
 }
 .townrow:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--accent2)}
-.townrow b{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.08rem}
+.townrow b{font-family:var(--font-display);font-size:1.08rem}
 .townrow span{color:var(--muted);font-size:.85rem;display:block}
 .townrow.map-selected{outline:2px solid var(--accent2)}
 .pin{
@@ -598,7 +600,7 @@ html[data-theme="dark"] .tnode.root span{color:#1b2620}
   border:1px solid var(--line);background:var(--panel);
   border-radius:var(--r-md);padding:18px 20px;margin-top:12px;box-shadow:var(--shadow-sm);
 }
-.towncard h3{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;margin:0 0 6px;font-size:1.45rem}
+.towncard h3{font-family:var(--font-display);margin:0 0 6px;font-size:1.45rem}
 .towncard p{color:var(--muted);margin:0 0 8px}
 
 /* ---------- timeline ---------- */
@@ -615,15 +617,15 @@ html[data-theme="dark"] .tnode.root span{color:#1b2620}
   border-radius:var(--r-md);padding:15px 20px;margin-bottom:14px;box-shadow:var(--shadow-sm);
 }
 .tl-card p{margin:6px 0 8px;color:var(--muted);font-size:.94rem}
-.tl-card b{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.12rem}
+.tl-card b{font-family:var(--font-display);font-size:1.12rem}
 
 /* ---------- sources / footer / misc ---------- */
 .biblio{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 @media(max-width:700px){.biblio{grid-template-columns:1fr}}
 .bib-group{margin:26px 0 4px}
-.bib-group>h3{margin:0 0 2px;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
+.bib-group>h3{margin:0 0 2px;font-family:var(--font-display);font-size:1.3rem;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .biblio div{padding:14px 0;border-bottom:1px solid var(--line)}
-.biblio h4{margin:0;font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.15rem}
+.biblio h4{margin:0;font-family:var(--font-display);font-size:1.15rem}
 .biblio p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 footer{
   margin-top:56px;border-top:1px solid var(--line);padding-top:18px;
@@ -635,7 +637,7 @@ footer{
 }
 .crumbs a{color:var(--muted);text-decoration:none;font-weight:600}
 .crumbs a:hover{color:var(--accent2)}
-.leaflet-container{font-family:Heebo,system-ui,sans-serif}
+.leaflet-container{font-family:var(--font-body)}
 .res{margin-top:18px}
 .res .rrow .ds{font-size:.88rem}
 
@@ -657,18 +659,18 @@ footer{
 .era-label{
   background:transparent;border:none;font-weight:700;color:#1a2129;
   text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;
-  font-family:Heebo,system-ui,sans-serif;white-space:nowrap;font-size:15px;
+  font-family:var(--font-body);white-space:nowrap;font-size:15px;
 }
 .town-label{
   background:transparent;border:none;box-shadow:none;font-weight:700;color:#1a2129;
   text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;
-  font-family:Heebo,system-ui,sans-serif;white-space:nowrap;font-size:13px;direction:rtl;
+  font-family:var(--font-body);white-space:nowrap;font-size:13px;direction:rtl;
 }
 .town-label:before{display:none}
 .labels-2 .town-label.t1,.labels-2 .town-label.t0{display:none}
 .labels-1 .town-label.t0{display:none}
 .nopin{border:1px dashed var(--line);border-radius:var(--r-md);padding:14px 18px;background:var(--soft)}
-.tnode a{color:inherit;text-decoration:none;font-family:"Frank Ruhl Libre","Rubik",serif;font-weight:700}
+.tnode a{color:inherit;text-decoration:none;font-family:var(--font-display);font-weight:700}
 .tnode a:hover{text-decoration:underline}
 
 /* Proofread notice on Rebbe pages */
@@ -843,10 +845,11 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 @media print{.paged-overlay{display:none!important}}
 
 /* English pages: Inter (Grokipedia typography, Motti 2026-12-21).
-   Hebrew pages keep Heebo. Serif titles unchanged. */
-html[lang="en"] body{font-family:Inter,Heebo,system-ui,-apple-system,"Segoe UI",sans-serif}
+   Hebrew pages use Noto Sans Hebrew + Noto Serif Hebrew. */
+html[lang="en"]{--font-body:"Inter","Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang="en"] body{font-family:var(--font-body)}
 html[lang="en"] .lang-toggle,html[lang="en"] .theme-toggle,html[lang="en"] .print-btn,
-html[lang="en"] blockquote .src{font-family:Inter,Heebo,system-ui,sans-serif}
+html[lang="en"] blockquote .src{font-family:var(--font-body)}
 
 /* ---------- yahrtzeit calendar (2026-12-22) ---------- */
 .yz-controls{position:static;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin:18px 0 22px;box-shadow:var(--shadow-sm)}
@@ -874,7 +877,7 @@ html[data-theme="dark"] .yz-daybtn.active{color:#10160f}
 .yz-filters input[type="search"],.yz-filters select{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:.92rem;box-shadow:var(--shadow-sm)}
 .yz-filters input[type="search"]{flex:1 1 200px;min-width:0}
 .yz-check{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:.9rem}
-.yz-h2{font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;font-size:1.6rem;margin:34px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.yz-h2{font-family:var(--font-display);font-size:1.6rem;margin:34px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--line)}
 .yz-day h3{font-size:1.12rem;margin:22px 0 10px}
 .yz-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:1px 10px;margin-inline-start:8px;vertical-align:middle}
 .yz-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
@@ -883,7 +886,7 @@ html[data-theme="dark"] .yz-daybtn.active{color:#10160f}
 .yz-card.unedited{opacity:.66}
 .yz-card.unedited h4 a{color:var(--muted)}
 .yz-badge{flex:0 0 58px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 4px;align-self:flex-start}
-.yz-badge b{display:block;font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.35rem;line-height:1.15;color:var(--accent)}
+.yz-badge b{display:block;font-family:var(--font-display);font-size:1.35rem;line-height:1.15;color:var(--accent)}
 .yz-badge span{font-size:.8rem;color:var(--muted);font-weight:600}
 .yz-card-body{min-width:0}
 .yz-card h4{margin:0 0 4px;font-size:1.05rem;line-height:1.4}
@@ -893,7 +896,7 @@ html[data-theme="dark"] .yz-daybtn.active{color:#10160f}
 .yz-meta{color:var(--muted);font-size:.86rem}
 .yz-links{font-size:.88rem;font-weight:600}
 .yz-month{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);padding:6px 18px 14px;margin:10px 0}
-.yz-month summary{cursor:pointer;font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.25rem;font-weight:700;padding:10px 0}
+.yz-month summary{cursor:pointer;font-family:var(--font-display);font-size:1.25rem;font-weight:700;padding:10px 0}
 @media(max-width:640px){
   .yz-controls{top:0;padding:10px}
   .yz-grid{grid-template-columns:repeat(6,1fr)}
@@ -938,310 +941,3 @@ html[data-theme="dark"] .yz-chip.active{color:#10160f}
   .yz-daybtn{flex-direction:column;align-items:center;gap:0;min-height:2.2rem}
   #yz-main,.yz-day,.yz-h2{scroll-margin-top:175px}
 }
-
-/* ---------- Live Updates page (updates.html) ---------- */
-.upd-hero{
-  padding:32px 0 20px;border-bottom:1px solid var(--line);margin-bottom:22px;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
-}
-.upd-eyebrow{
-  font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--accent2);margin-bottom:6px;
-}
-.upd-hero h1{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:clamp(2rem,4.5vw,2.8rem);font-weight:900;margin:0 0 6px;line-height:1.1;
-}
-.upd-hero p{margin:0;color:var(--muted);font-size:.96rem;max-width:600px}
-.live-spotlight{
-  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
-  gap:18px;margin-bottom:22px;
-}
-.live-latest-card,.live-stats-card{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg,16px);
-  padding:22px 24px;box-shadow:var(--shadow-sm);
-}
-.live-latest-card{display:flex;flex-direction:column;gap:8px}
-.live-latest-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.live-latest-card h2{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.5rem;margin:0;line-height:1.2;
-}
-.live-why{
-  font-size:.9rem;color:var(--muted);background:var(--soft);
-  border-radius:10px;padding:11px 14px;margin:4px 0 6px;line-height:1.6;
-}
-.live-why strong{
-  color:var(--ink);font-size:.76rem;text-transform:uppercase;
-  letter-spacing:.06em;display:block;margin-bottom:2px;
-}
-.live-stats-card{display:flex;flex-direction:column;justify-content:center;gap:14px}
-.live-stat-row{
-  display:flex;align-items:baseline;justify-content:space-between;
-  border-bottom:1px solid var(--line);padding-bottom:10px;
-}
-.live-stat-row:last-child{border-bottom:none;padding-bottom:0}
-.live-stat-row strong{
-  font-family:"Frank Ruhl Libre","Rubik",serif;
-  font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--ink);
-}
-.live-stat-row span{font-size:.88rem;color:var(--muted)}
-.upd-toolbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:20px;
-}
-.upd-filters{display:flex;flex-wrap:wrap;gap:7px}
-.upd-pill{
-  min-height:2.2rem;padding:0 14px;border-radius:999px;
-  border:1px solid var(--line);background:var(--panel);color:var(--muted);
-  font-size:.85rem;font-weight:600;transition:all .15s ease;
-}
-.upd-pill:hover{border-color:var(--accent2);color:var(--ink)}
-.upd-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-html[data-theme="dark"] .upd-pill.active{color:#10160f}
-.upd-search{
-  min-height:2.3rem;padding:0 14px;border-radius:999px;
-  border:1px solid var(--line);background:var(--panel);color:var(--ink);
-  font:inherit;font-size:.88rem;min-width:220px;
-}
-.upd-search:focus{outline:none;border-color:var(--accent2)}
-.feed-month{
-  font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--accent2);margin:24px 0 10px;
-}
-.feed-list{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg,16px);
-  overflow:hidden;box-shadow:var(--shadow-sm);
-}
-.feed-row{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;
-  padding:18px 22px;border-bottom:1px solid var(--line);
-  text-decoration:none;color:inherit;transition:background-color .14s ease;
-}
-.feed-row:last-child{border-bottom:none}
-.feed-row:hover{background:var(--soft);color:inherit}
-.feed-title-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.feed-title{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.22rem;font-weight:700;color:var(--ink);
-}
-.feed-badge{
-  font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;
-  background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);
-}
-.feed-section{font-size:.82rem;color:var(--muted)}
-.feed-verified{font-size:.74rem;font-weight:700;color:var(--accent2)}
-.feed-time{
-  font-size:.82rem;color:var(--muted);white-space:nowrap;
-  font-variant-numeric:tabular-nums;align-self:center;
-}
-.feed-summary{
-  grid-column:1 / -1;margin:2px 0 0;font-size:.92rem;color:var(--muted);line-height:1.55;
-}
-@media(max-width:780px){
-  .live-spotlight{grid-template-columns:1fr}
-  .feed-row{grid-template-columns:1fr}
-}
-
-/* ---------- safe header + map dark-mode polish ---------- */
-html[data-theme="dark"] .era-note{color:var(--muted) !important}
-html[data-theme="dark"] .era-desc{color:var(--ink) !important}
-@media(min-width:1180px){
-  .topbar{
-    flex-wrap:nowrap;
-    gap:10px;
-    padding:9px 22px;
-  }
-  .brand{font-size:1.42rem;white-space:nowrap;flex-shrink:0}
-  .nav{flex-wrap:nowrap;gap:2px;flex-shrink:0}
-  .nav a{padding:6px 9px;font-size:.87rem;min-height:2.2rem;white-space:nowrap}
-  .top-actions{flex-wrap:nowrap;gap:6px;flex:0 1 auto}
-  .top-actions .searchbar{flex:0 1 160px;min-width:110px;max-width:185px}
-  .top-actions .searchbar input{padding:6px 10px;font-size:.85rem;min-height:2.2rem}
-  .top-actions .searchbar button{padding:0 10px;font-size:.83rem;min-height:2.2rem;white-space:nowrap}
-}
-
-/* ---------- Redesigned editorial homepage (.ec-*) ---------- */
-.ec-hero{
-  text-align:center;
-  padding:52px 16px 26px;
-  max-width:780px;
-  margin:0 auto;
-}
-.ec-kicker{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--accent2);margin-bottom:12px;
-}
-.ec-hero h1{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:clamp(2.5rem,6vw,4rem);font-weight:900;line-height:1.06;
-  margin:0;letter-spacing:-.02em;color:var(--ink);
-}
-.ec-hero-sub{
-  color:var(--muted);font-size:1.06rem;margin:14px auto 26px;
-  max-width:560px;line-height:1.65;
-}
-.ec-search-wrap{max-width:600px;margin:0 auto}
-.ec-search{
-  display:flex;align-items:center;gap:8px;
-  background:var(--panel);border:1.5px solid var(--line);
-  border-radius:15px;padding:6px 8px;
-  box-shadow:var(--shadow);
-  transition:border-color .15s ease,box-shadow .15s ease;
-}
-.ec-search:focus-within{
-  border-color:var(--accent2);
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent),var(--shadow);
-}
-.ec-search input{
-  flex:1;min-width:0;border:none;background:transparent;color:var(--ink);
-  font:inherit;font-size:1rem;padding:8px 10px;outline:none;
-}
-.ec-search button{
-  height:42px;min-height:42px;padding:0 22px;border-radius:10px;border:none;
-  background:var(--accent);color:#fff;font-weight:700;font-size:.92rem;
-  white-space:nowrap;
-}
-html[data-theme="dark"] .ec-search button{color:#10160f}
-.ec-quick{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;
-}
-.ec-quick a{
-  border:1px solid var(--line);background:transparent;color:var(--muted);
-  border-radius:999px;padding:5px 14px;font-size:.84rem;font-weight:500;
-  text-decoration:none;transition:all .15s ease;
-}
-.ec-quick a:hover{border-color:var(--accent2);color:var(--ink);background:var(--panel)}
-
-.ec-stats{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
-  gap:10px 26px;padding:18px 0 32px;
-  border-bottom:1px solid var(--line);margin-bottom:38px;
-  color:var(--muted);font-size:.92rem;
-}
-.ec-stats a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:baseline;gap:6px}
-.ec-stats a:hover{color:var(--accent)}
-.ec-stats strong{
-  font-family:"Frank Ruhl Libre","Rubik",serif;font-size:1.3rem;
-  color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;
-}
-.ec-stat-sep{color:var(--line);user-select:none}
-
-.ec-spotlight{
-  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
-  gap:22px;margin-bottom:46px;align-items:stretch;
-}
-.ec-featured{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg,18px);
-  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
-}
-.ec-featured-media{aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
-.ec-featured-media img{width:100%;height:100%;object-fit:cover;display:block}
-.ec-featured-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
-.ec-eyebrow{
-  font-size:.73rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--accent2);margin-bottom:6px;
-}
-.ec-featured-body h2{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.85rem;line-height:1.18;margin:0 0 8px;font-weight:900;
-}
-.ec-featured-body h2 a{color:var(--ink);text-decoration:none}
-.ec-featured-body h2 a:hover{color:var(--accent2)}
-.ec-featured-body p{color:var(--muted);margin:0 0 14px;font-size:.95rem;line-height:1.65;flex:1}
-.ec-link{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--accent)}
-.ec-link:hover{color:var(--accent2)}
-
-.ec-side{display:flex;flex-direction:column;gap:16px}
-.ec-side .hcard{margin:0;flex:1;display:flex;flex-direction:column}
-.ec-random{
-  padding:18px 22px;
-  background:color-mix(in srgb,var(--accent) 8%,var(--panel));
-  border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
-  border-radius:var(--r-lg,18px);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.ec-random p{margin:0;font-size:.92rem;color:var(--ink)}
-.ec-random small{display:block;color:var(--muted);font-size:.82rem}
-.ec-random .backbtn{margin:0;white-space:nowrap;flex-shrink:0}
-
-.ec-recent-sec{margin-bottom:48px}
-.ec-sec-head{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:14px;flex-wrap:wrap;margin-bottom:18px;
-}
-.ec-sec-head h2{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.8rem;font-weight:900;margin:0;line-height:1.15;
-}
-.ec-recent-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
-}
-.ec-recent-card{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md,13px);
-  padding:18px 20px;text-decoration:none;color:inherit;
-  display:flex;flex-direction:column;
-  transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
-}
-.ec-recent-card:hover{
-  border-color:var(--accent2);transform:translateY(-2px);
-  box-shadow:var(--shadow-sm);color:inherit;
-}
-.ec-recent-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:.76rem;color:var(--muted);margin-bottom:8px;
-}
-.ec-recent-tag{font-weight:700;color:var(--accent)}
-.ec-recent-card h3{
-  font-family:"Frank Ruhl Libre","Rubik","David Libre",serif;
-  font-size:1.18rem;font-weight:700;margin:0 0 6px;line-height:1.28;color:var(--ink);
-}
-.ec-recent-card p{
-  margin:0;font-size:.87rem;color:var(--muted);line-height:1.55;
-}
-
-@media(max-width:940px){
-  .ec-spotlight{grid-template-columns:1fr}
-  .ec-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px){
-  .ec-hero{padding:36px 8px 20px}
-  .ec-recent-grid{grid-template-columns:1fr}
-  .ec-random{flex-direction:column;align-items:flex-start}
-  .ec-stat-sep{display:none}
-}
-/* Dark-mode readability for unedited cards */
-html[data-theme="dark"] .rrow.unedited,
-html[data-theme="dark"] .townrow.unedited,
-html[data-theme="dark"] .dyn.unedited,
-html[data-theme="dark"] .yz-card.unedited {
-  opacity: .88;
-}
-html[data-theme="dark"] .rrow.unedited .nm,
-html[data-theme="dark"] .townrow.unedited b,
-html[data-theme="dark"] .dyn.unedited h3 a,
-html[data-theme="dark"] .yz-card.unedited h4 a {
-  color: var(--ink);
-}
-html[data-theme="dark"] .unedited-tag {
-  color: var(--ink);
-  border-color: var(--line);
-}
-/* Hide empty dates row (dangling middot ·) on rebbe/ pages */
-.art .dates:has(b:empty):has(bdi:empty) {
-  display: none;
-}
-
-/* Hide "unknown town" placeholder relation card */
-.relations .rel[href$="/town/unknown.html"] {
-  display: none;
-}
-
-/* Alternative: soften instead of hiding (comment out the rule above to use)
-.relations .rel[href$="/town/unknown.html"] {
-  opacity: .55;
-  border-style: dashed;
-  pointer-events: none;
-}
-*/
