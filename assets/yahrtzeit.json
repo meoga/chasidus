@@ -776,6 +776,36 @@
  ],
  "Tishrei-11": [
   {
+   "id": "menachem-mendel-friedman-bohush",
+   "name": "רבי מנחם מנדל פרידמן מבוהוש",
+   "dateH": "י״א תשרי תש״ג",
+   "p": 1,
+   "name_en": "Rabbi Menachem Mendel Friedman of Bohush",
+   "en": 1,
+   "sub": "האדמו״ר השלישי מבוהוש, בנו של רבי דוד מבוהוש וחתנו של רבי ישראל שלום יוסף; הנהיג יחד עם גיסו רבי דוד טברסקי.",
+   "sub_en": "Third rebbe of Bohush, son of Rabbi David of Bohush and son-in-law of Rabbi Yisrael Shalom Yosef; led jointly with his brother-in-law Rabbi David Twersky.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "מנחם מנדל מבוהוש",
+    "רבי מנדל מבוהוש"
+   ],
+   "variants_en": [
+    "Menachem Mendel of Bohush"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "bohush",
+   "town_name": "בוהוש",
+   "town_name_en": "Bohush",
+   "town_en": 1,
+   "burial_he": "בוהוש",
+   "burial_en": "Bohush",
+   "datesG": "1876–1942"
+  },
+  {
    "id": "eliezer-hager-seret-vydgy",
    "name": "רבי אליעזר הגר מסערט וידגי",
    "dateH": "י״א תשרי תרפ״ה",
@@ -824,31 +854,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 1883"
-  },
-  {
-   "id": "menachem-mendel-friedman-bohush",
-   "name": "רבי מנחם מנדל פרידמן מבוהוש",
-   "dateH": "י״א תשרי תש״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי דוד מבוהוש, בן רבי יצחק מבוהוש · דור שמיני · מבוהוש",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "bohush",
-   "town_name": "בוהוש",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "— 22 September 1942"
   },
   {
    "id": "pinchas-chaim-taub-rozdol",
@@ -931,28 +936,34 @@
  "Tishrei-13": [
   {
    "id": "yisrael-friedman-sadigura",
-   "name": "רבי ישראל פרידמן מסדיגורא",
+   "name": "רבי ישראל פרידמן מסדיגורה",
    "dateH": "י״ג תשרי תרס״ז",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי אברהם יעקב מסדיגורא · דור ששי · מסדיגורא",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
+   "p": 1,
+   "name_en": "Rabbi Yisrael Friedman of Sadigura",
+   "en": 1,
+   "sub": "בעל ״אור ישראל״; בנו של רבי אברהם יעקב מסדיגורה, הנהיג את חצר סדיגורה אחריו.",
+   "sub_en": "Author of <i>Or Yisrael</i>; son of Rabbi Avraham Yaakov of Sadigura, whom he succeeded in Sadigura.",
+   "book": "אור ישראל",
+   "book_en": "<i>Or Yisrael</i>",
+   "variants": [
+    "האור ישראל",
+    "רבי ישראל מסדיגורה"
+   ],
+   "variants_en": [
+    "the <i>Or Yisrael</i>",
+    "Rabbi Yisrael of Sadigura"
+   ],
    "dynasty": "sadigura",
    "dynasty_name": "סדיגורא",
    "dynasty_name_en": "Sadigura",
    "dynasty_en": 1,
    "town": "sadigura",
    "town_name": "סדיגורא",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1853 — 2 October 1906"
+   "town_name_en": "Sadigura",
+   "town_en": 1,
+   "burial_he": "סדיגורה, באוהל אביו וזקנו",
+   "burial_en": "Sadigura, in the ohel of his father and grandfather",
+   "datesG": "1852–1906"
   },
   {
    "id": "menachem-mendel-panet-dees",
@@ -1594,6 +1605,37 @@
  ],
  "Tishrei-19": [
   {
+   "id": "aharon-friedman-sadigura",
+   "name": "רבי אהרן פרידמן מסדיגורה",
+   "dateH": "י״ט תשרי תרע״ג",
+   "p": 1,
+   "name_en": "Rabbi Aharon Friedman of Sadigura",
+   "en": 1,
+   "sub": "בעל ״קדושת אהרן״; בנו של רבי ישראל בעל ״אור ישראל״, הנהיג שש שנים ונפטר צעיר.",
+   "sub_en": "Author of <i>Kedushat Aharon</i>; son of Rabbi Yisrael author of <i>Or Yisrael</i>, led for six years and died young.",
+   "book": "קדושת אהרן (ורשה תרע״ג)",
+   "book_en": "<i>Kedushat Aharon</i> (Warsaw, 5673)",
+   "variants": [
+    "הקדושת אהרן",
+    "רבי אהרן מסדיגורה"
+   ],
+   "variants_en": [
+    "the <i>Kedushat Aharon</i>",
+    "Rabbi Aharon of Sadigura"
+   ],
+   "dynasty": "sadigura",
+   "dynasty_name": "סדיגורא",
+   "dynasty_name_en": "Sadigura",
+   "dynasty_en": 1,
+   "town": "sadigura",
+   "town_name": "סדיגורא",
+   "town_name_en": "Sadigura",
+   "town_en": 1,
+   "burial_he": "סדיגורה, באוהל אבותיו",
+   "burial_en": "Sadigura, in his fathers' ohel",
+   "datesG": "1876–1912"
+  },
+  {
    "id": "yehudi-peshischa",
    "name": "היהודי הקדוש מפשיסחא",
    "dateH": "י״ט תשרי תקע״ד",
@@ -1642,31 +1684,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5572 — 24 September 1880"
-  },
-  {
-   "id": "aharon-friedman-sadigura",
-   "name": "רבי אהרן פרידמן מסדיגורא",
-   "dateH": "י״ט תשרי תרע״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי ישראל מסדיגורא · דור שביעי · מסדיגורא",
-   "sub_en": "",
-   "book": "קדושת אהרן",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "sadigura",
-   "dynasty_name": "סדיגורא",
-   "dynasty_name_en": "Sadigura",
-   "dynasty_en": 1,
-   "town": "sadigura",
-   "town_name": "סדיגורא",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1877 — 30 September 1912"
   },
   {
    "id": "alter-mordechai-saprad-ostroha",
@@ -3245,8 +3262,8 @@
    "dynasty_en": 1,
    "town": "ruzhin",
    "town_name": "רוז׳ין",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Ruzhin",
+   "town_en": 1,
    "burial_he": "סדיגורה",
    "burial_en": "Sadigura",
    "datesG": "1796 — 9 October 1850"
@@ -4501,6 +4518,35 @@
  ],
  "Cheshvan-18": [
   {
+   "id": "yaakov-friedman-husiatyn",
+   "name": "רבי יעקב פרידמן מהוסיאטין",
+   "dateH": "י״ח חשון תשי״ג",
+   "p": 1,
+   "name_en": "Rabbi Yaakov Friedman of Husiatyn",
+   "en": 1,
+   "sub": "האדמו״ר השלישי מהוסיאטין, בעל ״אהלי יעקב״; בנו של רבי יצחק מבוהוש וחתנו וממלא מקומו של רבי ישראל מהוסיאטין.",
+   "sub_en": "Third Rebbe of Husiatyn, author of <i>Ohalei Yaakov</i>; son of Rabbi Yitzchak of Bohush and son-in-law and successor of Rabbi Yisrael of Husiatyn.",
+   "book": "אהלי יעקב",
+   "book_en": "<i>Ohalei Yaakov</i>",
+   "variants": [
+    "בעל אהלי יעקב"
+   ],
+   "variants_en": [
+    "the Ohalei Yaakov"
+   ],
+   "dynasty": "husiatyn",
+   "dynasty_name": "הוסיאטין",
+   "dynasty_name_en": "Husiatyn",
+   "dynasty_en": 1,
+   "town": "husiatyn",
+   "town_name": "הוסיאטין",
+   "town_name_en": "Husiatyn",
+   "town_en": 1,
+   "burial_he": "טבריה, בית הקברות העתיק, סמוך לחותנו",
+   "burial_en": "Tiberias, the old cemetery, beside his father-in-law",
+   "datesG": "1878–1956"
+  },
+  {
    "id": "yechezkel-radomsk",
    "name": "רבי יחזקאל הכהן רבינוביץ מראדומסק",
    "dateH": "י״ח חשון תרע״א",
@@ -4524,31 +4570,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1862 — 1910"
-  },
-  {
-   "id": "yaakov-friedman-husiatyn",
-   "name": "רבי יעקב פרידמן מהוסיאטין",
-   "dateH": "י״ח חשון תשי״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יצחק מבוהוש · דור שביעי · מהוסיאטין",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "husiatyn",
-   "dynasty_name": "הוסיאטין",
-   "dynasty_name_en": "Husiatyn",
-   "dynasty_en": 1,
-   "town": "husiatyn",
-   "town_name": "הוסיאטין",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1878 — 6 November 1952"
   },
   {
    "id": "moshe-roigenfish",
@@ -5369,6 +5390,35 @@
  ],
  "Cheshvan-27": [
   {
+   "id": "david-friedman-ploiesti",
+   "name": "רבי דוד פרידמן מפלוישט",
+   "dateH": "כ״ז חשון תש״א",
+   "p": 1,
+   "name_en": "Rabbi David Friedman of Ploiești",
+   "en": 1,
+   "sub": "אדמו״ר מפלוישט שברומניה, בנו בכורו של רבי שלום יוסף משפיקוב; הוצא להורג בידי המשטר הפשיסטי בתש״א.",
+   "sub_en": "Rebbe of Ploiești in Romania, eldest son of Rabbi Shalom Yosef of Shpikov; executed by the fascist regime in 5701.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "דוד מפלוישט"
+   ],
+   "variants_en": [
+    "David of Ploiești"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "ploiesti",
+   "town_name": "פלוישט",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "נחלת יצחק, גבעתיים",
+   "burial_en": "Nachlat Yitzchak, Givatayim",
+   "datesG": "1898–1940"
+  },
+  {
    "id": "aharon-menachem-nachum-kishinev-azaranytaz",
    "name": "רבי אהרן מנחם נחום מקישנוב-אזארניץ",
    "dateH": "כ״ז חשון תש״א",
@@ -5417,31 +5467,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1872–1930"
-  },
-  {
-   "id": "david-friedman-ploiesti",
-   "name": "רבי דוד פרידמן מפלוישט",
-   "dateH": "כ״ז חשון תש״א",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי שלום יוסף משפיקוב, בן רבי דוד, בן רבי יצחק מבוהוש · מפלוישט",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "ploiesti",
-   "town_name": "פלוישט",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1898 — 28 November 1940"
   },
   {
    "id": "yaakov-leizer-antwerp",
@@ -6395,6 +6420,37 @@
  ],
  "Kislev-11": [
   {
+   "id": "yitzchak-friedman-rimanov-sadigura",
+   "name": "רבי יצחק פרידמן מרימנוב",
+   "dateH": "י״א כסלו תרפ״ה",
+   "p": 1,
+   "name_en": "Rabbi Yitzchak Friedman of Rimanov",
+   "en": 1,
+   "sub": "בנו של רבי ישראל בעל ״אור ישראל״; הנהיג ברימנוב, ונפטר בניו יורק בעת ביקור אצל חסידיו.",
+   "sub_en": "Son of Rabbi Yisrael author of <i>Or Yisrael</i>; led in Rimanov, and died in New York while visiting his chasidim.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "רבי יצחק מסדיגורה־רימנוב",
+    "רבי יצחק מרימנוב"
+   ],
+   "variants_en": [
+    "Rabbi Yitzchak of Sadigura-Rimanov",
+    "Rabbi Yitzchak of Rimanov"
+   ],
+   "dynasty": "sadigura",
+   "dynasty_name": "סדיגורא",
+   "dynasty_name_en": "Sadigura",
+   "dynasty_en": 1,
+   "town": "rymanow",
+   "town_name": "רימנוב",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "קווינס, ניו יורק",
+   "burial_en": "Queens, New York",
+   "datesG": "1885–1924"
+  },
+  {
    "id": "yoel-tzvi-ratah-avypalan",
    "name": "רבי יואל צבי ראטה אויפאלן",
    "dateH": "י״א כסלו תרנ״ג",
@@ -6418,31 +6474,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 30 November 1892"
-  },
-  {
-   "id": "yitzchak-friedman-rimanov-sadigura",
-   "name": "רבי יצחק פרידמן מרימנוב - סדיגורא",
-   "dateH": "י״א כסלו תרפ״ה",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי ישראל מסדיגורא · דור שביעי · מרימנוב",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "sadigura",
-   "dynasty_name": "סדיגורא",
-   "dynasty_name_en": "Sadigura",
-   "dynasty_en": 1,
-   "town": "rymanow",
-   "town_name": "רימנוב",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1886 — 8 December 1924"
   }
  ],
  "Kislev-12": [
@@ -6483,11 +6514,11 @@
    "id": "menachem-nachum-friedman-husiatyn",
    "name": "רבי מנחם נחום פרידמן מהוסיאטין",
    "dateH": "י״ב כסלו תש״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי שלום יוסף מהוסיאטין, בן רבי מרדכי שרגא · דור שביעי · מהוסיאטין",
-   "sub_en": "",
+   "p": 1,
+   "name_en": "Rabbi Menachem Nachum Friedman of Husiatyn",
+   "en": 1,
+   "sub": "נכדו של רבי מרדכי שרגא מהוסיאטין וחתנו של רבי ישראל מהוסיאטין; הנהיג את חסידי הוסיאטין בלבוב ונספה בשואה.",
+   "sub_en": "Grandson of Rabbi Mordechai Shraga of Husiatyn and son-in-law of Rabbi Yisrael of Husiatyn; he led the Husiatyn chasidim in Lviv and perished in the Holocaust.",
    "book": "",
    "book_en": "",
    "variants": [],
@@ -6498,14 +6529,46 @@
    "dynasty_en": 1,
    "town": "husiatyn",
    "town_name": "הוסיאטין",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Husiatyn",
+   "town_en": 1,
    "burial_he": "",
    "burial_en": "",
-   "datesG": "1880 — 21 November 1942"
+   "datesG": "1880–1942"
   }
  ],
  "Kislev-13": [
+  {
+   "id": "yisrael-friedman-tshortkov",
+   "name": "רבי ישראל פרידמן מטשורטקוב",
+   "dateH": "י״ג כסלו תרצ״ד",
+   "p": 1,
+   "name_en": "Rabbi Yisrael Friedman of Chortkov",
+   "en": 1,
+   "sub": "האדמו״ר השני מטשורטקוב, בעל ״תפארת ישראל״; ממייסדי אגודת ישראל, גלה במלחמת העולם הראשונה לווינה וסירב לשוב לטשורטקוב.",
+   "sub_en": "Second Rebbe of Chortkov, author of <i>Tiferet Yisrael</i>; a founder of Agudat Yisrael, he fled to Vienna in the First World War and refused to return to Chortkov.",
+   "book": "תפארת ישראל (תרס״ד); ישמח ישראל (תרצ״ג); גנזי ישראל; נזר ישראל",
+   "book_en": "<i>Tiferet Yisrael</i> (5664); <i>Yismach Yisrael</i> (5693); <i>Ginzei Yisrael</i>; <i>Nezer Yisrael</i>",
+   "variants": [
+    "בעל תפארת ישראל",
+    "ישראל מטשארטקוב",
+    "ישראל מצ׳ורטקוב"
+   ],
+   "variants_en": [
+    "Yisrael of Chortkov",
+    "the Tiferet Yisrael"
+   ],
+   "dynasty": "tshortkov",
+   "dynasty_name": "טשורטקוב",
+   "dynasty_name_en": "Chortkov",
+   "dynasty_en": 1,
+   "town": "tshortkov",
+   "town_name": "טשורטקוב",
+   "town_name_en": "Chortkov",
+   "town_en": 1,
+   "burial_he": "וינה, באוהל אדמו״רי בית רוז׳ין",
+   "burial_en": "Vienna, in the ohel of the Rebbes of the House of Ruzhin",
+   "datesG": "1854–1933"
+  },
   {
    "id": "shlomo-zalman-frankel-wielopole",
    "name": "רבי שלמה זלמן פרנקל מוויליפולי",
@@ -6555,31 +6618,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1849–1920"
-  },
-  {
-   "id": "yisrael-friedman-tshortkov",
-   "name": "רבי ישראל פרידמן מטשורטקוב",
-   "dateH": "י״ג כסלו תרצ״ד",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי דוד משה מטשורטקוב · דור ששי · מטשורטקוב",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "tshortkov",
-   "dynasty_name": "טשורטקוב",
-   "dynasty_name_en": "Chortkov",
-   "dynasty_en": 1,
-   "town": "tshortkov",
-   "town_name": "טשורטקוב",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1854 — 1 December 1933"
   }
  ],
  "Kislev-14": [
@@ -6608,8 +6646,8 @@
    "dynasty_en": 1,
    "town": "stepinesht",
    "town_name": "שטעפינעשט",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Shtefanesht",
+   "town_en": 1,
    "burial_he": "יאסי, באוהל משלו",
    "burial_en": "Iași, in his own ohel",
    "datesG": "c. 1823–1868"
@@ -7757,8 +7795,8 @@
    "dynasty_en": 0,
    "town": "vaslui",
    "town_name": "וואסלוי",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Vaslui",
+   "town_en": 1,
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 22 December 1927"
@@ -8276,6 +8314,37 @@
  ],
  "Tevet-5": [
   {
+   "id": "avraham-yaakov-friedman-sadigura-avir-yaakov",
+   "name": "רבי אברהם יעקב פרידמן מסדיגורה",
+   "dateH": "ה׳ טבת תשכ״א",
+   "p": 1,
+   "name_en": "Rabbi Avraham Yaakov Friedman of Sadigura",
+   "en": 1,
+   "sub": "בעל ״אביר יעקב״; בנו של רבי ישראל בעל ״אור ישראל״, הנהיג בסדיגורה, בווינה ובתל אביב.",
+   "sub_en": "Author of <i>Avir Yaakov</i>; son of Rabbi Yisrael author of <i>Or Yisrael</i>, led in Sadigura, Vienna and Tel Aviv.",
+   "book": "אביר יעקב (ירושלים תשכ״ד)",
+   "book_en": "<i>Avir Yaakov</i> (Jerusalem, 5724)",
+   "variants": [
+    "האביר יעקב",
+    "רבי אברהם יעקב השני מסדיגורה"
+   ],
+   "variants_en": [
+    "the <i>Avir Yaakov</i>",
+    "Rabbi Avraham Yaakov II of Sadigura"
+   ],
+   "dynasty": "sadigura",
+   "dynasty_name": "סדיגורא",
+   "dynasty_name_en": "Sadigura",
+   "dynasty_en": 1,
+   "town": "sadigura",
+   "town_name": "סדיגורא",
+   "town_name_en": "Sadigura",
+   "town_en": 1,
+   "burial_he": "בית העלמין נחלת יצחק, גבעתיים",
+   "burial_en": "Nachalat Yitzchak cemetery, Givatayim",
+   "datesG": "1884–1960"
+  },
+  {
    "id": "chaim-tavbamn-mabrazgah",
    "name": "רבי חיים טובמן מברזגה",
    "dateH": "ה׳ טבת תרנ״ד",
@@ -8761,6 +8830,35 @@
  ],
  "Tevet-11": [
   {
+   "id": "yaakov-yosef-shlomo-halperin-vaslui",
+   "name": "רבי יעקב יוסף שלמה הלפרין מוואסלוי",
+   "dateH": "י״א טבת תשמ״ה",
+   "p": 1,
+   "name_en": "Rabbi Yaakov Yosef Shlomo Halperin of Vaslui",
+   "en": 1,
+   "sub": "בן רבי חיים דב הלפרין מוואסלוי · האדמו״ר השלישי מוואסלוי",
+   "sub_en": "Son of Rabbi Chaim Dov Halperin of Vaslui · Third Vaslui Rebbe",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "רבי יעקב יוסף שלמה מוואסלוי"
+   ],
+   "variants_en": [
+    "Rabbi Yaakov Yosef Shlomo of Vaslui"
+   ],
+   "dynasty": "vaslui",
+   "dynasty_name": "וואסלוי",
+   "dynasty_name_en": "Vaslui",
+   "dynasty_en": 1,
+   "town": "vaslui",
+   "town_name": "וואסלוי",
+   "town_name_en": "Vaslui",
+   "town_en": 1,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1902 — 4 January 1985"
+  },
+  {
    "id": "yehoshua-horowitz-mdzykvbm",
    "name": "רבי יהושע הורוויץ מדזיקובם",
    "dateH": "י״א טבת תרע״ג",
@@ -8784,31 +8882,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5608 — 21 December 1912"
-  },
-  {
-   "id": "yaakov-yosef-shlomo-halperin-vaslui",
-   "name": "רבי יעקב יוסף שלמה הלפרין מוואסלוי",
-   "dateH": "י״א טבת תשמ״ה",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור שמיני · מוואסלוי",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "vaslui",
-   "dynasty_name": "וואסלוי",
-   "dynasty_name_en": "",
-   "dynasty_en": 0,
-   "town": "vaslui",
-   "town_name": "וואסלוי",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1902 — 4 January 1985"
   },
   {
    "id": "yaakov-raknar-delyatin",
@@ -9685,6 +9758,37 @@
  ],
  "Tevet-19": [
   {
+   "id": "avraham-yaakov-friedman-sadigura-2",
+   "name": "רבי אברהם יעקב פרידמן מסדיגורה",
+   "dateH": "י״ט טבת תשע״ג",
+   "p": 1,
+   "name_en": "Rabbi Avraham Yaakov Friedman of Sadigura",
+   "en": 1,
+   "sub": "בעל ״עקבי אבירים״; בנו של רבי מרדכי שלום יוסף בעל ״כנסת מרדכי״, הנהיג בתל אביב ובבני ברק.",
+   "sub_en": "Author of <i>Ikvei Avirim</i>; son of Rabbi Mordechai Shalom Yosef author of <i>Knesset Mordechai</i>, led in Tel Aviv and Bnei Brak.",
+   "book": "עקבי אבירים על התורה",
+   "book_en": "<i>Ikvei Avirim</i> on the Torah",
+   "variants": [
+    "העקבי אבירים",
+    "רבי אברהם יעקב השלישי מסדיגורה"
+   ],
+   "variants_en": [
+    "the <i>Ikvei Avirim</i>",
+    "Rabbi Avraham Yaakov III of Sadigura"
+   ],
+   "dynasty": "sadigura",
+   "dynasty_name": "סדיגורא",
+   "dynasty_name_en": "Sadigura",
+   "dynasty_en": 1,
+   "town": "sadigura",
+   "town_name": "סדיגורא",
+   "town_name_en": "Sadigura",
+   "town_en": 1,
+   "burial_he": "בית העלמין נחלת יצחק, גבעתיים",
+   "burial_en": "Nachalat Yitzchak cemetery, Givatayim",
+   "datesG": "1928–2013"
+  },
+  {
    "id": "elimelech-rudnik",
    "name": "רבי אלימלך מרודניק",
    "dateH": "י״ט טבת תר״ט",
@@ -9930,8 +10034,8 @@
    "dynasty_en": 0,
    "town": "sadigura",
    "town_name": "סדיגורא",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Sadigura",
+   "town_en": 1,
    "burial_he": "",
    "burial_en": "",
    "datesG": "5 October 1843 — 22 December 1880"
@@ -11444,8 +11548,8 @@
    "dynasty_en": 0,
    "town": "bohush",
    "town_name": "בוהוש",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Bohush",
+   "town_en": 1,
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 21 January 1885"
@@ -14394,6 +14498,35 @@
  ],
  "Adar-5": [
   {
+   "id": "mordechai-shlomo-friedman-boyan",
+   "name": "רבי מרדכי שלמה פרידמן מבויאן",
+   "dateH": "ה׳ אדר תשל״א",
+   "p": 1,
+   "name_en": "Rabbi Mordechai Shlomo Friedman of Boyan",
+   "en": 1,
+   "sub": "צעיר בניו של רבי יצחק מבויאן; הנהיג את חסידי בויאן בניו יורק מתרפ״ז, הקים את ישיבת רוז׳ין־תפארת ישראל בירושלים, ונפטר בניו יורק.",
+   "sub_en": "Youngest son of Rabbi Yitzchak of Boyan; led the Boyan chassidim in New York from 5687, founded the Ruzhin–Tiferet Yisrael yeshiva in Jerusalem, and died in New York.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "מרדכי שלמה מבויאן־ניו יורק"
+   ],
+   "variants_en": [
+    "Mordechai Shlomo of Boyan-New York"
+   ],
+   "dynasty": "boyan",
+   "dynasty_name": "בויאן",
+   "dynasty_name_en": "Boyan",
+   "dynasty_en": 1,
+   "town": "new-york",
+   "town_name": "ניו יורק",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "הר הזיתים, ירושלים",
+   "burial_en": "Mount of Olives, Jerusalem",
+   "datesG": "1890–1971"
+  },
+  {
    "id": "zeev-wolf-matsahrany-ostroha-ben-naftali-tzvi",
    "name": "רבי זאב וולף מטשרני-אוסטרהא בן רבי נפתלי עבי",
    "dateH": "ה׳ אדר תקפ״ג",
@@ -14492,31 +14625,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1783 — 28 February 1868"
-  },
-  {
-   "id": "mordechai-shlomo-friedman-boyan",
-   "name": "רבי מרדכי שלמה פרידמן מבויאן",
-   "dateH": "ה׳ אדר תשל״א",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יצחק מבויאן · דור שביעי · מבויאן",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "boyan",
-   "dynasty_name": "בויאן",
-   "dynasty_name_en": "Boyan",
-   "dynasty_en": 1,
-   "town": "boyan",
-   "town_name": "בויאן",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1891 — 2 March 1971"
   }
  ],
  "Adar-6": [
@@ -15267,8 +15375,8 @@
    "dynasty_en": 1,
    "town": "boyan",
    "town_name": "בויאן",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Boyan",
+   "town_en": 1,
    "burial_he": "וינה",
    "burial_en": "Vienna",
    "datesG": "1849–1917"
@@ -19085,6 +19193,37 @@
  ],
  "Nissan-23": [
   {
+   "id": "yisrael-shalom-yosef-friedman-bohush",
+   "name": "רבי ישראל שלום יוסף פרידמן מבוהוש",
+   "dateH": "כ״ג ניסן תרפ״ג",
+   "p": 1,
+   "name_en": "Rabbi Yisrael Shalom Yosef Friedman of Bohush, author of Pe'er Yisrael",
+   "en": 1,
+   "sub": "האדמו״ר השני מבוהוש, בעל ״פאר ישראל״, בנו בכורו של רבי יצחק מבוהוש; הקים את ישיבת בית ישראל ועמד בנשיאות כולל רומניה.",
+   "sub_en": "Second rebbe of Bohush, author of <i>Pe'er Yisrael</i>, eldest son of Rabbi Yitzchak of Bohush; founded the Beit Yisrael yeshiva and presided over Kollel Romanya.",
+   "book": "פאר ישראל",
+   "book_en": "<i>Pe'er Yisrael</i>",
+   "variants": [
+    "הפאר ישראל",
+    "ישראל שלום יוסף מבוהוש"
+   ],
+   "variants_en": [
+    "the Pe'er Yisrael",
+    "Yisrael Shalom Yosef of Bohush"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "bohush",
+   "town_name": "בוהוש",
+   "town_name_en": "Bohush",
+   "town_en": 1,
+   "burial_he": "בוהוש",
+   "burial_en": "Bohush",
+   "datesG": "1855–1923"
+  },
+  {
    "id": "chaim-acahran",
    "name": "רבי חיים אחרן",
    "dateH": "כ״ג ניסן תקל״ג",
@@ -19108,31 +19247,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 16 April 1773"
-  },
-  {
-   "id": "yisrael-shalom-yosef-friedman-bohush",
-   "name": "רבי ישראל שלום יוסף פרידמן מבוהוש",
-   "dateH": "כ״ג ניסן תרפ״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יצחק מבוהוש · דור שביעי · מבוהוש",
-   "sub_en": "",
-   "book": "פאר ישראל",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "bohush",
-   "town_name": "בוהוש",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1863 — 9 April 1923"
   },
   {
    "id": "menachem-ben-tzion-halberstam-rotenberg-mavaydaslab",
@@ -19748,28 +19862,34 @@
  "Nissan-29": [
   {
    "id": "mordechai-shalom-yosef-friedman-sadigura",
-   "name": "רבי מרדכי שלום יוסף פרידמן מסדיגורא",
+   "name": "רבי מרדכי שלום יוסף פרידמן מסדיגורה",
    "dateH": "כ״ט ניסן תשל״ט",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי אהרן מסדיגורא · דור שמיני · מסדיגורא",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
+   "p": 1,
+   "name_en": "Rabbi Mordechai Shalom Yosef Friedman of Sadigura",
+   "en": 1,
+   "sub": "בעל ״כנסת מרדכי״; בנו של רבי אהרן בעל ״קדושת אהרן״, הוכתר בן שש־עשרה והנהיג שישים וחמש שנה.",
+   "sub_en": "Author of <i>Knesset Mordechai</i>; son of Rabbi Aharon author of <i>Kedushat Aharon</i>, crowned at sixteen and led for sixty-five years.",
+   "book": "כנסת מרדכי",
+   "book_en": "<i>Knesset Mordechai</i>",
+   "variants": [
+    "הכנסת מרדכי",
+    "רבי מרדכי שלום יוסף מסדיגורה"
+   ],
+   "variants_en": [
+    "the <i>Knesset Mordechai</i>",
+    "Rabbi Mordechai Shalom Yosef of Sadigura"
+   ],
    "dynasty": "sadigura",
    "dynasty_name": "סדיגורא",
    "dynasty_name_en": "Sadigura",
    "dynasty_en": 1,
    "town": "sadigura",
    "town_name": "סדיגורא",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1897 — 26 April 1979"
+   "town_name_en": "Sadigura",
+   "town_en": 1,
+   "burial_he": "בית העלמין נחלת יצחק, גבעתיים",
+   "burial_en": "Nachalat Yitzchak cemetery, Givatayim",
+   "datesG": "1896–1979"
   },
   {
    "id": "moshe-kobrin",
@@ -21677,6 +21797,37 @@
  ],
  "Iyar-22": [
   {
+   "id": "mordechai-shraga-friedman-husiatyn",
+   "name": "רבי מרדכי שרגא פרידמן מהוסיאטין",
+   "dateH": "כ״ב אייר תרנ״ד",
+   "p": 1,
+   "name_en": "Rabbi Mordechai Shraga Friedman of Husiatyn",
+   "en": 1,
+   "sub": "מייסד שושלת הוסיאטין, צעיר בניו של רבי ישראל מרוז׳ין; ישב במיקולינצי ובסטרוסוב, ומתרכ״ה בהוסיאטין.",
+   "sub_en": "Founder of the Husiatyn dynasty, youngest son of Rabbi Yisrael of Ruzhin; he lived in Mikulyntsi and Strusiv, and from 5625 in Husiatyn.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "מרדכי שרגא פייבוש",
+    "מרדכי פייבוש"
+   ],
+   "variants_en": [
+    "Mordechai Shraga Feivush",
+    "Mordechai Feivush"
+   ],
+   "dynasty": "husiatyn",
+   "dynasty_name": "הוסיאטין",
+   "dynasty_name_en": "Husiatyn",
+   "dynasty_en": 1,
+   "town": "husiatyn",
+   "town_name": "הוסיאטין",
+   "town_name_en": "Husiatyn",
+   "town_en": 1,
+   "burial_he": "הוסיאטין",
+   "burial_en": "Husiatyn",
+   "datesG": "1834–1894"
+  },
+  {
    "id": "yeshaya-madynavby",
    "name": "רבי ישעיה מדינובי",
    "dateH": "כ״ב אייר תקנ״ד",
@@ -21700,31 +21851,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 22 May 1794"
-  },
-  {
-   "id": "mordechai-shraga-friedman-husiatyn",
-   "name": "רבי מרדכי שרגא פרידמן מהוסיאטין",
-   "dateH": "כ״ב אייר תרנ״ד",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי ישראל מרוז'ין · דור חמישי · מהוסיאטין",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "husiatyn",
-   "dynasty_name": "הוסיאטין",
-   "dynasty_name_en": "Husiatyn",
-   "dynasty_en": 1,
-   "town": "husiatyn",
-   "town_name": "הוסיאטין",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1834 — 28 May 1894"
   }
  ],
  "Iyar-23": [
@@ -24746,31 +24872,6 @@
    "datesG": "1928–2006"
   },
   {
-   "id": "menachem-nachum-friedman-itzkany",
-   "name": "רבי מנחם נחום פרידמן מאיצקאני",
-   "dateH": "כ׳ סיון תרצ״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי אברהם יהושע חשל מאדז'אד · דור שמיני · מאיצקאני",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "itzkany",
-   "town_name": "איצקאני",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1873 — 14 June 1933"
-  },
-  {
    "id": "shmuel-kaufman-miropol",
    "name": "רבי שמואל קויפמן ממירופול",
    "dateH": "כ׳ סיון תרח״צ",
@@ -24797,6 +24898,37 @@
   }
  ],
  "Sivan-21": [
+  {
+   "id": "menachem-nachum-friedman-itzkany",
+   "name": "רבי מנחם נחום פרידמן מאיצקאן",
+   "dateH": "כ״א סיון תרצ״ג",
+   "p": 1,
+   "name_en": "Rabbi Menachem Nachum Friedman of Itzkany",
+   "en": 1,
+   "sub": "רבה של איצקאן שבבוקובינה והוגה דעות, בנו של רבי אברהם יהושע השל מאדזשוד; יועד לרשת את דודו בשטפינשט ונפטר חודש לפניו.",
+   "sub_en": "Rabbi of Itzkany in Bukovina and a thinker, son of Rabbi Avraham Yehoshua Heschel of Adjud; designated to succeed his uncle in Shtefanesht and died a month before him.",
+   "book": "דברי מנחם",
+   "book_en": "<i>Divrei Menachem</i>",
+   "variants": [
+    "מנחם נחום מאיצקאני",
+    "הרבי מאיצקאן"
+   ],
+   "variants_en": [
+    "Menachem Nachum of Itzkany",
+    "the Rebbe of Itzkany"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "itzkany",
+   "town_name": "איצקאני",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1879–1933"
+  },
   {
    "id": "aharon-mlvbytzky-lechovitch",
    "name": "רבי אהרן מלוביצקי מלעכוביטש",
@@ -24850,6 +24982,35 @@
  ],
  "Sivan-22": [
   {
+   "id": "chaim-dov-halperin-vaslui",
+   "name": "רבי חיים דב הלפרין מוואסלוי",
+   "dateH": "כ״ב סיון תשי״ז",
+   "p": 1,
+   "name_en": "Rabbi Chaim Dov Halperin of Vaslui",
+   "en": 1,
+   "sub": "בן רבי שלום הלפרין מוואסלוי · האדמו״ר השני מוואסלוי",
+   "sub_en": "Son of Rabbi Shalom Halperin of Vaslui · Second Vaslui Rebbe",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "רבי חיים דוב מוואסלוי"
+   ],
+   "variants_en": [
+    "Rabbi Chaim Dov of Vaslui"
+   ],
+   "dynasty": "vaslui",
+   "dynasty_name": "וואסלוי",
+   "dynasty_name_en": "Vaslui",
+   "dynasty_en": 1,
+   "town": "vaslui",
+   "town_name": "וואסלוי",
+   "town_name_en": "Vaslui",
+   "town_en": 1,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1877 — 21 June 1957"
+  },
+  {
    "id": "itamar-rozenboim-manadabvargah",
    "name": "רבי איתמר רוזנבוים מנאדבורגה",
    "dateH": "כ״ב סיון תשל״ג",
@@ -24898,31 +25059,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 25 June 1905"
-  },
-  {
-   "id": "chaim-dov-halperin-vaslui",
-   "name": "רבי חיים דב הלפרין מוואסלוי",
-   "dateH": "כ״ב סיון תשי״ז",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי שלום מוואסלוי · דור שביעי · מוואסלוי",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "vaslui",
-   "dynasty_name": "וואסלוי",
-   "dynasty_name_en": "",
-   "dynasty_en": 0,
-   "town": "vaslui",
-   "town_name": "וואסלוי",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1877 — 21 June 1957"
   }
  ],
  "Sivan-23": [
@@ -27195,26 +27331,32 @@
    "id": "avraham-matityahu-friedman-shtefanesht",
    "name": "רבי אברהם מתתיהו פרידמן משטפינשט",
    "dateH": "כ״א תמוז תרצ״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי מנחם נחום משטפינשט · דור ששי · משטפינשט",
-   "sub_en": "",
+   "p": 1,
+   "name_en": "Rabbi Avraham Matityahu Friedman of Shtefanesht, the Tzadik of Shtefanesht",
+   "en": 1,
+   "sub": "בנו יחידו של רבי מנחם נחום משטפינשט, המכונה הצדיק משטפינשט; הנהיג שישים וחמש שנה, נפטר בלי בנים, וארונו הועלה לארץ ישראל ונקבר בנחלת יצחק.",
+   "sub_en": "Only son of Rabbi Menachem Nachum of Shtefanesht, known as the Tzadik of Shtefanesht; led for sixty-five years, died without sons, and his coffin was brought to Eretz Yisrael and buried in Nachlat Yitzchak.",
    "book": "",
    "book_en": "",
-   "variants": [],
-   "variants_en": [],
+   "variants": [
+    "הצדיק משטפינשט",
+    "אברהם מתתיהו משטעפינעשט"
+   ],
+   "variants_en": [
+    "the Tzadik of Shtefanesht",
+    "Avraham Matityahu of Stefanesti"
+   ],
    "dynasty": "shtefanesht",
    "dynasty_name": "שטפינשט",
    "dynasty_name_en": "Shtefanesht",
    "dynasty_en": 1,
    "town": "stepinesht",
    "town_name": "שטעפינעשט",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "גבעתיים (בית הקברות נחלת יצחק)",
-   "burial_en": "Nachlat Yitzchak Cemetery, Giv'atayim, Israel",
-   "datesG": "1848 — 15 July 1933"
+   "town_name_en": "Shtefanesht",
+   "town_en": 1,
+   "burial_he": "בית החיים נחלת יצחק, גבעתיים",
+   "burial_en": "Nachlat Yitzchak Cemetery, Givatayim",
+   "datesG": "1847–1933"
   },
   {
    "id": "elazar-tversky-mapalatysahn",
@@ -29288,6 +29430,37 @@
  ],
  "Av-14": [
   {
+   "id": "yitzchak-friedman-bohush-2",
+   "name": "רבי יצחק פרידמן מבוהוש",
+   "dateH": "י״ד אב תשנ״ב",
+   "p": 1,
+   "name_en": "Rabbi Yitzchak Friedman of Bohush",
+   "en": 1,
+   "sub": "האדמו״ר הרביעי מבוהוש, בנו של רבי שלום יוסף משפיקוב וחתנו של רבי מנחם מנדל מבוהוש; הנהיג בבוקרשט, בתל אביב ובבני ברק.",
+   "sub_en": "Fourth rebbe of Bohush, son of Rabbi Shalom Yosef of Shpikov and son-in-law of Rabbi Menachem Mendel of Bohush; led in Bucharest, Tel Aviv, and Bnei Brak.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "יצחק מבוהוש־שפיקוב",
+    "האדמו״ר הרביעי מבוהוש"
+   ],
+   "variants_en": [
+    "Yitzchak of Bohush-Shpikov",
+    "the fourth Bohusher Rebbe"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "bohush",
+   "town_name": "בוהוש",
+   "town_name_en": "Bohush",
+   "town_en": 1,
+   "burial_he": "נחלת יצחק, גבעתיים",
+   "burial_en": "Nachlat Yitzchak, Givatayim",
+   "datesG": "1903–1992"
+  },
+  {
    "id": "chaim-krasne",
    "name": "רבי חיים מקראסנה",
    "dateH": "י״ד אב תקנ״ג",
@@ -29723,6 +29896,36 @@
  ],
  "Av-19": [
   {
+   "id": "menachem-nachum-friedman-chernovitz",
+   "name": "רבי מנחם נחום פרידמן מטשרנוביץ",
+   "dateH": "י״ט אב תרצי״ו",
+   "p": 1,
+   "name_en": "Rabbi Menachem Nachum Friedman of Chernivtsi",
+   "en": 1,
+   "sub": "בנו הבכור של רבי יצחק מבויאן, בעל ״פחד יצחק״; הנהיג את חצר בויאן בטשרנוביץ, ביקר בארץ ישראל בתרפ״ו והדליק את הדלקת מירון, ונפטר בווינה.",
+   "sub_en": "Eldest son of Rabbi Yitzchak of Boyan, author of <i>Pachad Yitzchak</i>; led the Boyan court in Chernivtsi, visited Eretz Yisrael in 5686 and lit the Meron bonfire, and died in Vienna.",
+   "book": "תפארת מנחם; דברים נחומים",
+   "book_en": "<i>Tiferet Menachem</i>; <i>Devarim Nechumim</i>",
+   "variants": [
+    "מנחם נחום מבויאן־טשרנוביץ",
+    "הרבי מבויאן־טשערנאוויץ"
+   ],
+   "variants_en": [
+    "Menachem Nachum of Boyan-Chernivtsi"
+   ],
+   "dynasty": "boyan",
+   "dynasty_name": "בויאן",
+   "dynasty_name_en": "Boyan",
+   "dynasty_en": 1,
+   "town": "chernovitz",
+   "town_name": "טשרנוביץ",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "וינה, באוהל אביו",
+   "burial_en": "Vienna, in his father's ohel",
+   "datesG": "1868–1936"
+  },
+  {
    "id": "aby-evra-vyh-kbvhnygt",
    "name": "רבי אבי עורא ויה כבוהניגת",
    "dateH": "י״ט אב תרמ״ה",
@@ -29846,31 +30049,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "27 July 1901 — 6 August 1985"
-  },
-  {
-   "id": "menachem-nachum-friedman-chernovitz",
-   "name": "רבי מנחם נחום פרידמן מטשרנוביץ",
-   "dateH": "י״ט אב תרצי״ו",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יצחק מבויאן · דור שביעי · מטשרנוביץ",
-   "sub_en": "",
-   "book": "דברים נחומים",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "boyan",
-   "dynasty_name": "בויאן",
-   "dynasty_name_en": "Boyan",
-   "dynasty_en": 1,
-   "town": "chernovitz",
-   "town_name": "טשרנוביץ",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1869 — 16 August 1946"
   },
   {
    "id": "refael-hamgyd-mavvenagravb",
@@ -30027,6 +30205,35 @@
  ],
  "Av-21": [
   {
+   "id": "yaakov-david-friedman-pashkan",
+   "name": "רבי יעקב דוד פרידמן מפשקאן",
+   "dateH": "כ״א אב תשט״ו",
+   "p": 1,
+   "name_en": "Rabbi Yaakov David Friedman of Pashkan",
+   "en": 1,
+   "sub": "אדמו״ר מפשקאן, בנו של רבי משה יהודה ליב מפשקאן; עלה לארץ ישראל בתש״י והתיישב ביפו.",
+   "sub_en": "Rebbe of Pashkan, son of Rabbi Moshe Yehuda Leib of Pashkan; made <i>aliyah</i> in 5710 and settled in Jaffa.",
+   "book": "ברכת משה",
+   "book_en": "<i>Birkat Moshe</i>",
+   "variants": [
+    "יעקב דוד מפשקאן"
+   ],
+   "variants_en": [
+    "Yaakov David of Pashkan"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "pashkan",
+   "town_name": "פשקאן",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "",
+   "burial_en": "",
+   "datesG": "1892–1955"
+  },
+  {
    "id": "aharon-rokeach-belz",
    "name": "רבי אהרן רוקח מבעלזא",
    "dateH": "כ״א אב תשי״ז",
@@ -30100,31 +30307,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5557 — 20 August 1848"
-  },
-  {
-   "id": "yaakov-david-friedman-pashkan",
-   "name": "רבי יעקב דוד פרידמן מפשקאן",
-   "dateH": "כ״א אב תשט״ו",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי משה ליב מפשקאן · דור שמיני · מפשקאן",
-   "sub_en": "",
-   "book": "ברכת משה",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "pashkan",
-   "town_name": "פשקאן",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1892 — 9 August 1955"
   }
  ],
  "Av-22": [
@@ -30443,8 +30625,8 @@
    "dynasty_en": 0,
    "town": "sadigura",
    "town_name": "סדיגורא",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Sadigura",
+   "town_en": 1,
    "burial_he": "",
    "burial_en": "",
    "datesG": "1844 — 3 August 1899"
@@ -30858,6 +31040,37 @@
  ],
  "Elul-3": [
   {
+   "id": "moshe-friedman-boyan-krakow",
+   "name": "רבי משה פרידמן מבויאן־קראקא",
+   "dateH": "ג׳ אלול תש״ג",
+   "p": 1,
+   "name_en": "Rabbi Moshe Friedman of Boyan-Krakow, the Daat Moshe",
+   "en": 1,
+   "sub": "נכד בית הוסיאטין וחתן בית בויאן, בעל ״דעת משה״; הנהיג בווינה ובקראקא, היה ממנהיגי אגודת ישראל ונשיא ישיבת חכמי לובלין, ונספה בשואה.",
+   "sub_en": "Grandson of the Husiatyn house and son-in-law of the Boyan house, author of <i>Daat Moshe</i>; led in Vienna and Krakow, was a leader of Agudat Yisrael and president of Yeshivas Chachmei Lublin, and perished in the Holocaust.",
+   "book": "דעת משה",
+   "book_en": "<i>Daat Moshe</i>",
+   "variants": [
+    "משה׳ניו מבויאן־קראקא",
+    "בעל דעת משה"
+   ],
+   "variants_en": [
+    "Moshe'niu of Boyan-Krakow",
+    "the Daat Moshe"
+   ],
+   "dynasty": "boyan",
+   "dynasty_name": "בויאן",
+   "dynasty_name_en": "Boyan",
+   "dynasty_en": 1,
+   "town": "krakow",
+   "town_name": "קרקוב",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "לא נודע מקום קבורתו",
+   "burial_en": "Burial place unknown",
+   "datesG": "1881–1943"
+  },
+  {
    "id": "tzvi-hirsch-lomza",
    "name": "רבי צבי הירש מורגנשטרן מלומאז׳ה",
    "dateH": "ג׳ אלול תרפ״ו",
@@ -31062,31 +31275,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1873–1942"
-  },
-  {
-   "id": "moshe-friedman-boyan-krakow",
-   "name": "רבי משה פרידמן מבויאן - קראקא",
-   "dateH": "ג׳ אלול תש״ג",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי שלום יוסף מהוסיאטין, בן רבי מרדכי שרגא · דור שביעי · מבויאן",
-   "sub_en": "",
-   "book": "דעת משה",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "boyan",
-   "dynasty_name": "בויאן",
-   "dynasty_name_en": "Boyan",
-   "dynasty_en": 1,
-   "town": "boyan",
-   "town_name": "בויאן",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1881 — 3 September 1943"
   },
   {
    "id": "meshulam-zvsya-zinkov",
@@ -31374,6 +31562,35 @@
  ],
  "Elul-9": [
   {
+   "id": "yitzchak-husiatyn",
+   "name": "רבי יצחק פרידמן מהוסיאטין",
+   "dateH": "ט׳ אלול תשכ״ח",
+   "p": 1,
+   "name_en": "Rabbi Yitzchak Friedman of Husiatyn",
+   "en": 1,
+   "sub": "האדמו״ר הרביעי והאחרון מהוסיאטין, בעל ״שיח יצחק״; בנו של רבי יעקב מהוסיאטין, הנהיג בתל אביב.",
+   "sub_en": "Fourth and last Rebbe of Husiatyn, author of <i>Siach Yitzchak</i>; son of Rabbi Yaakov of Husiatyn, he led in Tel Aviv.",
+   "book": "שיח יצחק",
+   "book_en": "<i>Siach Yitzchak</i>",
+   "variants": [
+    "בעל שיח יצחק"
+   ],
+   "variants_en": [
+    "the Siach Yitzchak"
+   ],
+   "dynasty": "husiatyn",
+   "dynasty_name": "הוסיאטין",
+   "dynasty_name_en": "Husiatyn",
+   "dynasty_en": 1,
+   "town": "husiatyn",
+   "town_name": "הוסיאטין",
+   "town_name_en": "Husiatyn",
+   "town_en": 1,
+   "burial_he": "טבריה, בית הקברות העתיק, סמוך לאביו ולסבו",
+   "burial_en": "Tiberias, the old cemetery, beside his father and grandfather",
+   "datesG": "c. 1900–1968"
+  },
+  {
    "id": "aharon-menachem-mendel-radzimin",
    "name": "רבי אהרן מנחם מנדל גוטרמן מראדזימין",
    "dateH": "ט׳ אלול תרצ״ד",
@@ -31397,31 +31614,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1860–1934"
-  },
-  {
-   "id": "yitzchak-husiatyn",
-   "name": "רבי יצחק מהוסיאטין",
-   "dateH": "ט׳ אלול תשכ״ח",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יעקב מהוסיאטין · דור שמיני · מהוסיאטין",
-   "sub_en": "",
-   "book": "שיח יצחק",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "husiatyn",
-   "dynasty_name": "הוסיאטין",
-   "dynasty_name_en": "Husiatyn",
-   "dynasty_en": 1,
-   "town": "husiatyn",
-   "town_name": "הוסיאטין",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1900 — 2 September 1968"
   },
   {
    "id": "nhvm-mordechai-perlov-mnvbvbvybsh-k",
@@ -31476,6 +31668,68 @@
  ],
  "Elul-10": [
   {
+   "id": "yitzchak-friedman-bohush",
+   "name": "רבי יצחק פרידמן מבוהוש",
+   "dateH": "י׳ אלול תרנ״ו",
+   "p": 1,
+   "name_en": "Rabbi Yitzchak Friedman of Bohush",
+   "en": 1,
+   "sub": "מייסד שושלת בוהוש, בנו של רבי שלום יוסף מסדיגורה ונכדו הגדול של רבי ישראל מרוז׳ין; הנהיג בפוטוק ובאיזמאיל ואחר כך בבוהוש שברומניה.",
+   "sub_en": "Founder of the Bohush dynasty, son of Rabbi Shalom Yosef of Sadigura and eldest grandson of Rabbi Yisrael of Ruzhin; led in Potok and Izmail and then in Bohush, Romania.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "יצחק מבוהוש",
+    "האדמו״ר הראשון מבוהוש"
+   ],
+   "variants_en": [
+    "Yitzchak of Bohush",
+    "the first Bohusher Rebbe"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "bohush",
+   "town_name": "בוהוש",
+   "town_name_en": "Bohush",
+   "town_en": 1,
+   "burial_he": "בוהוש",
+   "burial_en": "Bohush",
+   "datesG": "1834–1896"
+  },
+  {
+   "id": "moshe-leib-friedman-pashkan",
+   "name": "רבי משה יהודה ליב פרידמן מפשקאן",
+   "dateH": "י׳ אלול תש״ז",
+   "p": 1,
+   "name_en": "Rabbi Moshe Yehuda Leib Friedman of Pashkan, author of Birkat Moshe",
+   "en": 1,
+   "sub": "מייסד חצר פשקאן שברומניה, בעל ״ברכת משה״, בנו של רבי יצחק מבוהוש; הנהיג בפשקאן ואחר כך בבוקרשט.",
+   "sub_en": "Founder of the Pashkan court in Romania, author of <i>Birkat Moshe</i>, son of Rabbi Yitzchak of Bohush; led in Pashkan and then in Bucharest.",
+   "book": "ברכת משה",
+   "book_en": "<i>Birkat Moshe</i>",
+   "variants": [
+    "משה ליב מפשקאן",
+    "הברכת משה"
+   ],
+   "variants_en": [
+    "Moshe Leib of Pashkan",
+    "the Birkat Moshe"
+   ],
+   "dynasty": "bohush",
+   "dynasty_name": "בוהוש",
+   "dynasty_name_en": "Bohush",
+   "dynasty_en": 1,
+   "town": "pashkan",
+   "town_name": "פשקאן",
+   "town_name_en": "",
+   "town_en": 0,
+   "burial_he": "בוהוש",
+   "burial_en": "Bohush",
+   "datesG": "1865–1947"
+  },
+  {
    "id": "yehuda-aryeh-perlov-novominsk-wlodawa",
    "name": "רבי יהודה אריה פרלוב מנובומינסק וולאדובה",
    "dateH": "י׳ אלול תשכ״א",
@@ -31499,56 +31753,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "5637 — 22 August 1961"
-  },
-  {
-   "id": "yitzchak-friedman-bohush",
-   "name": "רבי יצחק פרידמן מבוהוש",
-   "dateH": "י׳ אלול תרנ״ו",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי שלום יוסף מרוז'ין · דור ששי · מבוהוש",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "bohush",
-   "town_name": "בוהוש",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1835 — 19 August 1896"
-  },
-  {
-   "id": "moshe-leib-friedman-pashkan",
-   "name": "רבי משה ליב פרידמן מפשקאן",
-   "dateH": "י׳ אלול תש״ז",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יצחק מבוהוש · דור שביעי · מפשקאן",
-   "sub_en": "",
-   "book": "ברכת משה",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "bohush",
-   "dynasty_name": "בוהוש",
-   "dynasty_name_en": "Bohush",
-   "dynasty_en": 1,
-   "town": "pashkan",
-   "town_name": "פשקאן",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1865 — 26 August 1947"
   }
  ],
  "Elul-11": [
@@ -31577,11 +31781,42 @@
    "dynasty_en": 1,
    "town": "sadigura",
    "town_name": "סדיגורא",
-   "town_name_en": "",
-   "town_en": 0,
+   "town_name_en": "Sadigura",
+   "town_en": 1,
    "burial_he": "סדיגורה, באוהל אביו רבי ישראל מרוז׳ין",
    "burial_en": "Sadigura, in his father's ohel",
    "datesG": "1819–1883"
+  },
+  {
+   "id": "shalom-yosef-friedman-ruzhin",
+   "name": "רבי שלום יוסף פרידמן מסדיגורה",
+   "dateH": "י״א אלול תרי״א",
+   "p": 1,
+   "name_en": "Rabbi Shalom Yosef Friedman of Sadigura",
+   "en": 1,
+   "sub": "בנו בכורו של רבי ישראל מרוז׳ין; ירש את אביו בסדיגורה לעשרה חודשים, ונפטר בלייפציג.",
+   "sub_en": "Eldest son of Rabbi Yisrael of Ruzhin; succeeded his father in Sadigura for ten months, and died in Leipzig.",
+   "book": "דברי תורתו נלקטו בספר רשפי קודש",
+   "book_en": "His teachings were collected in <i>Rishpei Kodesh</i>",
+   "variants": [
+    "רבי שלום יוסף מרוז׳ין",
+    "רבי שלום יוסף מסדיגורה"
+   ],
+   "variants_en": [
+    "Rabbi Shalom Yosef of Ruzhin",
+    "Rabbi Shalom Yosef of Sadigura"
+   ],
+   "dynasty": "sadigura",
+   "dynasty_name": "סדיגורא",
+   "dynasty_name_en": "Sadigura",
+   "dynasty_en": 1,
+   "town": "sadigura",
+   "town_name": "סדיגורא",
+   "town_name_en": "Sadigura",
+   "town_en": 1,
+   "burial_he": "לייפציג",
+   "burial_en": "Leipzig",
+   "datesG": "1812–1851"
   },
   {
    "id": "avraham-yehoshua-heschel-freund-nasod",
@@ -31682,31 +31917,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "1726 — 1791"
-  },
-  {
-   "id": "shalom-yosef-friedman-ruzhin",
-   "name": "רבי שלום יוסף פרידמן מרוז׳ין",
-   "dateH": "י״א אלול תרי״א",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "דור חמישי · מרוז׳ין",
-   "sub_en": "",
-   "book": "",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "ruzhin",
-   "dynasty_name": "רוז׳ין",
-   "dynasty_name_en": "Ruzhin",
-   "dynasty_en": 1,
-   "town": "ruzhin",
-   "town_name": "רוז׳ין",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "לייפציג",
-   "burial_en": "Leipzig, Germany",
-   "datesG": "1813 — 8 September 1851"
   }
  ],
  "Elul-12": [
@@ -31968,17 +32178,22 @@
  "Elul-15": [
   {
    "id": "avraham-yehoshua-heschel-adjud",
-   "name": "רבי אברהם יהושע השל מאדזשוד",
+   "name": "רבי אברהם יהושע השל פרידמן מאדזשוד",
    "dateH": "ט״ו אלול ת״ש",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי יצחק פרידמן מבוהוש · דור שביעי · מאדזשוד",
-   "sub_en": "",
-   "book": "עלה אלהים בתרועה ה' בקול שופר",
+   "p": 1,
+   "name_en": "Rabbi Avraham Yehoshua Heschel Friedman of Adjud",
+   "en": 1,
+   "sub": "מייסד חצר אדזשוד שברומניה, בנו השלישי של רבי יצחק מבוהוש; הנהיג באדזשוד ואחר כך בגאלאץ.",
+   "sub_en": "Founder of the Adjud court in Romania, third son of Rabbi Yitzchak of Bohush; led in Adjud and then in Galați.",
+   "book": "",
    "book_en": "",
-   "variants": [],
-   "variants_en": [],
+   "variants": [
+    "אברהם יהושע העשיל מאדזשוד",
+    "אברהם יהושע השיל פרידמן"
+   ],
+   "variants_en": [
+    "Avraham Yehoshua Heschel of Adjud"
+   ],
    "dynasty": "bohush",
    "dynasty_name": "בוהוש",
    "dynasty_name_en": "Bohush",
@@ -31989,7 +32204,7 @@
    "town_en": 0,
    "burial_he": "",
    "burial_en": "",
-   "datesG": "— 18 September 1940"
+   "datesG": "1861–1939"
   },
   {
    "id": "yisrael-yaakov-yokel-volova",
@@ -32685,6 +32900,35 @@
  ],
  "Elul-24": [
   {
+   "id": "dov-ber-friedman-tshortkov",
+   "name": "רבי דוב בער פרידמן מטשורטקוב",
+   "dateH": "כ״ד אלול תרצ״ו",
+   "p": 1,
+   "name_en": "Rabbi Dov Ber Friedman of Chortkov",
+   "en": 1,
+   "sub": "בנו הצעיר של רבי ישראל מטשורטקוב; הנהיג בווינה עם אחיו רבי נחום מרדכי בלי לפתוח חצר משלו, והיה ממנהיגי אגודת ישראל.",
+   "sub_en": "Younger son of Rabbi Yisrael of Chortkov; he led in Vienna together with his brother Rabbi Nachum Mordechai without opening a court of his own, and was a leader of Agudat Yisrael.",
+   "book": "",
+   "book_en": "",
+   "variants": [
+    "רבי בער׳ניו"
+   ],
+   "variants_en": [
+    "Rabbi Bereniu"
+   ],
+   "dynasty": "tshortkov",
+   "dynasty_name": "טשורטקוב",
+   "dynasty_name_en": "Chortkov",
+   "dynasty_en": 1,
+   "town": "tshortkov",
+   "town_name": "טשורטקוב",
+   "town_name_en": "Chortkov",
+   "town_en": 1,
+   "burial_he": "וינה, באוהל אביו",
+   "burial_en": "Vienna, in his father's ohel",
+   "datesG": "1882–1936"
+  },
+  {
    "id": "avraham-yosef-aygara-maktanavb-vylyn-karaka",
    "name": "רבי אברהם יוסף איגרא מקטאנוב וילין קראקא",
    "dateH": "כ״ד אלול תרע״ח",
@@ -32708,31 +32952,6 @@
    "burial_he": "",
    "burial_en": "",
    "datesG": "— 1 September 1918"
-  },
-  {
-   "id": "dov-ber-friedman-tshortkov",
-   "name": "רבי דוב בער פרידמן מטשורטקוב",
-   "dateH": "כ״ד אלול תרצ״ו",
-   "p": 0,
-   "name_en": "",
-   "en": 0,
-   "sub": "בנו של רבי ישראל מטשורטקוב · דור שביעי · מטשורטקוב",
-   "sub_en": "",
-   "book": "נזר ישראל",
-   "book_en": "",
-   "variants": [],
-   "variants_en": [],
-   "dynasty": "tshortkov",
-   "dynasty_name": "טשורטקוב",
-   "dynasty_name_en": "Chortkov",
-   "dynasty_en": 1,
-   "town": "tshortkov",
-   "town_name": "טשורטקוב",
-   "town_name_en": "",
-   "town_en": 0,
-   "burial_he": "",
-   "burial_en": "",
-   "datesG": "1882 — 11 September 1936"
   }
  ],
  "Elul-25": [
