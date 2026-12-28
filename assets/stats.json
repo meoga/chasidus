@@ -68,7 +68,7 @@
   },
   {
    "label": "Sources",
-   "value": "126"
+   "value": "128"
   }
  ],
  "mostLinkedEdited": [
@@ -378,7 +378,7 @@
  "mostMentionedTowns": [
   {
    "name": "ירושלים",
-   "mentions": "34",
+   "mentions": "35",
    "url": "https://chasidica.entziklopedya.com/town/jerusalem"
   },
   {
@@ -511,14 +511,14 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "126 sources used on the site (85 books, 20 articles, 21 web) · 236 PDFs in sources/",
+ "sources": "128 sources used on the site (87 books, 20 articles, 21 web) · 237 PDFs in sources/",
  "sourcesCount": {
-  "total": 126,
+  "total": 128,
   "byType": {
    "article": 20,
-   "book": 85,
+   "book": 87,
    "web": 21
   },
-  "pdfs": 236
+  "pdfs": 237
  }
 }
