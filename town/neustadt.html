@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 </head>
@@ -28,11 +28,13 @@
 <p class="crumbs"><a href="../" data-i18n="nav_home">ראשי</a> / <a href="../towns" data-i18n="nav_towns">ערים</a> / ניישטאט</p>
 <article class="art">
 <h2>ניישטאט</h2>
-
+<p class="variants">גם: Nowy Korczyn · Neustadt · Nowe Miasto Korczyn · Nayshtut</p>
 <p class="proof-note" data-i18n="proof_note">ערך זה טרם נערך — ייתכנו בו טעויות. אנו כותבים מחדש כל ערך, אחד אחרי השני, על פי מקורות.</p>
-<p></p>
-<p>מיקום העיר טרם אומת.</p>
-<p class="nopin" data-i18n="nopin">לעיר זו אין סיכה במפה — מיקומה המדויק טרם אומת במקורות שבידינו.</p>
+<p>פולין</p>
+<p>ניישטאט (Nowy Korczyn), עיירה בפולין.</p>
+<p><b data-i18n="coords">קואורדינטות:</b> <bdi dir="ltr">50.3, 20.81</bdi></p>
+<div id="map" class="mini" data-lat="50.3" data-lon="20.81" data-name="ניישטאט"></div>
+<p class="map-credit"><a href="https://www.openstreetmap.org/?mlat=50.3&mlon=20.81#map=12/50.3/20.81" data-i18n="osm_open">פתיחה ב־OpenStreetMap</a> · <a href="https://www.google.com/maps/search/?api=1&query=ניישטאט" data-i18n="gmaps_open">פתיחה בגוגל מפות</a> · <span data-i18n="map_credit_short">מפה: © תורמי OpenStreetMap</span></p>
 <h3 id="sec-1" data-i18n="town_rebbes">אדמו״רים בעיר</h3>
 <div class="rlist"><a class="rrow unedited" href="../rebbe/klonimus-kalman-epshtyyn-neustadt"><span><span class="nm">רבי קלונימוס קלמן עפשטיין מניישטאט</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בנו של יוסף ברוך היהודי הטוב מניישסאט</span></span><span class="go">ט׳ בטבת תרס״ג — תק״ח</span></a><a class="rrow unedited" href="../rebbe/chaim-meir-neustadt"><span><span class="nm">רבי חיים מאיר מניישטאט</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בנו של קלונימוס קלמן</span></span><span class="go">תר״ם — תרע״ד</span></a><a class="rrow unedited" href="../rebbe/natan-david-neustadt"><span><span class="nm">רבי נתן דוד מניישטאט</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בנו של חיים מאיר (א - 1209)</span></span><span class="go">— תש״א</span></a><a class="rrow unedited" href="../rebbe/shmuel-alyhn-neustadt"><span><span class="nm">רבי שמואל אליהן מניישטאט</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בנו של נתן דוד</span></span><span class="go">תרנ״ב — תרפ״ח</span></a><a class="rrow unedited" href="../rebbe/david-tzvi-taub-nayshtat"><span><span class="nm">רבי דוד צבי טאוב מניישטאט</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בנו של רבי יתזקאל מקוזמיר · אדמו״ר בניישטאט</span></span><span class="go">תקס״ט — ו׳ בתמוז תרמ״ג</span></a><a class="rrow unedited" href="../rebbe/chaim-yaakov-yechiel-nayshtat"><span><span class="nm">רבי חיים יעקב יחיאל מניישטאט</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">ערך באלפסי, כרך ד׳, עמ׳ 219</span></span><span class="go">— כ״ו שבט תרנו״ד</span></a></div>
 
@@ -48,6 +50,6 @@
 <script src="../assets/suggest.js"></script>
 <script src="../assets/banner.js" data-assets="../assets/"></script>
 <script src="../assets/previews.js" data-assets="../assets/"></script>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="../assets/site.js" data-assets="../assets/"></script>
 </body>
 </html>

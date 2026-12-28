@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 </head>
@@ -28,13 +28,15 @@
 <p class="crumbs"><a href="../" data-i18n="nav_home">ראשי</a> / <a href="../towns" data-i18n="nav_towns">ערים</a> / שקלוב</p>
 <article class="art">
 <h2>שקלוב</h2>
-
+<p class="variants">גם: Shklov · Shklow · שקלובמ</p>
 <p class="proof-note" data-i18n="proof_note">ערך זה טרם נערך — ייתכנו בו טעויות. אנו כותבים מחדש כל ערך, אחד אחרי השני, על פי מקורות.</p>
-<p></p>
-<p>מיקום העיר טרם אומת.</p>
-<p class="nopin" data-i18n="nopin">לעיר זו אין סיכה במפה — מיקומה המדויק טרם אומת במקורות שבידינו.</p>
+<p>בלארוס</p>
+<p>שקלוב (Shklov), עיירה בבלארוס.</p>
+<p><b data-i18n="coords">קואורדינטות:</b> <bdi dir="ltr">54.21, 30.29</bdi></p>
+<div id="map" class="mini" data-lat="54.21" data-lon="30.29" data-name="שקלוב"></div>
+<p class="map-credit"><a href="https://www.openstreetmap.org/?mlat=54.21&mlon=30.29#map=12/54.21/30.29" data-i18n="osm_open">פתיחה ב־OpenStreetMap</a> · <a href="https://www.google.com/maps/search/?api=1&query=שקלוב" data-i18n="gmaps_open">פתיחה בגוגל מפות</a> · <span data-i18n="map_credit_short">מפה: © תורמי OpenStreetMap</span></p>
 <h3 id="sec-1" data-i18n="town_rebbes">אדמו״רים בעיר</h3>
-<div class="rlist"><a class="rrow unedited" href="../rebbe/moshe-mavsyvab-mashaklavb"><span><span class="nm">רבי משה מוסיוב משקלוב</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">אדמו״ר בשקלוב</span></span><span class="go">— תקל״ט</span></a><a class="rrow unedited" href="../rebbe/avraham-sahyynes-shklov"><span><span class="nm">רבי אברהם שיינעס משקלוב</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בן רבי צבי</span></span><span class="go"></span></a><a class="rrow unedited" href="../rebbe/isser-kyses-shklov"><span><span class="nm">רבי איסר קיסעס משקלוב</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">ערך באלפסי, כרך ד׳, עמ׳ 432</span></span><span class="go"></span></a></div>
+<div class="rlist"><a class="rrow unedited" href="../rebbe/moshe-mavsyvab-mashaklavb"><span><span class="nm">רבי משה מוסיוב משקלוב</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">אדמו״ר בשקלוב</span></span><span class="go">— תקל״ט</span></a><a class="rrow unedited" href="../rebbe/yelakb-mashaklavbam"><span><span class="nm">רבי יעלקב משקלובם</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בנו של רבי שלמה פריידס · אדמו״ר בשקלובמ</span></span><span class="go"></span></a><a class="rrow unedited" href="../rebbe/avraham-sahyynes-shklov"><span><span class="nm">רבי אברהם שיינעס משקלוב</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">בן רבי צבי</span></span><span class="go"></span></a><a class="rrow unedited" href="../rebbe/isser-kyses-shklov"><span><span class="nm">רבי איסר קיסעס משקלוב</span> <span class="unedited-tag" data-i18n="js_unedited">טרם נערך</span><br><span class="mt">ערך באלפסי, כרך ד׳, עמ׳ 432</span></span><span class="go"></span></a></div>
 
 </article>
 
@@ -48,6 +50,6 @@
 <script src="../assets/suggest.js"></script>
 <script src="../assets/banner.js" data-assets="../assets/"></script>
 <script src="../assets/previews.js" data-assets="../assets/"></script>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="../assets/site.js" data-assets="../assets/"></script>
 </body>
 </html>
