@@ -435,7 +435,9 @@ if(document.readyState === 'loading'){
     overlay.appendChild(bar); overlay.appendChild(iframe);
     document.body.appendChild(overlay);
     closeBtn.addEventListener('click', function(){ overlay.remove(); });
+    var plainFallback = false;
     printBtn.addEventListener('click', function(){
+      if(plainFallback){ overlay.remove(); window.print(); return; }
       iframe.contentWindow.focus(); iframe.contentWindow.print();
     });
     var doc = iframe.contentDocument;
@@ -495,14 +497,19 @@ if(document.readyState === 'loading'){
       Promise.all([
         cssTexts.then(function(c){ return c.style; }),
         cssTexts.then(function(c){ return c.paged; }),
-        /* Paginate with the real fonts loaded, not fallback metrics. */
-        doc.fonts ? doc.fonts.ready : Promise.resolve()
+        /* Paginate with the real fonts loaded, not fallback metrics;
+           but never hang on a blocked font stylesheet. */
+        doc.fonts ? Promise.race([doc.fonts.ready,
+          new Promise(function(r){ setTimeout(r, 3000); })])
+                  : Promise.resolve()
       ]).then(function(texts){
-        var mk = function(t){
-          return iframe.contentWindow.URL.createObjectURL(
-            new iframe.contentWindow.Blob([t], {type:'text/css'}));
-        };
-        var css = texts[0].replace(/@import[^;]+;/g, '');
+        /* Strip @import whole: the Google Fonts URL in style.css
+           contains semicolons (wght@400;500;...), so /@import[^;]+;/
+           stopped mid-URL and left garbage CSS that crashed
+           Paged.js (booklet silently fell back to plain print,
+           2026-12-27). Fonts load via the iframe <link> instead. */
+        var css = texts[0].replace(
+          /@import\s+(?:url\([^)]*\)|"[^"]*"|'[^']*')\s*;/g, '');
         var pagedCss = texts[1].replace(/size:\s*[^;]+;/,
           'size:' + (opts.booklet ? bookletSpec().page
                                   : PAGE_SIZES[opts.pageSize]) + ';');
@@ -524,7 +531,13 @@ if(document.readyState === 'loading'){
             '.fn-foot[data-footnote-marker]{font-size:calc(8.5pt*var(--pf,1));line-height:1.45}';
         }
         var prev = new iframe.contentWindow.Paged.Previewer();
-        return prev.preview(root.outerHTML, [mk(css), mk(pagedCss)], doc.body);
+        /* Object form: Paged.js uses the CSS text directly.
+           URL form (even blob:) makes it XHR the stylesheet,
+           which a fetch/XHR-blocking filter kills. */
+        var sheets = [{}, {}];
+        sheets[0][base + 'style.css'] = css;
+        sheets[1][base + 'print-paged.css'] = pagedCss;
+        return prev.preview(root.outerHTML, sheets, doc.body);
       }).then(function(flow){
         if(opts.booklet){
           var sheets = imposeBooklet(doc);
@@ -539,13 +552,27 @@ if(document.readyState === 'loading'){
             : flow.pages.length + ' עמודים';
         }
         printBtn.disabled = false;
-      }).catch(function(){
-        status.textContent = en ? 'Preview failed — printing endnotes instead'
-                                : 'התצוגה נכשלה — מדפיס הערות בסוף';
-        overlay.remove(); window.print();
+      }).catch(function(err){
+        /* No silent fallback (2026-12-27): booklet used to drop
+           straight into plain portrait print with no sign why.
+           Keep the overlay, name the failure, let Motti choose. */
+        if(window.console) console.error('Paged preview failed:', err);
+        status.textContent = en
+          ? 'Booklet preview failed: ' + (err && err.message || err)
+          : 'תצוגת החוברת נכשלה: ' + (err && err.message || err);
+        printBtn.disabled = false;
+        printBtn.textContent = en ? 'Print plain instead' : 'הדפסה רגילה במקום';
+        plainFallback = true;
       });
     };
-    script.onerror = function(){ overlay.remove(); window.print(); };
+    script.onerror = function(){
+      status.textContent = en
+        ? 'Booklet preview failed: paged.polyfill.js did not load'
+        : 'תצוגת החוברת נכשלה: paged.polyfill.js לא נטען';
+      printBtn.disabled = false;
+      printBtn.textContent = en ? 'Print plain instead' : 'הדפסה רגילה במקום';
+      plainFallback = true;
+    };
     doc.head.appendChild(script);
   }
   btn.addEventListener('click', function(){
