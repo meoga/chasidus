@@ -146,10 +146,25 @@ function initHome(){
   if(yz){
     var today = new Date();
     var iso = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
-    Promise.all([
-      fetch(assets + 'hebcal.json').then(function(r){ return r.json(); }),
-      fetch(assets + 'yahrtzeit.json').then(function(r){ return r.json(); })
-    ]).then(function(pair){
+    (function(){
+      if(window.__YZ_HEB && window.__YZ_IDX)
+        return Promise.resolve([window.__YZ_HEB, window.__YZ_IDX]);
+      return new Promise(function(res, rej){
+        var sc = document.createElement('script');
+        sc.src = assets + 'yahrtzeit-data.js?v=2';
+        sc.onload = function(){
+          (window.__YZ_HEB && window.__YZ_IDX)
+            ? res([window.__YZ_HEB, window.__YZ_IDX]) : rej(new Error('no data'));
+        };
+        sc.onerror = rej;
+        document.head.appendChild(sc);
+      }).catch(function(){
+        return Promise.all([
+          fetch(assets + 'hebcal.json').then(function(r){ return r.json(); }),
+          fetch(assets + 'yahrtzeit.json').then(function(r){ return r.json(); })
+        ]);
+      });
+    })().then(function(pair){
       var heb = pair[0], idx = pair[1];
       var h = heb[iso];
       if(!h){ yz.innerHTML = '<p>' + T('js_yz_nohebrew') + '</p>'; return; }

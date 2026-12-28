@@ -280,10 +280,10 @@ app.addEventListener('change', function(ev){
   else if(ev.target.id === 'yzr-calsel'){ calMonth = ev.target.value; renderDrawer(heb[selectedIso]); }
 });
 
-Promise.all([
-  fetchJson('hebcal.json'),
-  fetchJson('yahrtzeit.json')
-]).then(function(pair){
+(window.__YZ_HEB && window.__YZ_IDX
+  ? Promise.resolve([window.__YZ_HEB, window.__YZ_IDX])
+  : Promise.all([fetchJson('hebcal.json'), fetchJson('yahrtzeit.json')])
+).then(function(pair){
   heb = pair[0]; idx = pair[1];
   dates = Object.keys(heb).sort().map(function(k){ return {iso:k, date:parseIso(k), h:heb[k]}; });
   var dynMap = {};
