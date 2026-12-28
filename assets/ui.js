@@ -444,11 +444,9 @@ if(document.readyState === 'loading'){
     doc.open();
     doc.write('<!DOCTYPE html><html dir="ltr" lang="' + (en ? 'en' : 'he') +
       '"><head><meta charset="utf-8">' +
-      /* Same fonts as the page itself; without these the preview fell
-         back to default fonts (Motti, 2026-12-17). */
-      '<link rel="preconnect" href="https://fonts.googleapis.com">' +
-      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-      '<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">' +
+      /* No CDN fonts (2026-12-28): Motti's filter blocks external
+         loads; a hanging font stylesheet must never stall booklet
+         pagination. Local fallbacks paginate correctly. */
       '<style>' +
       'body{background:#888;margin:0}.pagedjs_page{background:#fff;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.35)}' +
       (opts.booklet
@@ -477,24 +475,26 @@ if(document.readyState === 'loading'){
          stopped working; his filter blocks fetch() like the
          yahrtzeit/updates JSON, so the preview fell back to plain
          portrait print). print-css-data.js is generated at build
-         from style.css + print-paged.css. Fetch only as fallback. */
+         from style.css + print-paged.css. No fetch anywhere. */
       var cssTexts = new Promise(function(resolve, reject){
         if(window.CHS_PRINT_CSS){ resolve(window.CHS_PRINT_CSS); return; }
         var ds = document.createElement('script');
-        ds.src = base + 'print-css-data.js?v=1';
+        ds.src = base + 'print-css-data.js?v=2';
         ds.onload = function(){
           if(window.CHS_PRINT_CSS) resolve(window.CHS_PRINT_CSS);
           else reject(new Error('print css data missing'));
         };
         ds.onerror = function(){
-          Promise.all([
-            fetch(base + 'style.css').then(function(r){ return r.text(); }),
-            fetch(base + 'print-paged.css').then(function(r){ return r.text(); })
-          ]).then(function(t){ resolve({style:t[0], paged:t[1]}); }, reject);
+          reject(new Error('print-css-data.js did not load'));
         };
         document.head.appendChild(ds);
       });
-      Promise.all([
+      var previewTimeout = new Promise(function(_, reject){
+        setTimeout(function(){
+          reject(new Error('pagination timed out after 45s'));
+        }, 45000);
+      });
+      Promise.race([previewTimeout, Promise.all([
         cssTexts.then(function(c){ return c.style; }),
         cssTexts.then(function(c){ return c.paged; }),
         /* Paginate with the real fonts loaded, not fallback metrics;
@@ -538,7 +538,7 @@ if(document.readyState === 'loading'){
         sheets[0][base + 'style.css'] = css;
         sheets[1][base + 'print-paged.css'] = pagedCss;
         return prev.preview(root.outerHTML, sheets, doc.body);
-      }).then(function(flow){
+      })]).then(function(flow){
         if(opts.booklet){
           var sheets = imposeBooklet(doc);
           status.textContent = en
