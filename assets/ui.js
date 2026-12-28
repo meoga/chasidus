@@ -471,9 +471,30 @@ if(document.readyState === 'loading'){
     var script = doc.createElement('script');
     script.src = base + 'paged.polyfill.js';
     script.onload = function(){
+      /* CSS via script tag, not fetch (Motti, 2026-12-27: booklet
+         stopped working; his filter blocks fetch() like the
+         yahrtzeit/updates JSON, so the preview fell back to plain
+         portrait print). print-css-data.js is generated at build
+         from style.css + print-paged.css. Fetch only as fallback. */
+      var cssTexts = new Promise(function(resolve, reject){
+        if(window.CHS_PRINT_CSS){ resolve(window.CHS_PRINT_CSS); return; }
+        var ds = document.createElement('script');
+        ds.src = base + 'print-css-data.js?v=1';
+        ds.onload = function(){
+          if(window.CHS_PRINT_CSS) resolve(window.CHS_PRINT_CSS);
+          else reject(new Error('print css data missing'));
+        };
+        ds.onerror = function(){
+          Promise.all([
+            fetch(base + 'style.css').then(function(r){ return r.text(); }),
+            fetch(base + 'print-paged.css').then(function(r){ return r.text(); })
+          ]).then(function(t){ resolve({style:t[0], paged:t[1]}); }, reject);
+        };
+        document.head.appendChild(ds);
+      });
       Promise.all([
-        fetch(base + 'style.css').then(function(r){ return r.text(); }),
-        fetch(base + 'print-paged.css').then(function(r){ return r.text(); }),
+        cssTexts.then(function(c){ return c.style; }),
+        cssTexts.then(function(c){ return c.paged; }),
         /* Paginate with the real fonts loaded, not fallback metrics. */
         doc.fonts ? doc.fonts.ready : Promise.resolve()
       ]).then(function(texts){
