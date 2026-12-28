@@ -3,22 +3,22 @@
  "generated": "build.py (automatic at every build)",
  "edited": {
   "he": {
-   "count": 103,
-   "week": 36
+   "count": 104,
+   "week": 37
   },
   "en": {
-   "count": 100,
-   "week": 0
+   "count": 101,
+   "week": 1
   }
  },
- "bannerEdited": 103,
- "bannerWeek": 36,
+ "bannerEdited": 104,
+ "bannerWeek": 37,
  "byType": [
   {
    "label": "Rebbes / figures",
-   "edited": 67,
-   "editedEn": 67,
-   "total": 3258
+   "edited": 68,
+   "editedEn": 68,
+   "total": 3259
   },
   {
    "label": "Dynasties",
@@ -30,7 +30,7 @@
    "label": "Towns",
    "edited": 15,
    "editedEn": 15,
-   "total": 1076
+   "total": 1077
   },
   {
    "label": "Topics",
@@ -48,15 +48,15 @@
  "counts": [
   {
    "label": "Fully edited entries (HE)",
-   "value": "103"
+   "value": "104"
   },
   {
    "label": "Fully edited entries (EN)",
-   "value": "100"
+   "value": "101"
   },
   {
    "label": "Rebbe / figure records",
-   "value": "3,258"
+   "value": "3,259"
   },
   {
    "label": "Dynasties",
@@ -64,7 +64,7 @@
   },
   {
    "label": "Towns",
-   "value": "1,076"
+   "value": "1,077"
   },
   {
    "label": "Sources",
@@ -94,7 +94,7 @@
   },
   {
    "name": "רבי שניאור זלמן מלאדי",
-   "links": 14,
+   "links": 15,
    "url": "https://chasidica.entziklopedya.com/rebbe/shneur-zalman"
   },
   {
@@ -378,7 +378,7 @@
  "mostMentionedTowns": [
   {
    "name": "ירושלים",
-   "mentions": "35",
+   "mentions": "36",
    "url": "https://chasidica.entziklopedya.com/town/jerusalem"
   },
   {
@@ -462,6 +462,11 @@
    "url": "https://chasidica.entziklopedya.com/town/mezritch"
   },
   {
+   "name": "אלכסנדר",
+   "mentions": "8",
+   "url": "https://chasidica.entziklopedya.com/town/alexander"
+  },
+  {
    "name": "צאנז",
    "mentions": "8",
    "url": "https://chasidica.entziklopedya.com/town/sanz"
@@ -470,11 +475,6 @@
    "name": "ריישא",
    "mentions": "8",
    "url": "https://chasidica.entziklopedya.com/town/rzeszow"
-  },
-  {
-   "name": "אלכסנדר",
-   "mentions": "7",
-   "url": "https://chasidica.entziklopedya.com/town/alexander"
   },
   {
    "name": "טשורטקוב",
@@ -497,7 +497,7 @@
    "url": "https://chasidica.entziklopedya.com/town/lancut"
   }
  ],
- "linkNote": "Automatic from the built site: how many of the 103 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 103 edited, 36 this week; EN 100 edited, 0 this week.",
+ "linkNote": "Automatic from the built site: how many of the 104 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 104 edited, 37 this week; EN 101 edited, 1 this week.",
  "missingNote": "Counts are distinct pages, not occurrences. Unedited persons/towns: links on the edited Hebrew pages, recomputed at every build. Missing persons/towns: Dec 15 2026 audit queues (fresh audit owed; counts are a floor), with pages created since dropping out automatically.",
  "queues": [
   {
