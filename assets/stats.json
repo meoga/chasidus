@@ -407,14 +407,14 @@
    "url": "https://chasidica.entziklopedya.com/town/krakow"
   },
   {
+   "name": "רוז׳ין",
+   "mentions": "13",
+   "url": "https://chasidica.entziklopedya.com/town/ruzhin"
+  },
+  {
    "name": "תל אביב",
    "mentions": "13",
    "url": "https://chasidica.entziklopedya.com/town/tel-aviv"
-  },
-  {
-   "name": "רוז׳ין",
-   "mentions": "12",
-   "url": "https://chasidica.entziklopedya.com/town/ruzhin"
   },
   {
    "name": "בני ברק",
@@ -427,6 +427,11 @@
    "url": "https://chasidica.entziklopedya.com/town/tiberias"
   },
   {
+   "name": "סדיגורא",
+   "mentions": "11",
+   "url": "https://chasidica.entziklopedya.com/town/sadigura"
+  },
+  {
    "name": "סטולין",
    "mentions": "11",
    "url": "https://chasidica.entziklopedya.com/town/stolin"
@@ -435,11 +440,6 @@
    "name": "פינסק",
    "mentions": "11",
    "url": "https://chasidica.entziklopedya.com/town/pinsk"
-  },
-  {
-   "name": "סדיגורא",
-   "mentions": "10",
-   "url": "https://chasidica.entziklopedya.com/town/sadigura"
   },
   {
    "name": "צפת",
@@ -477,6 +477,11 @@
    "url": "https://chasidica.entziklopedya.com/town/alexander"
   },
   {
+   "name": "טשורטקוב",
+   "mentions": "7",
+   "url": "https://chasidica.entziklopedya.com/town/tshortkov"
+  },
+  {
    "name": "פרנקפורט",
    "mentions": "7",
    "url": "https://chasidica.entziklopedya.com/town/frankfurt"
@@ -485,11 +490,6 @@
    "name": "ריביטיטש",
    "mentions": "7",
    "url": "https://chasidica.entziklopedya.com/town/ribititsch"
-  },
-  {
-   "name": "טשורטקוב",
-   "mentions": "6",
-   "url": "https://chasidica.entziklopedya.com/town/tshortkov"
   },
   {
    "name": "לאנצוט",
