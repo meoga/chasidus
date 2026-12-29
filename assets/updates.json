@@ -6,6 +6,21 @@
  "items": [
   {
    "date": "2026-12-28",
+   "date_he": "י״ח בטבת תשפ״ז · 28 בדצמבר 2026",
+   "month_he": "דצמבר 2026",
+   "month_en": "December 2026",
+   "kind": "rebbe",
+   "title_he": "רבי ישראל הופשטיין, המגיד מקוז׳ניץ",
+   "title_en": "Rabbi Yisrael Hopstein, the Maggid of Kozhnitz",
+   "url": "rebbe/yisrael-kozhnitz",
+   "section_he": "גל קוז׳ניץ",
+   "section_en": "Kozhnitz wave",
+   "summary_he": "המגיד מקוז׳ניץ, שושלת קוז׳ניץ והעיר קוז׳ניץ נכתבו מחדש בעברית ובאנגלית, וכן רבי משה אליקים בריעה, השרף ממוגלניצא ורבי אלעזר מקוז׳ניץ.",
+   "summary_en": "The Maggid of Kozhnitz, the Kozhnitz dynasty and the town of Kozhnitz rewritten in Hebrew and English, with Rabbi Moshe Elikim Beria, the Seraf of Mogielnica and Rabbi Elazar of Kozhnitz.",
+   "verified": true
+  },
+  {
+   "date": "2026-12-28",
    "date_he": "י״ט בטבת תשפ״ז · 28 בדצמבר 2026",
    "month_he": "דצמבר 2026",
    "month_en": "December 2026",

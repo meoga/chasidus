@@ -3,33 +3,33 @@
  "generated": "build.py (automatic at every build)",
  "edited": {
   "he": {
-   "count": 155,
-   "week": 88
+   "count": 161,
+   "week": 94
   },
   "en": {
-   "count": 152,
+   "count": 158,
    "week": 1
   }
  },
- "bannerEdited": 155,
- "bannerWeek": 88,
+ "bannerEdited": 161,
+ "bannerWeek": 94,
  "byType": [
   {
    "label": "Rebbes / figures",
-   "edited": 109,
-   "editedEn": 109,
+   "edited": 113,
+   "editedEn": 113,
    "total": 3261
   },
   {
    "label": "Dynasties",
-   "edited": 17,
-   "editedEn": 15,
+   "edited": 18,
+   "editedEn": 16,
    "total": 134
   },
   {
    "label": "Towns",
-   "edited": 24,
-   "editedEn": 24,
+   "edited": 25,
+   "editedEn": 25,
    "total": 1077
   },
   {
@@ -48,11 +48,11 @@
  "counts": [
   {
    "label": "Fully edited entries (HE)",
-   "value": "155"
+   "value": "161"
   },
   {
    "label": "Fully edited entries (EN)",
-   "value": "152"
+   "value": "158"
   },
   {
    "label": "Rebbe / figure records",
@@ -68,19 +68,24 @@
   },
   {
    "label": "Sources",
-   "value": "134"
+   "value": "142"
   }
  ],
  "mostLinkedEdited": [
   {
    "name": "רבי ישראל פרידמן מרוז׳ין",
-   "links": 43,
+   "links": 44,
    "url": "https://chasidica.entziklopedya.com/rebbe/yisrael-friedman-ruzhin"
   },
   {
    "name": "המגיד ממזריטש",
-   "links": 26,
+   "links": 31,
    "url": "https://chasidica.entziklopedya.com/rebbe/maggid"
+  },
+  {
+   "name": "רבי ישראל בעל שם טוב (הבעש״ט)",
+   "links": 22,
+   "url": "https://chasidica.entziklopedya.com/rebbe/besht"
   },
   {
    "name": "רבי אברהם יעקב פרידמן מסדיגורא",
@@ -88,28 +93,28 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/avraham-yaakov-friedman-sadigura"
   },
   {
-   "name": "רבי ישראל בעל שם טוב (הבעש״ט)",
-   "links": 21,
-   "url": "https://chasidica.entziklopedya.com/rebbe/besht"
-  },
-  {
    "name": "החוזה מלובלין",
-   "links": 16,
+   "links": 18,
    "url": "https://chasidica.entziklopedya.com/rebbe/chozeh-lublin"
   },
   {
+   "name": "רבי ישראל הופשטיין, המגיד מקוז׳ניץ",
+   "links": 17,
+   "url": "https://chasidica.entziklopedya.com/rebbe/yisrael-kozhnitz"
+  },
+  {
    "name": "רבי שניאור זלמן מלאדי",
-   "links": 15,
+   "links": 16,
    "url": "https://chasidica.entziklopedya.com/rebbe/shneur-zalman"
   },
   {
    "name": "רבי אהרן מקרלין",
-   "links": 14,
+   "links": 15,
    "url": "https://chasidica.entziklopedya.com/rebbe/aharon-karlin-2"
   },
   {
    "name": "רבי אלימלך מליז׳נסק",
-   "links": 12,
+   "links": 15,
    "url": "https://chasidica.entziklopedya.com/rebbe/elimelech"
   },
   {
@@ -126,23 +131,13 @@
    "name": "רבי ישראל פרידמן מטשורטקוב",
    "links": 11,
    "url": "https://chasidica.entziklopedya.com/rebbe/yisrael-friedman-tshortkov"
-  },
-  {
-   "name": "רבי ישראל פרידמן מהוסיאטין",
-   "links": 10,
-   "url": "https://chasidica.entziklopedya.com/rebbe/yisrael-friedman-husiatyn"
   }
  ],
  "mostLinkedUnedited": [
   {
    "name": "רבי חיים הלברשטאם מצאנז",
-   "links": 12,
+   "links": 13,
    "url": "https://chasidica.entziklopedya.com/rebbe/chaim-sanz"
-  },
-  {
-   "name": "רבי ישראל המגיד מקוז׳ניץ",
-   "links": 12,
-   "url": "https://chasidica.entziklopedya.com/rebbe/yisrael-kozhnitz"
   },
   {
    "name": "רבי אברהם יהושע העשיל מאפטא",
@@ -155,6 +150,16 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/avry-hshrp-strelisk"
   },
   {
+   "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
+   "links": 10,
+   "url": "https://chasidica.entziklopedya.com/rebbe/naftali-tzvi-ropshitz"
+  },
+  {
+   "name": "רבי לוי יצחק מברדיטשוב",
+   "links": 9,
+   "url": "https://chasidica.entziklopedya.com/rebbe/levi-yitzchak"
+  },
+  {
    "name": "רבי מנחם מענדל מוויטבסק",
    "links": 9,
    "url": "https://chasidica.entziklopedya.com/rebbe/menachem-mendel-vitebsk"
@@ -165,9 +170,9 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/nachum-chernobyl"
   },
   {
-   "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
-   "links": 9,
-   "url": "https://chasidica.entziklopedya.com/rebbe/naftali-tzvi-ropshitz"
+   "name": "היהודי הקדוש מפשיסחא",
+   "links": 8,
+   "url": "https://chasidica.entziklopedya.com/rebbe/yehudi-peshischa"
   },
   {
    "name": "רבי ברוך ממז׳יבוז׳",
@@ -180,31 +185,21 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/yechiel-michel-zlotchov"
   },
   {
-   "name": "רבי לוי יצחק מברדיטשוב",
+   "name": "רבי יצחק מאיר אלטר מגור",
    "links": 8,
-   "url": "https://chasidica.entziklopedya.com/rebbe/levi-yitzchak"
+   "url": "https://chasidica.entziklopedya.com/rebbe/yitzchak-meir-ger"
   },
   {
-   "name": "היהודי הקדוש מפשיסחא",
-   "links": 6,
-   "url": "https://chasidica.entziklopedya.com/rebbe/yehudi-peshischa"
-  },
-  {
-   "name": "רבי אברהם המלאך",
-   "links": 6,
-   "url": "https://chasidica.entziklopedya.com/rebbe/avraham-hamalach"
+   "name": "רבי שמחה בונים מפשיסחא",
+   "links": 7,
+   "url": "https://chasidica.entziklopedya.com/rebbe/simcha-bunim-peshischa"
   }
  ],
  "mostMentionedPersons": [
   {
    "name": "רבי חיים הלברשטאם מצאנז",
-   "mentions": "12",
+   "mentions": "13",
    "url": "https://chasidica.entziklopedya.com/rebbe/chaim-sanz"
-  },
-  {
-   "name": "רבי ישראל המגיד מקוז׳ניץ",
-   "mentions": "12",
-   "url": "https://chasidica.entziklopedya.com/rebbe/yisrael-kozhnitz"
   },
   {
    "name": "רבי אברהם יהושע העשיל מאפטא",
@@ -217,6 +212,16 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/avry-hshrp-strelisk"
   },
   {
+   "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
+   "mentions": "10",
+   "url": "https://chasidica.entziklopedya.com/rebbe/naftali-tzvi-ropshitz"
+  },
+  {
+   "name": "רבי לוי יצחק מברדיטשוב",
+   "mentions": "9",
+   "url": "https://chasidica.entziklopedya.com/rebbe/levi-yitzchak"
+  },
+  {
    "name": "רבי מנחם מענדל מוויטבסק",
    "mentions": "9",
    "url": "https://chasidica.entziklopedya.com/rebbe/menachem-mendel-vitebsk"
@@ -227,9 +232,9 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/nachum-chernobyl"
   },
   {
-   "name": "רבי נפתלי צבי הורוויץ מרופשיץ",
-   "mentions": "9",
-   "url": "https://chasidica.entziklopedya.com/rebbe/naftali-tzvi-ropshitz"
+   "name": "היהודי הקדוש מפשיסחא",
+   "mentions": "8",
+   "url": "https://chasidica.entziklopedya.com/rebbe/yehudi-peshischa"
   },
   {
    "name": "רבי ברוך ממז׳יבוז׳",
@@ -242,14 +247,14 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/yechiel-michel-zlotchov"
   },
   {
-   "name": "רבי לוי יצחק מברדיטשוב",
+   "name": "רבי יצחק מאיר אלטר מגור",
    "mentions": "8",
-   "url": "https://chasidica.entziklopedya.com/rebbe/levi-yitzchak"
+   "url": "https://chasidica.entziklopedya.com/rebbe/yitzchak-meir-ger"
   },
   {
-   "name": "היהודי הקדוש מפשיסחא",
-   "mentions": "6",
-   "url": "https://chasidica.entziklopedya.com/rebbe/yehudi-peshischa"
+   "name": "רבי שמחה בונים מפשיסחא",
+   "mentions": "7",
+   "url": "https://chasidica.entziklopedya.com/rebbe/simcha-bunim-peshischa"
   },
   {
    "name": "רבי אברהם המלאך",
@@ -277,6 +282,16 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/nachman-breslov"
   },
   {
+   "name": "רבי אלימלך שפירא מגרודזיסק",
+   "mentions": "5",
+   "url": "https://chasidica.entziklopedya.com/rebbe/elimelech-shapira-grodzisk"
+  },
+  {
+   "name": "רבי דוד מלעלוב",
+   "mentions": "5",
+   "url": "https://chasidica.entziklopedya.com/rebbe/david-lelov"
+  },
+  {
    "name": "רבי דוד שפירא מדינוב",
    "mentions": "5",
    "url": "https://chasidica.entziklopedya.com/rebbe/david-dinov"
@@ -297,9 +312,9 @@
    "url": "https://chasidica.entziklopedya.com/rebbe/yaakov-aryeh-radzimin"
   },
   {
-   "name": "רבי יצחק מאיר אלטר מגור",
+   "name": "רבי משה טייטלבוים מאיהל",
    "mentions": "5",
-   "url": "https://chasidica.entziklopedya.com/rebbe/yitzchak-meir-ger"
+   "url": "https://chasidica.entziklopedya.com/rebbe/moshe-teitelbaum-ujhely"
   },
   {
    "name": "רבי משה ליב מסאסוב",
@@ -310,20 +325,6 @@
    "name": "רבי שלום שכנא מפרוהוביטש",
    "mentions": "5",
    "url": "https://chasidica.entziklopedya.com/rebbe/shalom-shachna-prohovitch"
-  },
-  {
-   "name": "רבי שמואל שמלכה מניקלשבורג",
-   "mentions": "5",
-   "url": "https://chasidica.entziklopedya.com/rebbe/shmuel-sahmalkah-nikolsburg"
-  },
-  {
-   "name": "רבי שמחה בונים מפשיסחא",
-   "mentions": "5",
-   "url": "https://chasidica.entziklopedya.com/rebbe/simcha-bunim-peshischa"
-  },
-  {
-   "name": "הגאון מווילנא",
-   "mentions": "4"
   }
  ],
  "mostMentionedMissingPersons": [
@@ -379,18 +380,23 @@
  "mostMentionedTowns": [
   {
    "name": "ירושלים",
-   "mentions": "51",
+   "mentions": "53",
    "url": "https://chasidica.entziklopedya.com/town/jerusalem"
   },
   {
    "name": "תל אביב",
-   "mentions": "30",
+   "mentions": "31",
    "url": "https://chasidica.entziklopedya.com/town/tel-aviv"
   },
   {
    "name": "וורשה",
-   "mentions": "28",
+   "mentions": "30",
    "url": "https://chasidica.entziklopedya.com/town/warsaw"
+  },
+  {
+   "name": "לבוב",
+   "mentions": "25",
+   "url": "https://chasidica.entziklopedya.com/town/lviv"
   },
   {
    "name": "ניו יורק",
@@ -398,19 +404,14 @@
    "url": "https://chasidica.entziklopedya.com/town/new-york"
   },
   {
-   "name": "לבוב",
-   "mentions": "24",
-   "url": "https://chasidica.entziklopedya.com/town/lviv"
+   "name": "לובלין",
+   "mentions": "20",
+   "url": "https://chasidica.entziklopedya.com/town/lublin"
   },
   {
    "name": "בני ברק",
    "mentions": "18",
    "url": "https://chasidica.entziklopedya.com/town/bnei-brak"
-  },
-  {
-   "name": "לובלין",
-   "mentions": "18",
-   "url": "https://chasidica.entziklopedya.com/town/lublin"
   },
   {
    "name": "טבריה",
@@ -419,7 +420,7 @@
   },
   {
    "name": "טשרנוביץ",
-   "mentions": "16",
+   "mentions": "17",
    "url": "https://chasidica.entziklopedya.com/town/chernovitz"
   },
   {
@@ -448,6 +449,11 @@
    "url": "https://chasidica.entziklopedya.com/town/pinsk"
   },
   {
+   "name": "מזריטש",
+   "mentions": "10",
+   "url": "https://chasidica.entziklopedya.com/town/mezritch"
+  },
+  {
    "name": "בראד",
    "mentions": "9",
    "url": "https://chasidica.entziklopedya.com/town/brody"
@@ -456,11 +462,6 @@
    "name": "לייפציג",
    "mentions": "9",
    "url": "https://chasidica.entziklopedya.com/town/leipzig"
-  },
-  {
-   "name": "מזריטש",
-   "mentions": "9",
-   "url": "https://chasidica.entziklopedya.com/town/mezritch"
   },
   {
    "name": "צאנז",
@@ -478,6 +479,11 @@
    "url": "https://chasidica.entziklopedya.com/town/rzeszow"
   },
   {
+   "name": "ליז׳נסק",
+   "mentions": "7",
+   "url": "https://chasidica.entziklopedya.com/town/lizhensk"
+  },
+  {
    "name": "פרנקפורט",
    "mentions": "7",
    "url": "https://chasidica.entziklopedya.com/town/frankfurt"
@@ -491,14 +497,9 @@
    "name": "ריביטיטש",
    "mentions": "7",
    "url": "https://chasidica.entziklopedya.com/town/ribititsch"
-  },
-  {
-   "name": "לאנצוט",
-   "mentions": "6",
-   "url": "https://chasidica.entziklopedya.com/town/lancut"
   }
  ],
- "linkNote": "Automatic from the built site: how many of the 155 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 155 edited, 88 this week; EN 152 edited, 1 this week.",
+ "linkNote": "Automatic from the built site: how many of the 161 edited Hebrew pages link to each page (distinct pages, never occurrences; self-links excluded). Banner split by language: HE 161 edited, 94 this week; EN 158 edited, 1 this week.",
  "missingNote": "Counts are distinct pages, not occurrences. Unedited persons/towns: links on the edited Hebrew pages, recomputed at every build. Missing persons/towns: Dec 15 2026 audit queues (fresh audit owed; counts are a floor), with pages created since dropping out automatically.",
  "queues": [
   {
@@ -512,12 +513,12 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "134 sources used on the site (92 books, 21 articles, 21 web) · 281 PDFs in sources/",
+ "sources": "142 sources used on the site (98 books, 23 articles, 21 web) · 281 PDFs in sources/",
  "sourcesCount": {
-  "total": 134,
+  "total": 142,
   "byType": {
-   "article": 21,
-   "book": 92,
+   "article": 23,
+   "book": 98,
    "web": 21
   },
   "pdfs": 281
