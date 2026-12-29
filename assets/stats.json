@@ -68,7 +68,7 @@
   },
   {
    "label": "Sources",
-   "value": "128"
+   "value": "134"
   }
  ],
  "mostLinkedEdited": [
@@ -79,7 +79,7 @@
   },
   {
    "name": "המגיד ממזריטש",
-   "links": 25,
+   "links": 26,
    "url": "https://chasidica.entziklopedya.com/rebbe/maggid"
   },
   {
@@ -512,14 +512,14 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "128 sources used on the site (87 books, 20 articles, 21 web) · 264 PDFs in sources/",
+ "sources": "134 sources used on the site (92 books, 21 articles, 21 web) · 281 PDFs in sources/",
  "sourcesCount": {
-  "total": 128,
+  "total": 134,
   "byType": {
-   "article": 20,
-   "book": 87,
+   "article": 21,
+   "book": 92,
    "web": 21
   },
-  "pdfs": 264
+  "pdfs": 281
  }
 }
