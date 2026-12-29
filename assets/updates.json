@@ -6,6 +6,21 @@
  "items": [
   {
    "date": "2026-12-28",
+   "date_he": "י״ט בטבת תשפ״ז · 28 בדצמבר 2026",
+   "month_he": "דצמבר 2026",
+   "month_en": "December 2026",
+   "kind": "rebbe",
+   "title_he": "רבי חיים הלברשטאם מצאנז",
+   "title_en": "Rabbi Chaim Halberstam of Sanz",
+   "url": "rebbe/chaim-sanz",
+   "section_he": "גל צאנז–שינאווא",
+   "section_en": "Tzanz–Shinova wave",
+   "summary_he": "רבי חיים מצאנז, רבי יחזקאל שרגא משינאווא, בניו רבי דוד מקשאנוב, רבי אהרן מצאנז ורבי ברוך מגורליץ, שושלת סאנז והעיר צאנז נכתבו מחדש בעברית ובאנגלית, עם מחלוקת סאנז–סדיגורה משני הצדדים.",
+   "summary_en": "Rabbi Chaim of Sanz, Rabbi Yechezkel Shraga of Shinova, his sons Rabbi David of Kshanow, Rabbi Aharon of Sanz and Rabbi Baruch of Gorlitz, the Sanz dynasty and the town of Sanz rewritten in Hebrew and English, with the Sanz–Sadigura controversy from both sides.",
+   "verified": true
+  },
+  {
+   "date": "2026-12-28",
    "date_he": "י״ח בטבת תשפ״ז · 28 בדצמבר 2026",
    "month_he": "דצמבר 2026",
    "month_en": "December 2026",
