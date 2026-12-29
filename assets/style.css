@@ -1328,3 +1328,61 @@ html[data-theme="dark"] .yzr-daycell.active{color:#10160f}
   .yzr-mrow{grid-template-columns:72px 1fr 38px;gap:8px}
 }
 @media print{.yzr-toolbar,.yzr-daynav,.yzr-weekstrip,.yzr-drawer,.yzr-cardfoot{display:none}.yzr-card{break-inside:avoid}}
+/* === Keep sticky header on a single clean row at desktop widths (>= 1080px) === */
+@media (min-width: 1080px) {
+  .topbar {
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 9px 18px;
+  }
+  .topbar .brand {
+    flex: none;
+    white-space: nowrap;
+    font-size: 1.1rem;
+  }
+  .topbar .nav {
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-width: 0;
+  }
+  .topbar .nav a {
+    padding: 6px 9px;
+    font-size: .87rem;
+    white-space: nowrap;
+    min-height: 2.2rem;
+  }
+  .topbar .top-actions {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-inline-start: auto;
+  }
+  .topbar .top-actions .searchbar {
+    flex: 0 1 170px;
+    max-width: 190px;
+    min-width: 120px;
+  }
+  .topbar .top-actions .searchbar input {
+    padding: 6px 10px;
+    font-size: .84rem;
+    min-height: 2.2rem;
+  }
+  .topbar .top-actions .searchbar button {
+    padding: 0 11px;
+    font-size: .83rem;
+    min-height: 2.2rem;
+  }
+  .topbar .lang-toggle,
+  .topbar .theme-toggle,
+  .topbar .print-btn {
+    padding: 0 10px;
+    font-size: .82rem;
+    white-space: nowrap;
+    min-height: 2.2rem;
+  }
+}
+
+/* Smooth transition for de-collided map labels */
+.leaflet-tooltip.town-label.label-collided {
+  display: none !important;
+}
