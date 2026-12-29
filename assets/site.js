@@ -24,12 +24,47 @@ function initMap(){
         m.bindTooltip(label, {permanent: true, direction: 'top', offset: [0, -7],
           className: 'town-label t' + tier});
       });
+      function decollideLabels(){
+        var container = map.getContainer();
+        var z = map.getZoom();
+        var minTier = z >= 9 ? 0 : (z >= 7 ? 1 : 2);
+        var tips = Array.prototype.slice.call(container.querySelectorAll('.leaflet-tooltip.town-label'));
+        // Reset previous collision hiding first
+        tips.forEach(function(el){ el.classList.remove('label-collided'); });
+        // Sort higher tier first so major centers win conflicts
+        tips.sort(function(a, b){
+          var ta = (a.className.match(/\bt(\d)/) || [0,0])[1] * 1;
+          var tb = (b.className.match(/\bt(\d)/) || [0,0])[1] * 1;
+          return tb - ta;
+        });
+        var placed = [];
+        var padX = z <= 6 ? 8 : 4;
+        var padY = z <= 6 ? 4 : 2;
+        tips.forEach(function(el){
+          var tier = (el.className.match(/\bt(\d)/) || [0,0])[1] * 1;
+          if (tier < minTier) return;
+          var r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) return;
+          var hit = false;
+          for (var i = 0; i < placed.length; i++){
+            var p = placed[i];
+            if (!(r.right + padX < p.left || r.left - padX > p.right ||
+                  r.bottom + padY < p.top || r.top - padY > p.bottom)) {
+              hit = true;
+              break;
+            }
+          }
+          if (hit) el.classList.add('label-collided');
+          else placed.push(r);
+        });
+      }
       function setLabels(){
         var z = map.getZoom(), c = map.getContainer().classList;
         c.remove('labels-0', 'labels-1', 'labels-2');
         c.add(z >= 9 ? 'labels-0' : (z >= 7 ? 'labels-1' : 'labels-2'));
+        requestAnimationFrame(decollideLabels);
       }
-      map.on('zoomend', setLabels);
+      map.on('zoomend moveend', setLabels);
       setLabels();
     });
     var isEnEra = (document.documentElement.lang === 'en') || (typeof window.chsLang === 'function' && window.chsLang() === 'en');
