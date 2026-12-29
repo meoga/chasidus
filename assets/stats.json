@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "generated": "build.py (automatic at every build)",
  "edited": {
   "he": {
@@ -68,7 +68,7 @@
   },
   {
    "label": "Sources",
-   "value": "151"
+   "value": "152"
   }
  ],
  "mostLinkedEdited": [
@@ -430,7 +430,7 @@
   },
   {
    "name": "קרקוב",
-   "mentions": "16",
+   "mentions": "17",
    "url": "https://chasidica.entziklopedya.com/town/krakow"
   },
   {
@@ -513,14 +513,14 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "151 sources used on the site (107 books, 23 articles, 21 web) · 281 PDFs in sources/",
+ "sources": "152 sources used on the site (108 books, 23 articles, 21 web) · 294 PDFs in sources/",
  "sourcesCount": {
-  "total": 151,
+  "total": 152,
   "byType": {
    "article": 23,
-   "book": 107,
+   "book": 108,
    "web": 21
   },
-  "pdfs": 281
+  "pdfs": 294
  }
 }
