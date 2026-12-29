@@ -513,7 +513,7 @@
    "note": "Dec 15 audit section A remaining (created towns drop out automatically; fresh audit owed)"
   }
  ],
- "sources": "152 sources used on the site (108 books, 23 articles, 21 web) · 294 PDFs in sources/",
+ "sources": "152 sources used on the site (108 books, 23 articles, 21 web) · 297 PDFs in sources/",
  "sourcesCount": {
   "total": 152,
   "byType": {
@@ -521,6 +521,6 @@
    "book": 108,
    "web": 21
   },
-  "pdfs": 294
+  "pdfs": 297
  }
 }
