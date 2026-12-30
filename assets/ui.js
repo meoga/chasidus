@@ -726,3 +726,234 @@ if(document.readyState === 'loading'){
     layout.classList.add('has-rebbe-infobox');
   }
 })();
+/* === Dynasty pages: hero stats bar, always-open TOC & tabbed explorer === */
+(function(){
+  if (!/\/dynasty\/[^/]+\.html$/i.test(location.pathname) && !/\/dynasty\/[^/]+$/i.test(location.pathname)) return;
+  var art = document.querySelector('article.art');
+  if (!art || document.querySelector('.dyn-layout')) return;
+  var isEn = document.documentElement.getAttribute('lang') === 'en';
+
+  // Grab title + variants
+  var titleEl = art.querySelector(':scope > h2, :scope > h1');
+  if (!titleEl) return;
+  var variantsEl = art.querySelector(':scope > p.variants');
+
+  // Extract optional Founder line ("מייסד: ..." or "Founder: ...")
+  var founderText = '';
+  Array.prototype.slice.call(art.querySelectorAll(':scope > p')).forEach(function(p){
+    var t = (p.textContent || '').trim();
+    if (/^(מייסד:|Founder:)/.test(t) && !founderText) {
+      founderText = t.replace(/^(מייסד:|Founder:)/, '').trim();
+      p.remove();
+    }
+  });
+
+  // Identify heavy data sections directly inside article.art
+  function findSectionByClass(cls) {
+    var el = art.querySelector(':scope > .' + cls);
+    if (!el) return null;
+    var nodes = [el];
+    var prev = el.previousElementSibling;
+    if (prev && prev.tagName === 'H3') nodes.unshift(prev);
+    return nodes;
+  }
+
+  var rlistCount = art.querySelectorAll(':scope > .rlist > *').length;
+  var treeCount = art.querySelectorAll(':scope > .tree-scroll .tnode').length;
+  var tlCount = art.querySelectorAll(':scope > .dytl > li').length;
+  var offCount = art.querySelectorAll(':scope > .linkchips > a').length;
+
+  // Build hero card
+  var hero = document.createElement('header');
+  hero.className = 'dyn-hero';
+  var eye = document.createElement('span');
+  eye.className = 'dyn-eyebrow';
+  eye.textContent = isEn ? 'Hasidic Dynasty' : 'שושלת חסידית';
+  hero.appendChild(eye);
+
+  var h1 = document.createElement('h1');
+  h1.textContent = titleEl.textContent;
+  hero.appendChild(h1);
+  titleEl.remove();
+
+  if (variantsEl) hero.appendChild(variantsEl);
+
+  var stats = [];
+  if (founderText) stats.push({ label: isEn ? 'Founder:' : 'מייסד:', val: founderText, valFirst: false });
+  if (rlistCount) stats.push({ label: isEn ? 'Rebbes' : 'אדמו״רים בשושלת', val: String(rlistCount), valFirst: true });
+  if (treeCount) stats.push({ label: isEn ? 'Connections in tree' : 'קשרים בעץ', val: String(treeCount), valFirst: true });
+  if (tlCount) stats.push({ label: isEn ? 'Timeline events' : 'אירועים בציר הזמן', val: String(tlCount), valFirst: true });
+  if (offCount) stats.push({ label: isEn ? 'Branches' : 'ענפים', val: String(offCount), valFirst: true });
+
+  if (stats.length) {
+    var bar = document.createElement('div');
+    bar.className = 'dyn-stats-bar';
+    stats.forEach(function(s){
+      var pill = document.createElement('div');
+      pill.className = 'dyn-stat-pill';
+      if (s.valFirst) {
+        pill.innerHTML = '<strong>' + s.val + '</strong> <span>' + s.label + '</span>';
+      } else {
+        pill.innerHTML = '<span>' + s.label + '</span> <strong></strong>';
+        pill.querySelector('strong').textContent = s.val;
+      }
+      bar.appendChild(pill);
+    });
+    hero.appendChild(bar);
+  }
+
+  // Group heavy sections into tabs if 2+ exist
+  var sections = [
+    { key: 'rebbes', cls: 'rlist', label: isEn ? 'Rebbes' : 'אדמו״רים', tocLabel: isEn ? 'Rebbes' : 'אדמו״רי השושלת', count: rlistCount },
+    { key: 'tree', cls: 'tree-scroll', label: isEn ? 'Family Tree' : 'עץ השושלת', tocLabel: isEn ? 'Family Tree' : 'עץ השושלת', count: treeCount },
+    { key: 'timeline', cls: 'dytl', label: isEn ? 'Timeline' : 'ציר זמן', tocLabel: isEn ? 'Timeline' : 'ציר זמן', count: tlCount },
+    { key: 'offshoots', cls: 'linkchips', label: isEn ? 'Branches' : 'ענפים', tocLabel: isEn ? 'Branches' : 'ענפים', count: offCount }
+  ];
+  var activeSecs = sections.map(function(s){
+    s.nodes = findSectionByClass(s.cls);
+    return s;
+  }).filter(function(s){ return s.nodes && s.nodes.length; });
+
+  var tabHandlers = null;
+  if (activeSecs.length >= 2) {
+    var wrap = document.createElement('section');
+    wrap.className = 'dyn-tabs-wrap';
+    wrap.id = 'dyn-explorer';
+    var tablist = document.createElement('div');
+    tablist.className = 'dyn-tablist';
+    tablist.setAttribute('role', 'tablist');
+    tablist.setAttribute('aria-label', isEn ? 'Dynasty sections' : 'מדורי השושלת');
+    wrap.appendChild(tablist);
+
+    var panels = [];
+    var buttons = [];
+
+    function activate(targetId) {
+      buttons.forEach(function(b){
+        var on = b.getAttribute('data-panel') === targetId;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function(p){
+        if (targetId === '__all__' || p.id === targetId) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', 'hidden');
+      });
+      var dynLay = document.querySelector('.dyn-layout');
+      if (dynLay) {
+        dynLay.classList.toggle('tree-wide', targetId === 'dyn-panel-tree' || targetId === '__all__');
+      }
+    }
+
+    activeSecs.forEach(function(s, i){
+      var pid = 'dyn-panel-' + s.key;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dyn-tab' + (i === 0 ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('data-panel', pid);
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.innerHTML = s.label + ' <span class="cnt">' + s.count + '</span>';
+      btn.addEventListener('click', function(){ activate(pid); });
+      tablist.appendChild(btn);
+      buttons.push(btn);
+
+      var panel = document.createElement('div');
+      panel.className = 'dyn-panel';
+      panel.id = pid;
+      panel.setAttribute('role', 'tabpanel');
+      if (i !== 0) panel.setAttribute('hidden', 'hidden');
+      s.nodes.forEach(function(n){ panel.appendChild(n); });
+      if (s.key === 'tree') {
+        var tbar = document.createElement('div');
+        tbar.className = 'dyn-tree-bar';
+        var th = panel.querySelector('h3');
+        if (th) tbar.appendChild(th);
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'dyn-fs-btn';
+        var EXPAND_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+        var CLOSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        function syncFs(on) {
+          panel.classList.toggle('is-fullscreen', on);
+          document.body.classList.toggle('dyn-tree-fs-open', on);
+          fsBtn.innerHTML = on
+            ? (CLOSE_SVG + (isEn ? 'Exit fullscreen' : 'סגור מסך מלא'))
+            : (EXPAND_SVG + (isEn ? 'Fullscreen' : 'מסך מלא'));
+        }
+        syncFs(false);
+        fsBtn.addEventListener('click', function(){
+          syncFs(!panel.classList.contains('is-fullscreen'));
+        });
+        document.addEventListener('keydown', function(ev){
+          if (ev.key === 'Escape' && panel.classList.contains('is-fullscreen')) syncFs(false);
+        });
+        tbar.appendChild(fsBtn);
+        panel.insertBefore(tbar, panel.firstChild);
+      }
+      wrap.appendChild(panel);
+      panels.push(panel);
+    });
+
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'dyn-tab';
+    allBtn.setAttribute('role', 'tab');
+    allBtn.setAttribute('data-panel', '__all__');
+    allBtn.setAttribute('aria-selected', 'false');
+    allBtn.textContent = isEn ? 'All' : 'הכול';
+    allBtn.addEventListener('click', function(){ activate('__all__'); });
+    tablist.appendChild(allBtn);
+    buttons.push(allBtn);
+
+    var anchor = art.querySelector(':scope > .unknown, :scope > .notes');
+    if (anchor) art.insertBefore(wrap, anchor);
+    else art.appendChild(wrap);
+    tabHandlers = activate;
+  }
+
+  art.insertBefore(hero, art.firstChild);
+
+  // Build always-open right TOC when there are meaningful sections
+  var tocItems = [];
+  Array.prototype.slice.call(art.querySelectorAll(':scope > h3[id]')).forEach(function(h){
+    tocItems.push({ href: '#' + h.id, text: h.textContent.trim(), tab: null });
+  });
+  if (tabHandlers) {
+    activeSecs.forEach(function(s){
+      tocItems.push({ href: '#dyn-explorer', text: s.tocLabel, tab: 'dyn-panel-' + s.key });
+    });
+  }
+  Array.prototype.slice.call(art.querySelectorAll(':scope > .unknown h3[id], :scope > .notes h3[id]')).forEach(function(h){
+    tocItems.push({ href: '#' + h.id, text: h.textContent.trim(), tab: null });
+  });
+
+  if (tocItems.length >= 2) {
+    var existingToc = document.querySelector('.toc');
+    var layout = document.createElement('div');
+    layout.className = 'dyn-layout';
+    var nav = document.createElement('nav');
+    nav.className = 'toc';
+    nav.setAttribute('aria-label', isEn ? 'Table of contents' : 'תוכן העניינים');
+    var tTitle = document.createElement('div');
+    tTitle.className = 'toc-title';
+    tTitle.textContent = isEn ? 'Contents' : 'תוכן';
+    nav.appendChild(tTitle);
+    var ul = document.createElement('ul');
+    tocItems.forEach(function(it){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = it.href;
+      a.textContent = it.text;
+      if (it.tab && tabHandlers) {
+        a.addEventListener('click', function(){ tabHandlers(it.tab); });
+      }
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+    if (existingToc) existingToc.remove();
+    art.parentNode.insertBefore(layout, art);
+    layout.appendChild(nav);
+    layout.appendChild(art);
+  }
+})();
