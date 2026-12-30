@@ -1511,32 +1511,6 @@ html[data-theme="dark"] .yzr-daycell.active{color:#10160f}
   background: var(--panel);
 }
 
-/* Automatically widen Family Tree tab across the full page width */
-@media (min-width: 901px) {
-  .dyn-layout.tree-wide {
-    grid-template-columns: 1fr;
-  }
-  .dyn-layout.tree-wide > nav.toc {
-    position: static;
-    max-height: none;
-    padding: 10px 14px;
-  }
-  .dyn-layout.tree-wide > nav.toc .toc-title { display: none; }
-  .dyn-layout.tree-wide > nav.toc ul {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .dyn-layout.tree-wide > nav.toc a {
-    border-inline-start: 0;
-    padding: 5px 11px;
-    font-size: .84rem;
-  }
-  .wrap:has(.dyn-layout.tree-wide) {
-    max-width: 1480px;
-  }
-}
-
 /* Edge-to-edge fullscreen overlay when user clicks מסך מלא */
 .dyn-panel.is-fullscreen {
   position: fixed;
