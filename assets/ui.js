@@ -838,20 +838,16 @@ if(document.readyState === 'loading'){
         if (targetId === '__all__' || p.id === targetId) p.removeAttribute('hidden');
         else p.setAttribute('hidden', 'hidden');
       });
-      var dynLay = document.querySelector('.dyn-layout');
-      if (dynLay) {
-        dynLay.classList.toggle('tree-wide', targetId === 'dyn-panel-tree' || targetId === '__all__');
-      }
     }
 
     activeSecs.forEach(function(s, i){
       var pid = 'dyn-panel-' + s.key;
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'dyn-tab' + (i === 0 ? ' active' : '');
+      btn.className = 'dyn-tab';
       btn.setAttribute('role', 'tab');
       btn.setAttribute('data-panel', pid);
-      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.setAttribute('aria-selected', 'false');
       btn.innerHTML = s.label + ' <span class="cnt">' + s.count + '</span>';
       btn.addEventListener('click', function(){ activate(pid); });
       tablist.appendChild(btn);
@@ -861,7 +857,7 @@ if(document.readyState === 'loading'){
       panel.className = 'dyn-panel';
       panel.id = pid;
       panel.setAttribute('role', 'tabpanel');
-      if (i !== 0) panel.setAttribute('hidden', 'hidden');
+      // All panels visible by default under הכול
       s.nodes.forEach(function(n){ panel.appendChild(n); });
       if (s.key === 'tree') {
         var tbar = document.createElement('div');
@@ -896,14 +892,14 @@ if(document.readyState === 'loading'){
 
     var allBtn = document.createElement('button');
     allBtn.type = 'button';
-    allBtn.className = 'dyn-tab';
+    allBtn.className = 'dyn-tab active';
     allBtn.setAttribute('role', 'tab');
     allBtn.setAttribute('data-panel', '__all__');
-    allBtn.setAttribute('aria-selected', 'false');
+    allBtn.setAttribute('aria-selected', 'true');
     allBtn.textContent = isEn ? 'All' : 'הכול';
     allBtn.addEventListener('click', function(){ activate('__all__'); });
-    tablist.appendChild(allBtn);
-    buttons.push(allBtn);
+    tablist.insertBefore(allBtn, tablist.firstChild);
+    buttons.unshift(allBtn);
 
     var anchor = art.querySelector(':scope > .unknown, :scope > .notes');
     if (anchor) art.insertBefore(wrap, anchor);
