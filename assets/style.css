@@ -1335,54 +1335,230 @@ html[data-theme="dark"] .yzr-daycell.active{color:#10160f}
     gap: 10px;
     padding: 9px 18px;
   }
-  .topbar .brand {
-    flex: none;
-    white-space: nowrap;
-    font-size: 1.1rem;
+  .topbar .brand { flex: none; white-space: nowrap; font-size: 1.1rem; }
+  .topbar .nav { flex-wrap: nowrap; gap: 2px; min-width: 0; }
+  .topbar .nav a { padding: 6px 9px; font-size: .87rem; white-space: nowrap; min-height: 2.2rem; }
+  .topbar .top-actions { flex: none; flex-wrap: nowrap; gap: 6px; margin-inline-start: auto; }
+  .topbar .top-actions .searchbar { flex: 0 1 170px; max-width: 190px; min-width: 120px; }
+  .topbar .top-actions .searchbar input { padding: 6px 10px; font-size: .84rem; min-height: 2.2rem; }
+  .topbar .top-actions .searchbar button { padding: 0 11px; font-size: .83rem; min-height: 2.2rem; }
+  .topbar .lang-toggle, .topbar .theme-toggle, .topbar .print-btn {
+    padding: 0 10px; font-size: .82rem; white-space: nowrap; min-height: 2.2rem;
   }
-  .topbar .nav {
-    flex-wrap: nowrap;
-    gap: 2px;
-    min-width: 0;
+}
+.leaflet-tooltip.town-label.label-collided { display: none !important; }
+
+/* === Dynasty pages: hero stats bar, always-open TOC, tabbed explorer === */
+.dyn-hero {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent2, var(--accent));
+  border-radius: var(--r-md, 14px);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.dyn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent2, var(--accent));
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.dyn-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: 0 0 4px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.dyn-hero .variants {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.dyn-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.dyn-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: .84rem;
+  color: var(--ink);
+}
+.dyn-stat-pill strong {
+  color: var(--accent2, var(--accent));
+  font-weight: 800;
+}
+.dyn-stat-pill span { color: var(--muted); }
+
+.dyn-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+.dyn-layout > nav.toc {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 92px);
+  overflow: auto;
+}
+.dyn-layout nav.toc .toc-title { cursor: default; }
+.dyn-layout nav.toc .toc-title::after { content: none; }
+
+.dyn-tabs-wrap {
+  margin: 26px 0 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 14px);
+  padding: 16px 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.dyn-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.dyn-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  min-height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.dyn-tab:hover { border-color: var(--accent2, var(--accent)); }
+.dyn-tab.active {
+  background: var(--accent2, var(--accent));
+  border-color: var(--accent2, var(--accent));
+  color: #fff;
+}
+.dyn-tab .cnt {
+  font-size: .76rem;
+  opacity: .85;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(127,127,127,.16);
+}
+.dyn-tab.active .cnt { background: rgba(255,255,255,.22); }
+.dyn-panel[hidden] { display: none !important; }
+.dyn-panel > h3 { margin-top: 0 !important; font-size: 1.25rem; }
+
+@media (max-width: 900px) {
+  .dyn-layout { grid-template-columns: 1fr; gap: 16px; }
+  .dyn-layout > nav.toc { position: static; max-height: none; }
+}
+@media print {
+  .dyn-layout { display: block !important; }
+  .dyn-tablist, .dyn-layout > nav.toc { display: none !important; }
+  .dyn-panel { display: block !important; margin-bottom: 18px; }
+}
+/* === Dynasty Family Tree: full-width mode + fullscreen toggle === */
+.dyn-tree-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.dyn-tree-bar h3 { margin: 0 !important; font-size: 1.25rem; }
+.dyn-fs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  min-height: 2.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .15s ease, background .15s ease;
+}
+.dyn-fs-btn:hover {
+  border-color: var(--accent2, var(--accent));
+  background: var(--panel);
+}
+
+/* Automatically widen Family Tree tab across the full page width */
+@media (min-width: 901px) {
+  .dyn-layout.tree-wide {
+    grid-template-columns: 1fr;
   }
-  .topbar .nav a {
-    padding: 6px 9px;
-    font-size: .87rem;
-    white-space: nowrap;
-    min-height: 2.2rem;
+  .dyn-layout.tree-wide > nav.toc {
+    position: static;
+    max-height: none;
+    padding: 10px 14px;
   }
-  .topbar .top-actions {
-    flex: none;
-    flex-wrap: nowrap;
+  .dyn-layout.tree-wide > nav.toc .toc-title { display: none; }
+  .dyn-layout.tree-wide > nav.toc ul {
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 6px;
-    margin-inline-start: auto;
   }
-  .topbar .top-actions .searchbar {
-    flex: 0 1 170px;
-    max-width: 190px;
-    min-width: 120px;
-  }
-  .topbar .top-actions .searchbar input {
-    padding: 6px 10px;
+  .dyn-layout.tree-wide > nav.toc a {
+    border-inline-start: 0;
+    padding: 5px 11px;
     font-size: .84rem;
-    min-height: 2.2rem;
   }
-  .topbar .top-actions .searchbar button {
-    padding: 0 11px;
-    font-size: .83rem;
-    min-height: 2.2rem;
-  }
-  .topbar .lang-toggle,
-  .topbar .theme-toggle,
-  .topbar .print-btn {
-    padding: 0 10px;
-    font-size: .82rem;
-    white-space: nowrap;
-    min-height: 2.2rem;
+  .wrap:has(.dyn-layout.tree-wide) {
+    max-width: 1480px;
   }
 }
 
-/* Smooth transition for de-collided map labels */
-.leaflet-tooltip.town-label.label-collided {
-  display: none !important;
+/* Edge-to-edge fullscreen overlay when user clicks מסך מלא */
+.dyn-panel.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  padding: 20px 26px 36px;
+  overflow: auto;
+  margin: 0;
+}
+.dyn-panel.is-fullscreen .dyn-tree-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+body.dyn-tree-fs-open {
+  overflow: hidden;
+}
+@media print {
+  .dyn-fs-btn { display: none !important; }
+  .dyn-panel.is-fullscreen { position: static !important; padding: 0 !important; }
 }
