@@ -16,7 +16,7 @@ function apply(){
      of showing English chrome over Hebrew cards/lists/search. */
   if(l === 'en' && !/\/en\//.test(location.pathname)){
     if(location.pathname === '/' || location.pathname.endsWith('/index.html')){ location.replace('en/' + location.search); return; }
-    var m = location.pathname.match(/\/(index|rebbes|dynasties|topics|edited|search)(?:\.html)?$/);
+    var m = location.pathname.match(/\/(index|rebbes|dynasties|towns|topics|timeline|yahrtzeit|sources|updates|edited|search)(?:\.html)?$/);
     if(m){ location.replace('en/' + (m[1] === 'index' ? '' : m[1]) + location.search); return; }
   }
   document.documentElement.lang = l;
