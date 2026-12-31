@@ -953,3 +953,44 @@ if(document.readyState === 'loading'){
     layout.appendChild(art);
   }
 })();
+/* === Active top-nav highlighting & consistent footer updates link === */
+(function(){
+  var path = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+  var isEn = document.documentElement.getAttribute('lang') === 'en';
+
+  // Map sub-sections to their parent nav slug
+  var section = path;
+  if (/\/rebbe(\/|$)/i.test(path)) section = 'rebbes';
+  else if (/\/dynasty(\/|$)/i.test(path)) section = 'dynasties';
+  else if (/\/town(\/|$)/i.test(path)) section = 'towns';
+  else if (/\/topic(\/|$)/i.test(path)) section = 'topics';
+  else if (/^\/(en\/)?$/i.test(path) || /\/en$/i.test(path)) section = 'home';
+  else section = path.split('/').pop().toLowerCase();
+
+  var navLinks = document.querySelectorAll('header.topbar .nav a');
+  Array.prototype.forEach.call(navLinks, function(a){
+    var href = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
+    var clean = href.replace(/\/index\.html$/i, '/').replace(/^\.\.\//g, '').replace(/^\.\//g, '').replace(/\.html$/i, '').replace(/\/+$/, '');
+    var target = (clean === '' || clean === 'index' || clean === 'en') ? 'home' : clean.split('/').pop().toLowerCase();
+    if (target === section) {
+      a.setAttribute('aria-current', 'page');
+    } else {
+      a.removeAttribute('aria-current');
+    }
+  });
+
+  // Ensure Hebrew footers consistently include יומן עדכונים
+  if (!isEn) {
+    var footer = document.querySelector('footer');
+    if (footer && !footer.querySelector('a[href*="updates"]')) {
+      var inSub = /\/(rebbe|dynasty|town|topic)\//i.test(location.pathname || '');
+      var prefix = inSub ? '../' : '';
+      var sep = document.createTextNode(' · ');
+      var link = document.createElement('a');
+      link.href = prefix + 'updates.html';
+      link.textContent = 'יומן עדכונים';
+      footer.appendChild(sep);
+      footer.appendChild(link);
+    }
+  }
+})();
