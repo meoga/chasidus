@@ -135,8 +135,8 @@
   document.getElementById('statEditedLabel').textContent = L.statEdited;
   document.getElementById('statLastLabel').textContent = L.statLast;
   document.getElementById('updSearch').setAttribute('placeholder', L.searchPh);
-  document.getElementById('footText').textContent = L.foot;
-  document.getElementById('footEdited').textContent = L.footEdited;
+  var _ft = document.getElementById('footText'); if(_ft) _ft.textContent = L.foot;
+  var _fe = document.getElementById('footEdited'); if(_fe) _fe.textContent = L.footEdited;
 
   function renderFilters(){
     var wrap = document.getElementById('updFilters');
