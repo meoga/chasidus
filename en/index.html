@@ -1,41 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+
+<html dir="ltr" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Encyclopedia Chasidica · Encyclopedia Chasidica</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../assets/style.css?v=fa26e6db">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&amp;family=Heebo:wght@400;500;600;700;800&amp;family=Rubik:wght@500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<link href="../assets/style.css?v=fa26e6db" rel="stylesheet"/>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('chasidus-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 </head>
 <body>
 <div class="wrap">
 <header class="topbar">
 <a class="brand" href="../en/">Encyclopedia Chasidica</a>
-<nav class="nav"><a href="../en/">Home</a><a href="../en/rebbes">Rebbes</a><a href="../en/dynasties">Dynasties</a><a href="../en/towns">Towns</a><a href="../en/topics">Topics</a><a href="../en/yahrtzeit">Yahrtzeits</a><a href="../en/edited">Edited</a></nav>
+<nav class="nav"><a href="../en/">Home</a><a href="../en/rebbes">Rebbes</a><a href="../en/dynasties">Dynasties</a><a href="../en/towns">Towns</a><a href="../en/topics">Topics</a><a href="../en/timeline">Timeline</a><a href="../en/yahrtzeit">Yahrtzeits</a><a href="../en/sources">Sources</a></nav>
 <div class="top-actions">
-<form class="searchbar" action="../en/search" method="get"><input type="search" name="q" placeholder="Search…" aria-label="Search"><button type="submit">Search</button></form>
+<form action="../en/search" class="searchbar" method="get"><input aria-label="Search" name="q" placeholder="Search…" type="search"/><button type="submit">Search</button></form>
 <a class="lang-toggle" href="../" onclick="try{localStorage.setItem('chasidus-lang','he')}catch(e){}">עב</a>
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="החלפת ערכת נושא">☾</button>
-<button class="print-btn" type="button" onclick="window.print()">Print</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle" type="button">☾</button>
+<button class="print-btn" onclick="window.print()" type="button">Print</button>
 </div>
 </header>
-<div class="notice-banner">This site is under editing — not yet ready for full use · <span data-banner="count">… entries fully edited</span><span data-banner="weekwrap" hidden> · <span data-banner="week">… added this week</span></span> · <a href="../en/edited">See the edited entries →</a></div>
-<section class="ec-hero"><div class="ec-kicker">An open archive · The history of chassidus</div><h1>Encyclopedia Chasidica</h1><p class="ec-hero-sub">An encyclopedia of chassidus, its rebbes and dynasties.</p><div class="ec-search-wrap"><form class="ec-search" action="search" method="get"><input type="search" name="q" placeholder="Search: Rebbe, town, dynasty, book…" aria-label="Search"><button type="submit">Search</button></form></div><div class="ec-quick"><a href="rebbe/besht">The Baal Shem Tov</a><a href="rebbe/maggid">The Maggid of Mezritch</a><a href="dynasties">Dynasties</a><a href="#atlas">The historical atlas</a></div></section>
-<div class="ec-stats" aria-label="Site data"><a href="rebbes"><strong>122</strong><span>Rebbes</span></a><span class="ec-stat-sep">·</span><a href="dynasties"><strong>18</strong><span>Dynasties</span></a><span class="ec-stat-sep">·</span><a href="towns"><strong>27</strong><span>Towns</span></a><span class="ec-stat-sep">·</span><a href="edited"><strong>165</strong><span>Edited entries</span></a></div>
-<section class="ec-spotlight"><article class="ec-featured"><div class="ec-featured-media"><img src="../assets/images/town-karlin-great-synagogue-brandel-1882.jpg" alt="The Great Synagogue of Karlin, historical photograph"></div><div class="ec-featured-body"><div class="ec-eyebrow">Featured article</div><h2><a href="rebbe/maggid">Dov Ber of Mezritch</a></h2><p>Successor to the Ba&#x27;al Shem Tov, he built a court and house of study in Mezritch. His disciples carried chassidus to Poland, Galicia, Lithuania, and Ukraine and founded almost every later dynasty.</p><a class="ec-link" href="rebbe/maggid">Read the entry →</a></div></article><div class="ec-side"><section class="hcard"><h2>Yahrtzeits today</h2><div id="yahrtzeit"><p class="muted">Loading…</p></div><p class="fine">A yahrtzeit in Adar in a plain year is marked in Adar II in a leap year; a yahrtzeit on 30 Cheshvan or Kislev, in a year when the month is short, is marked on the 29th.</p><p style="margin-top:auto"><a href="yahrtzeit">All yahrtzeits →</a></p></section><div class="ec-random"><div><p><strong>Random article</strong></p><small>Don't know where to start? Let fate choose.</small></div><a id="randomRebbe" class="backbtn" href="edited" data-index="../search.json" data-root="../" data-lang="en">Show me a random article</a></div></div></section>
+<div class="notice-banner">This site is under editing — not yet ready for full use · <span data-banner="count">… entries fully edited</span><span data-banner="weekwrap" hidden=""> · <span data-banner="week">… added this week</span></span> · <a href="../en/edited">See the edited entries →</a></div>
+<section class="ec-hero"><div class="ec-kicker">An open archive · The history of chassidus</div><h1>Encyclopedia Chasidica</h1><p class="ec-hero-sub">An encyclopedia of chassidus, its rebbes and dynasties.</p><div class="ec-search-wrap"><form action="search" class="ec-search" method="get"><input aria-label="Search" name="q" placeholder="Search: Rebbe, town, dynasty, book…" type="search"/><button type="submit">Search</button></form></div><div class="ec-quick"><a href="rebbe/besht">The Baal Shem Tov</a><a href="rebbe/maggid">The Maggid of Mezritch</a><a href="dynasties">Dynasties</a><a href="#atlas">The historical atlas</a></div></section>
+<div aria-label="Site data" class="ec-stats"><a href="rebbes"><strong>122</strong><span>Rebbes</span></a><span class="ec-stat-sep">·</span><a href="dynasties"><strong>18</strong><span>Dynasties</span></a><span class="ec-stat-sep">·</span><a href="towns"><strong>27</strong><span>Towns</span></a><span class="ec-stat-sep">·</span><a href="edited"><strong>165</strong><span>Edited entries</span></a></div>
+<section class="ec-spotlight"><article class="ec-featured"><div class="ec-featured-media"><img alt="The Great Synagogue of Karlin, historical photograph" src="../assets/images/town-karlin-great-synagogue-brandel-1882.jpg"/></div><div class="ec-featured-body"><div class="ec-eyebrow">Featured article</div><h2><a href="rebbe/maggid">Dov Ber of Mezritch</a></h2><p>Successor to the Ba'al Shem Tov, he built a court and house of study in Mezritch. His disciples carried chassidus to Poland, Galicia, Lithuania, and Ukraine and founded almost every later dynasty.</p><a class="ec-link" href="rebbe/maggid">Read the entry →</a></div></article><div class="ec-side"><section class="hcard"><h2>Yahrtzeits today</h2><div id="yahrtzeit"><p class="muted">Loading…</p></div><p class="fine">A yahrtzeit in Adar in a plain year is marked in Adar II in a leap year; a yahrtzeit on 30 Cheshvan or Kislev, in a year when the month is short, is marked on the 29th.</p><p style="margin-top:auto"><a href="yahrtzeit">All yahrtzeits →</a></p></section><div class="ec-random"><div><p><strong>Random article</strong></p><small>Don't know where to start? Let fate choose.</small></div><a class="backbtn" data-index="../search.json" data-lang="en" data-root="../" href="edited" id="randomRebbe">Show me a random article</a></div></div></section>
 <section class="ec-recent-sec" id="recent"><div class="ec-sec-head"><h2>Recently updated</h2><a class="ec-link" href="../updates">All updates and the change log →</a></div><div class="ec-recent-grid" id="recentGrid"></div></section>
-<section id="atlas"><div class="sec-head" style="margin-top:16px"><h2>Map</h2><p><a href="towns">All towns</a></p></div><div class="era-bar" id="eraBar"><button data-era="y1750">ערב החלוקות · 1750</button><button data-era="y1914" class="on">שלוש האימפריות · 1914</button><button data-era="y1938">בין המלחמות · 1938</button><button data-era="today">גבולות היום</button></div><p class="era-desc" id="eraDesc"></p><p class="era-note">Historical borders are drawn approximately, after the historical atlas of Hasidism (Wodziński); they are not exact to the line. Towns are marked with pins — click a pin for the town.</p><div id="map" data-mode="all"></div><p class="map-credit">Map: © OpenStreetMap contributors · Click a pin for the town</p></section>
-<footer>Encyclopedia Chasidica — an encyclopedia of chassidus, its rebbes and dynasties. · <a href="../en/edited">Fully edited entries</a></footer>
+<section id="atlas"><div class="sec-head" style="margin-top:16px"><h2>Map</h2><p><a href="towns">All towns</a></p></div><div class="era-bar" id="eraBar"><button data-era="y1750">ערב החלוקות · 1750</button><button class="on" data-era="y1914">שלוש האימפריות · 1914</button><button data-era="y1938">בין המלחמות · 1938</button><button data-era="today">גבולות היום</button></div><p class="era-desc" id="eraDesc"></p><p class="era-note">Historical borders are drawn approximately, after the historical atlas of Hasidism (Wodziński); they are not exact to the line. Towns are marked with pins — click a pin for the town.</p><div data-mode="all" id="map"></div><p class="map-credit">Map: © OpenStreetMap contributors · Click a pin for the town</p></section>
+<footer>Encyclopedia Chasidica — an encyclopedia of Hasidism, its rebbes and dynasties. · <a href="../en/sources">Sources</a> · <a href="../en/edited">Fully edited entries</a> · <a href="../en/updates">Updates log</a></footer>
 </div>
 <script src="../assets/ui.js?v=77bded40"></script>
 <script src="../assets/refs.js"></script>
 <script src="../assets/suggest.js"></script>
-<script src="../assets/banner.js" data-assets="../assets/"></script>
-<script src="../assets/previews.js" data-assets="../assets/"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="../assets/site.js" data-assets="../assets/"></script>
+<script data-assets="../assets/" src="../assets/banner.js"></script>
+<script data-assets="../assets/" src="../assets/previews.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script data-assets="../assets/" src="../assets/site.js"></script>
 </body>
 </html>
