@@ -64,6 +64,10 @@ function bindToggle(){
        data-twin — tapping EN goes there instead of reloading here. */
     var twin = btn.getAttribute('data-twin');
     if(next === 'en' && twin){ location.href = twin; return; }
+      if(next === 'en' && !/\/en(\/|$)/.test(location.pathname)){
+        var mRoot = location.pathname.match(/\/(index|rebbes|dynasties|towns|topics|timeline|yahrtzeit|sources|updates|edited|search)(?:\.html)?$/);
+        if(mRoot){ location.href = 'en/' + (mRoot[1] === 'index' ? '' : mRoot[1]) + location.search; return; }
+      }
     if(next === 'en'){
       /* No English twin: enter the English site at its home page
          rather than English chrome over this Hebrew article. */
