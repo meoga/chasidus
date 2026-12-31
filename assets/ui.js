@@ -93,7 +93,7 @@ document.addEventListener('click', function(e){
 
 /* --- contents sidebar: highlight the section currently in view --- */
 /* Rebbe pages ship <nav class="toc">; unify with the topic/town
-   <details class="toc"> at runtime (Grokipedia-style Contents) so
+   <details class="toc"> at runtime (editorial style-style Contents) so
    narrow screens get a collapsible TOC instead of none at all. */
 var tocNav = document.querySelector('nav.toc');
 if(tocNav){
@@ -198,7 +198,7 @@ if(document.readyState === 'loading'){
   initDirEnhancements();
 }
 
-/* --- print / PDF options (Motti, 2026-12-17): clicking הדפס / PDF
+/* --- print / PDF options (2026-12-17): clicking הדפס / PDF
    opens a small popover — notes / selected bibliography / images,
    defaults on, remembered in localStorage — then Print applies body
    classes the @media print rules honor. Footer gains the print date. --- */
@@ -228,7 +228,7 @@ if(document.readyState === 'loading'){
   /* Statement = half-Letter 5.5x8.5in. No CSS 'statement' keyword,
      so explicit dimensions. */
   var PAGE_SIZES = {letter:'letter', A4:'A4', statement:'5.5in 8.5in'};
-  /* Booklet (Motti, 2026-12-22, restored after Dec 20 removal):
+  /* Booklet (2026-12-22, restored after Dec 20 removal):
      paginate at half-sheet size, then impose 2-up on landscape
      sheets. English binds at the left edge, Hebrew at the right
      edge, so Hebrew imposition mirrors English (see imposeBooklet).
@@ -259,7 +259,7 @@ if(document.readyState === 'loading'){
     });
   }
   function apply(){
-    /* Footnotes are a sub-selection of notes (Motti, 2026-12-20):
+    /* Footnotes are a sub-selection of notes (2026-12-20):
        notes off means footnotes off. */
     if(!opts.notes) opts.footnotes = false;
     if(opts.footnotes && opts.notes) buildFootnotes();
@@ -269,12 +269,12 @@ if(document.readyState === 'loading'){
     document.body.classList.toggle('print-no-facts', !opts.facts);
     document.body.classList.toggle('print-no-unknown', !opts.unknown);
     document.body.classList.toggle('print-footnotes', !!opts.footnotes && opts.notes);
-    /* Print font size (Motti, 2026-12-21): 10/11/12/13pt, default 12
+    /* Print font size (2026-12-21): 10/11/12/13pt, default 12
        = current. --pf scales body/headings/footnotes in print CSS;
        Statement's smaller base multiplies by the same factor. */
     document.body.style.setProperty('--pf', opts.fontPt / 12);
     /* Page size applies only to the Paged.js footnotes preview
-       (Motti, 2026-12-20): plain browser print must not get an
+       (2026-12-20): plain browser print must not get an
        injected @page size -- the browser dialog controls paper. */
     var ps = document.getElementById('chs-print-pagesize');
     if(ps) ps.remove();
@@ -288,7 +288,7 @@ if(document.readyState === 'loading'){
   function outside(e){ if(pop && !pop.contains(e.target) && e.target !== btn) close(); }
   function escKey(e){ if(e.key === 'Escape') close(); }
 
-  /* Paged.js preview (Motti, 2026-12-17): true footnotes at page
+  /* Paged.js preview (2026-12-17): true footnotes at page
      bottom in the browser. Vendored MIT build, lazy-loaded only here.
      RTL note: Paged.js pagination breaks under dir=rtl on <html>
      (verified headless: 1 page), so the preview iframe shell is
@@ -313,7 +313,7 @@ if(document.readyState === 'loading'){
     var wrap = doc.createElement('div');
     /* Keep Paged.js's counter scope: .pagedjs_pages carries
        counter-reset for pages/footnotes and --pagedjs-page-count.
-       Dropping it made every footer read "n / 0" (Motti's booklet
+       Dropping it made every footer read "n / 0" ('s booklet
        screenshot, 2026-12-22). Copy its inline --pagedjs-* vars. */
     wrap.className = 'booklet-wrap pagedjs_pages';
     var area = doc.querySelector('.pagedjs_pages');
@@ -359,7 +359,7 @@ if(document.readyState === 'loading'){
     }
     doc.body.innerHTML = '';
     doc.body.appendChild(wrap);
-    /* CRITICAL (Motti, 2026-12-22: booklet printed portrait Letter,
+    /* CRITICAL (2026-12-22: booklet printed portrait Letter,
        one half-page centered): Paged.js injects its own
        @page{size:5.5in 8.5in} AFTER our preview <style>, so it won
        the cascade and the landscape sheet never reached print.
@@ -398,7 +398,7 @@ if(document.readyState === 'loading'){
     root.setAttribute('dir', en ? 'ltr' : 'rtl');
     root.style.setProperty('--pf', opts.fontPt / 12);
     var artClone = art.cloneNode(true);
-    /* Same note cited repeatedly = one footnote (Motti's Maggid PDF
+    /* Same note cited repeatedly = one footnote ('s Maggid PDF
        showed notes 1-3 identical). Later citations become a plain
        superscript with the first footnote's number. */
     var seenNotes = {}, noteSeq = 0;
@@ -444,7 +444,7 @@ if(document.readyState === 'loading'){
     doc.open();
     doc.write('<!DOCTYPE html><html dir="ltr" lang="' + (en ? 'en' : 'he') +
       '"><head><meta charset="utf-8">' +
-      /* No CDN fonts (2026-12-28): Motti's filter blocks external
+      /* No CDN fonts (2026-12-28):  filter blocks external
          loads; a hanging font stylesheet must never stall booklet
          pagination. Local fallbacks paginate correctly. */
       '<style>' +
@@ -471,7 +471,7 @@ if(document.readyState === 'loading'){
     var script = doc.createElement('script');
     script.src = base + 'paged.polyfill.js';
     script.onload = function(){
-      /* CSS via script tag, not fetch (Motti, 2026-12-27: booklet
+      /* CSS via script tag, not fetch (2026-12-27: booklet
          stopped working; his filter blocks fetch() like the
          yahrtzeit/updates JSON, so the preview fell back to plain
          portrait print). print-css-data.js is generated at build
@@ -516,7 +516,7 @@ if(document.readyState === 'loading'){
         if(smallPage()){
           pagedCss = pagedCss.replace(/margin:\s*20mm 18mm 18mm;/,
                                       'margin:14mm 12mm 12mm;');
-          /* Statement type scaled down (Motti, 2026-12-20): Letter
+          /* Statement type scaled down (2026-12-20): Letter
              12pt body is huge on half-Letter. ~10pt body, headings
              proportional, footnotes smaller. */
           pagedCss += '.paged-root{font-size:calc(10pt*var(--pf,1))}' +
@@ -555,7 +555,7 @@ if(document.readyState === 'loading'){
       }).catch(function(err){
         /* No silent fallback (2026-12-27): booklet used to drop
            straight into plain portrait print with no sign why.
-           Keep the overlay, name the failure, let Motti choose. */
+           Keep the overlay, name the failure, let  choose. */
         if(window.console) console.error('Paged preview failed:', err);
         status.textContent = en
           ? 'Booklet preview failed: ' + (err && err.message || err)
@@ -992,5 +992,140 @@ if(document.readyState === 'loading'){
       footer.appendChild(sep);
       footer.appendChild(link);
     }
+  }
+})();
+
+/* ===== Minimal topbar & collapsible navigation drawer ===== */
+(function initMinimalTopbarDrawer() {
+  function run() {
+    var topbar = document.querySelector("header.topbar");
+    if (!topbar || topbar.dataset.drawerReady === "1") return;
+    topbar.dataset.drawerReady = "1";
+
+    var nav = topbar.querySelector("nav.nav");
+    var actions = topbar.querySelector(".top-actions");
+    var searchForm = topbar.querySelector("form.searchbar");
+    if (!nav || !actions) return;
+
+    var isEn = document.documentElement.lang === "en";
+    topbar.classList.add("topbar-minimal");
+
+    // 1. Place searchbar as centered pill slot inside topbar (keeps action & listeners intact)
+    if (searchForm) {
+      var slot = document.createElement("div");
+      slot.className = "topbar-search-slot";
+      slot.appendChild(searchForm);
+      if (!searchForm.querySelector(".tb-search-ico")) {
+        var svgNS = "http://www.w3.org/2000/svg";
+        var sico = document.createElementNS(svgNS, "svg");
+        sico.setAttribute("class", "tb-search-ico");
+        sico.setAttribute("viewBox", "0 0 24 24");
+        sico.setAttribute("fill", "none");
+        sico.setAttribute("stroke", "currentColor");
+        sico.setAttribute("stroke-width", "2");
+        sico.setAttribute("stroke-linecap", "round");
+        sico.setAttribute("aria-hidden", "true");
+        var c = document.createElementNS(svgNS, "circle");
+        c.setAttribute("cx", "11"); c.setAttribute("cy", "11"); c.setAttribute("r", "8");
+        var p = document.createElementNS(svgNS, "path");
+        p.setAttribute("d", "m21 21-4.3-4.3");
+        sico.appendChild(c); sico.appendChild(p);
+        searchForm.insertBefore(sico, searchForm.firstChild);
+      }
+      topbar.insertBefore(slot, actions);
+    }
+
+    // 2. Build collapsible menu button
+    var menuBtn = document.createElement("button");
+    menuBtn.id = "navDrawerBtn";
+    menuBtn.className = "tb-menu-btn";
+    menuBtn.type = "button";
+    menuBtn.setAttribute("aria-label", isEn ? "Open menu" : "פתח תפריט");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-controls", "navDrawer");
+    menuBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    actions.appendChild(menuBtn);
+
+    // 3. Build slide-over drawer + backdrop using existing nav links (preserving active state & hrefs)
+    var bg = document.createElement("div");
+    bg.className = "nav-drawer-bg";
+    bg.id = "navDrawerBg";
+
+    var drawer = document.createElement("aside");
+    drawer.className = "nav-drawer";
+    drawer.id = "navDrawer";
+    drawer.setAttribute("aria-label", isEn ? "Site navigation" : "תפריט ניווט");
+    drawer.setAttribute("aria-hidden", "true");
+
+    var head = document.createElement("div");
+    head.className = "nav-drawer-head";
+    var title = document.createElement("span");
+    title.textContent = isEn ? "Navigation" : "ניווט באתר";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "nav-drawer-close";
+    closeBtn.setAttribute("aria-label", isEn ? "Close menu" : "סגור תפריט");
+    closeBtn.textContent = "✕";
+    head.appendChild(title);
+    head.appendChild(closeBtn);
+    drawer.appendChild(head);
+
+    var drawerNav = document.createElement("nav");
+    drawerNav.className = "nav-drawer-links";
+    var hasUpdates = false;
+    var baseHref = "";
+    var homeLink = nav.querySelector('a[data-i18n="nav_home"]') || nav.querySelector("a");
+    if (homeLink) baseHref = homeLink.getAttribute("href") || "";
+    if (baseHref && baseHref !== "./" && !baseHref.endsWith("/")) baseHref += "/";
+
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+      var href = a.getAttribute("href") || "";
+      if (/updates/.test(href)) hasUpdates = true;
+      drawerNav.appendChild(a.cloneNode(true));
+    });
+
+    if (!hasUpdates) {
+      var upd = document.createElement("a");
+      var prefix = baseHref === "./" ? "" : baseHref;
+      upd.href = prefix + "updates";
+      upd.textContent = isEn ? "Updates log" : "יומן עדכונים";
+      if (/\/updates(\.html)?\/?$/.test(location.pathname)) {
+        upd.setAttribute("aria-current", "page");
+      }
+      drawerNav.appendChild(upd);
+    }
+
+    drawer.appendChild(drawerNav);
+    document.body.appendChild(bg);
+    document.body.appendChild(drawer);
+
+    function openDrawer() {
+      drawer.classList.add("open");
+      bg.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      bg.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    menuBtn.addEventListener("click", function () {
+      if (drawer.classList.contains("open")) closeDrawer();
+      else openDrawer();
+    });
+    closeBtn.addEventListener("click", closeDrawer);
+    bg.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
   }
 })();

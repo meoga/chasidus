@@ -291,7 +291,7 @@ html[data-theme="dark"] .filters button.active{color:#10160f}
 }
 .backbtn:hover{box-shadow:var(--shadow);border-color:var(--accent2)}
 
-/* Floating suggest-edits button (2026-12-01, Motti, Meorei Galicia model):
+/* Floating suggest-edits button (2026-12-01, , Meorei Galicia model):
    fixed to the viewport so it stays visible while scrolling a long entry. */
 .suggest-float{
   position:fixed;bottom:20px;left:20px;z-index:60;
@@ -361,7 +361,7 @@ sup.fn + sup.fn{margin-left:.45em}
 sup.fn a:hover{color:var(--accent2);text-decoration:underline}
 sup.fn a:target{background:var(--soft);border-radius:4px}
 
-/* Reference popup (Dec 2026, revised): Grokipedia's card, copied from its
+/* Reference popup (Dec 2026, revised): editorial style's card, copied from its
    own pages — number badge, note text, domain of the first external link,
    divider, footer "Go to reference ↓" / "Opens in new tab".
    Positioned by assets/refs.js (position:fixed, left/top set inline). */
@@ -383,7 +383,7 @@ sup.fn a:target{background:var(--soft);border-radius:4px}
 .ref-pop-go{font-weight:600}
 .ref-pop-newtab{color:var(--muted)}
 
-/* Internal-link preview popup (2026-12-16, Motti): Grokipedia-style card
+/* Internal-link preview popup (2026-12-16, ): editorial style-style card
    on hovering an article-body link — thumbnail, title, subtitle/dates,
    opening text. Positioned by assets/previews.js (fixed, left/top inline);
    pointer-events none so it never steals the hover from the link. */
@@ -524,7 +524,7 @@ figure img{cursor:zoom-in}
 .dyn-excerpt{
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
-/* The succession tree: a real branching diagram (Motti, 2026-12-06).
+/* The succession tree: a real branching diagram (, 2026-12-06).
    Nested lists; the connectors are drawn with ::before/::after lines —
    the founder at the top, each successor branching below, a node with
    several successors visibly splitting. The diagram geometry is LTR
@@ -563,7 +563,7 @@ html[data-theme="dark"] .tnode.root span{color:#1b2620}
 .dytl li:last-child::before{display:none}
 .dytl li::after{content:"";position:absolute;inset-inline-start:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--accent2)}
 .dytl-yr{display:block;color:var(--accent2);font-weight:700;font-size:.92rem;white-space:nowrap}
-/* The Gregorian year in a timeline label is secondary (Motti, 2026-12-07):
+/* The Gregorian year in a timeline label is secondary (, 2026-12-07):
    the Hebrew year leads, the Gregorian follows small and muted. */
 .dytl-yr span{color:var(--muted);font-weight:400;font-size:.85em}
 .dytl-ev{display:block;line-height:1.6}
@@ -682,7 +682,7 @@ footer{
 }
 html[data-theme="dark"] .proof-note{color:#fbbf24}
 
-/* Site-wide "under editing" banner (2026-12-01, Motti at Tbyomi's suggestion) */
+/* Site-wide "under editing" banner (2026-12-01,  at Tbyomi's suggestion) */
 .notice-banner{
   background:color-mix(in srgb,#d97706 16%,var(--panel));
   border:1px solid color-mix(in srgb,#d97706 40%,transparent);
@@ -713,7 +713,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   #map.mini{height:280px}
 }
 
-/* ---------- print (Motti, 2026-12-06) ---------- */
+/* ---------- print (, 2026-12-06) ---------- */
 .last-updated{font-size:.82rem;color:var(--muted);margin:28px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .print-footer{display:none}
 @media print{
@@ -723,7 +723,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
     --accent:#000;--accent2:#444;--soft:#fff;--quote:#fff;--paper:#fff;
     --shadow:none;--shadow-sm:none;
   }
-  /* Running header/footer (Motti, 2026-12-17): article title at top,
+  /* Running header/footer (, 2026-12-17): article title at top,
      page numbers at bottom. Title comes from the article's own heading
      via string-set; browsers without margin-box support simply omit
      them, and the print-footer line at the end still carries the URL. */
@@ -739,7 +739,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
     }
   }
   article.art>h2:first-of-type{string-set:doctitle content(text)}
-  /* Print body: pre-2026-12-17 typography restored at Motti's word
+  /* Print body: pre-2026-12-17 typography restored at 's word
      (12pt, screen line-height/margins); justified. */
   body{background:#fff;color:#000;font-size:calc(12pt*var(--pf,1))}
   /* Print font-size setting: --pf = chosen pt / 12 (default 1) */
@@ -773,7 +773,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   .facts{border:1px solid #999;grid-template-columns:repeat(3,1fr);gap:6px}
   .facts div{padding:6px 8px}
   .proof-note{border:1px solid #999}
-  /* Compact references (Motti, 2026-12-17): tight spacing, no divider
+  /* Compact references (, 2026-12-17): tight spacing, no divider
      lines between notes or bibliography entries. */
   .notes{break-before:auto;margin-top:20px;padding-top:10px}
   .notes ol,.notes ul{color:#222}
@@ -787,7 +787,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   .rrow{padding:3px 0;border-bottom:none;break-inside:avoid}
 
   /* Disciples (תלמידיו) in print: compact bulleted list, 3 columns,
-     not screen pill chips (Motti, 2026-12-17). */
+     not screen pill chips (, 2026-12-17). */
   .linkchips{display:block;columns:3;column-gap:28px;margin:8px 0}
   .linkchips .chip{display:list-item;list-style:disc inside;
     border:none;background:none;box-shadow:none;border-radius:0;
@@ -798,7 +798,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   }
 }
 
-/* Edited-first (2026-12-17, Motti): unedited entries muted + tagged in
+/* Edited-first (2026-12-17, ): unedited entries muted + tagged in
    lists/search/trees; edited entries stand out. */
 .unedited-tag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;background:var(--bg)}
 .rrow.unedited,.townrow.unedited,.dyn.unedited{opacity:.62}
@@ -809,7 +809,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 .tnode.unedited b a{color:var(--muted)}
 .tnode.root.unedited{background:var(--muted)}
 
-/* Print options popover (Motti, 2026-12-17) */
+/* Print options popover (, 2026-12-17) */
 .print-pop{position:absolute;z-index:1200;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;min-width:190px}
 .print-pop-row{display:flex;align-items:center;gap:6px;cursor:pointer}
 .print-pop-sub{padding-inline-start:1.5em}
@@ -823,10 +823,10 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
   body.print-no-notes sup.fn{display:none!important}
   body.print-no-biblio .notes.bibliography{display:none!important}
   body.print-no-images article.art figure,body.print-no-images article.art img{display:none!important}
-  /* Facts box toggle covers ספריו + מקום קבורה too (Motti, 2026-12-21) */
+  /* Facts box toggle covers ספריו + מקום קבורה too (, 2026-12-21) */
   body.print-no-facts article.art .facts,body.print-no-facts article.art .books,body.print-no-facts article.art .burial{display:none!important}
   body.print-no-unknown article.art .unknown{display:none!important}
-  /* True footnotes (Motti, 2026-12-17): notes float to page bottom.
+  /* True footnotes (, 2026-12-17): notes float to page bottom.
      float:footnote is supported by WeasyPrint/Prince; Chrome/Firefox
      print ignore it — JS only restructures when CSS.supports says the
      engine understands float:footnote, else endnotes print as usual. */
@@ -844,7 +844,7 @@ html[data-theme="dark"] .notice-banner{color:#fcd34d}
 .paged-frame{flex:1;border:0;width:100%}
 @media print{.paged-overlay{display:none!important}}
 
-/* English pages: Inter (Grokipedia typography, Motti 2026-12-21).
+/* English pages: Inter (editorial style typography,  2026-12-21).
    Hebrew pages use Noto Sans Hebrew + var(--font-body). */
 html[lang="en"]{--font-body:"Inter","Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang="en"] body{font-family:var(--font-body)}
@@ -1572,7 +1572,7 @@ body.dyn-tree-fs-open {
   }
 }
 
-/* ===== Typography update: HE all-sans + EN Grokipedia fonts (Newsreader + Inter) ===== */
+/* ===== Typography update: HE all-sans + EN editorial fonts (Newsreader + Inter) ===== */
 html[lang="he"] h1,
 html[lang="he"] h2,
 html[lang="he"] h3,
@@ -1611,4 +1611,231 @@ html[lang="en"] body {
   direction: ltr;
   unicode-bidi: isolate;
   display: inline-block;
+}
+
+/* ===== Step 2: Minimal topbar & collapsible navigation drawer ===== */
+header.topbar.topbar-minimal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  padding: 6px 20px;
+  flex-wrap: nowrap;
+}
+
+header.topbar.topbar-minimal > nav.nav {
+  display: none !important;
+}
+
+header.topbar.topbar-minimal .brand {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.topbar-search-slot {
+  flex: 1 1 auto;
+  max-width: 480px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+header.topbar.topbar-minimal .searchbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+header.topbar.topbar-minimal .searchbar .tb-search-ico {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  pointer-events: none;
+  z-index: 2;
+}
+
+header.topbar.topbar-minimal .searchbar input[type="search"] {
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 36px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .9rem;
+  box-shadow: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+html[dir="ltr"] header.topbar.topbar-minimal .searchbar input[type="search"] {
+  padding: 0 14px 0 36px;
+}
+
+header.topbar.topbar-minimal .searchbar input[type="search"]:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+header.topbar.topbar-minimal .searchbar button[type="submit"] {
+  display: none;
+}
+
+header.topbar.topbar-minimal .top-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.tb-menu-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.tb-menu-btn:hover {
+  background: var(--soft);
+  border-color: var(--muted);
+}
+
+.nav-drawer-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 12, 8, .45);
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+.nav-drawer-bg.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  width: 280px;
+  max-width: 85vw;
+  height: 100vh;
+  background: var(--panel);
+  color: var(--ink);
+  border-inline-end: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  z-index: 130;
+  padding: 16px 14px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateX(100%);
+  transition: transform .22s ease;
+}
+html[dir="ltr"] .nav-drawer {
+  transform: translateX(-100%);
+}
+.nav-drawer.open {
+  transform: translateX(0) !important;
+}
+
+.nav-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.nav-drawer-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.15rem;
+  min-height: 32px;
+  width: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.nav-drawer-close:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.nav-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-drawer-links a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .96rem;
+  font-weight: 500;
+  transition: background .12s ease, color .12s ease;
+}
+.nav-drawer-links a:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.nav-drawer-links a[aria-current="page"] {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .topbar-search-slot {
+    max-width: none;
+  }
+  header.topbar.topbar-minimal .print-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  header.topbar.topbar-minimal {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 8px 14px;
+  }
+  .topbar-search-slot {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media print {
+  .nav-drawer, .nav-drawer-bg, .tb-menu-btn {
+    display: none !important;
+  }
 }
