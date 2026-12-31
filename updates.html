@@ -48,7 +48,7 @@
 </div>
 <div class="live-stat-row">
 <span id="statEditedLabel">ערכים ערוכים</span>
-<strong id="statEdited">90</strong>
+<strong id="statEdited">…</strong>
 </div>
 <div class="live-stat-row">
 <span id="statLastLabel">עדכון אחרון</span>
@@ -212,12 +212,26 @@
       return r.json();
     });
   }
+  // Keep ערכים ערוכים count live in sync with assets/banner.json
+  var liveEditedCount = null;
+  fetchUpdates('assets/banner.json').catch(function(){
+    return fetchUpdates('/assets/banner.json');
+  }).then(function(b){
+    var langKey = isEn ? 'en' : 'he';
+    var cnt = b && b[langKey] && b[langKey].count;
+    if (cnt) {
+      liveEditedCount = Number(cnt);
+      var el = document.getElementById('statEdited');
+      if (el) el.textContent = liveEditedCount.toLocaleString('en-US');
+    }
+  }).catch(function(){});
+
   fetchUpdates('assets/updates.json').catch(function(){
     return fetchUpdates('/assets/updates.json');
   }).then(function(data){
     var st = data.stats || {};
     if(st.total_entries) document.getElementById('statTotal').textContent = Number(st.total_entries).toLocaleString('en-US');
-    if(st.fully_edited) document.getElementById('statEdited').textContent = Number(st.fully_edited).toLocaleString('en-US');
+    if(liveEditedCount === null && st.fully_edited) document.getElementById('statEdited').textContent = Number(st.fully_edited).toLocaleString('en-US');
     allItems = data.items || [];
     if(allItems.length){
       var top = allItems[0];
