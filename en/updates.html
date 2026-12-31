@@ -71,6 +71,8 @@
 <script>
 (function(){
   'use strict';
+  function stripTags(s){ return String(s || '').replace(/<[^>]+>/g, ''); }
+
   var isEn = true;
   var filter = 'all';
   var allItems = [];
@@ -230,9 +232,9 @@
     allItems = data.items || [];
     if(allItems.length){
       var top = allItems[0];
-      document.getElementById('latestTitle').textContent = isEn ? (top.title_en || top.title_he) : top.title_he;
+      document.getElementById('latestTitle').textContent = stripTags(isEn ? (top.title_en || top.title_he) : top.title_he);
       document.getElementById('latestDate').textContent = top.date || '';
-      document.getElementById('latestSummary').textContent = isEn ? (top.summary_en || top.summary_he) : top.summary_he;
+      document.getElementById('latestSummary').textContent = stripTags(isEn ? (top.summary_en || top.summary_he) : top.summary_he);
       document.getElementById('latestLink').href = '../' + (top.url || '').replace(/^\.\.\//, '').replace(/^\//, '').replace(/\/index\.html$/, '/').replace(/^index\.html$/, '').replace(/\.html$/, '');
       document.getElementById('statLast').textContent = top.date || '—';
     }

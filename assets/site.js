@@ -1,8 +1,16 @@
 (function(){
+var __CHS_ASSETS__ = (function(){
+  var s = document.currentScript;
+  if (s && s.getAttribute('data-assets')) return s.getAttribute('data-assets');
+  var el = document.querySelector('script[src*="assets/site.js"][data-assets]');
+  if (el) return el.getAttribute('data-assets');
+  return /\/en(\/|$)/.test(location.pathname || '') ? '../assets/' : 'assets/';
+})();
+
 function initMap(){
   var el = document.getElementById('map');
   if(!el || typeof L === 'undefined') return;
-  var assets = (document.currentScript && document.currentScript.getAttribute('data-assets')) || 'assets/';
+  var assets = __CHS_ASSETS__;
   var map;
   if(el.getAttribute('data-mode') === 'all'){
     map = L.map(el).setView([51.0, 26.0], 5);
@@ -176,7 +184,7 @@ function initHome(){
       b.textContent = Number(raw).toLocaleString('en-US');
     }
   });
-  var assets = (document.currentScript && document.currentScript.getAttribute('data-assets')) || 'assets/';
+  var assets = __CHS_ASSETS__;
   var yz = document.getElementById('yahrtzeit');
   if(yz){
     var today = new Date();
