@@ -175,7 +175,8 @@ function initMap(){
 }
 function initHome(){
   var HE = {'js_yz_nohebrew':'לא נמצא תאריך עברי להיום.', 'js_yz_today':'היום', 'js_yz_died':'נפטר', 'js_yz_none':'היום אין יארצייטן באתר.', 'js_yz_next':'היארצייט הקרוב:', 'js_yz_fail':'לא הצלחנו לטעון את היארצייטן.'};
-  function T(k){ return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
+  var EN_YZ_MAP = {'js_yz_nohebrew':'No Hebrew date found for today.', 'js_yz_today':'Today', 'js_yz_died':'Passed', 'js_yz_none':'No yahrtzeits listed for today.', 'js_yz_next':'Next yahrtzeit:', 'js_yz_fail':'Could not load yahrtzeits.'};
+  function T(k){ if (LG() === 'en' && EN_YZ_MAP[k]) return EN_YZ_MAP[k]; return (typeof window.chsT === 'function') ? window.chsT(k) : (HE[k] || ''); }
   function LG(){ return document.documentElement.lang === 'en' ? 'en' : ((typeof window.chsLang === 'function') ? window.chsLang() : 'he'); }
   // Format stat card numbers with thousands separators (e.g. 3258 -> 3,258)
   document.querySelectorAll('.stat-card b').forEach(function(b){
