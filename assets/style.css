@@ -2,27 +2,27 @@
    Hebrew, full RTL (with automatic LTR support when EN is toggled).
    All colours come from the variables below so light and dark themes stay in sync. */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
 
 :root{
   --font-display:"Noto Sans Hebrew","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Noto Sans Hebrew","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --bg:#ffffff; --panel:#ffffff; --ink:#0f0f0f; --muted:#666666;
-  --line:#e5e5e5; --accent:#154c33; --accent2:#154c33;
-  --soft:#f5f5f5; --quote:#f7f7f8; --paper:#fafafa;
-  --r-lg:12px; --r-md:10px; --r-sm:7px;
-  --shadow-sm:none;
-  --shadow:none;
-  --shadow-lg:0 6px 20px rgba(0,0,0,.10);
+  --bg:#faf7f2; --panel:#ffffff; --ink:#1e1a16; --muted:#6a6054;
+  --line:#e6dfd3; --accent:#154c33; --accent2:#9e7432;
+  --soft:#f2ede4; --quote:#f5f1e8; --paper:#fdfbf7;
+  --r-lg:18px; --r-md:13px; --r-sm:9px;
+  --shadow-sm:0 1px 2px rgba(30,26,22,.04),0 1px 3px rgba(30,26,22,.03);
+  --shadow:0 4px 14px rgba(30,26,22,.06),0 1px 3px rgba(30,26,22,.04);
+  --shadow-lg:0 12px 32px rgba(30,26,22,.10),0 2px 6px rgba(30,26,22,.05);
 }
 
 html[data-theme="dark"]{
-  --bg:#0a0a0a; --panel:#121212; --ink:#f3f3f3; --muted:#8c8c8c;
-  --line:#222222; --accent:#6ec295; --accent2:#6ec295;
-  --soft:#1a1a1a; --quote:#141414; --paper:#101010;
-  --shadow-sm:none;
-  --shadow:none;
-  --shadow-lg:0 10px 28px rgba(0,0,0,.55);
+  --bg:#12100e; --panel:#1b1815; --ink:#f2ede4; --muted:#a39a8e;
+  --line:#2f2923; --accent:#7ec89e; --accent2:#d4a857;
+  --soft:#221e19; --quote:#1e1b16; --paper:#171411;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+  --shadow:0 6px 18px rgba(0,0,0,.38);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.52);
 }
 
 *{box-sizing:border-box}
@@ -1572,33 +1572,39 @@ body.dyn-tree-fs-open {
   }
 }
 
-/* ===== Step 1: All-sans, pure neutral palette & flat hairline polish ===== */
-html[lang="en"] {
-  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-h1, h2, h3, h4,
-.art h2, .art h3,
-.ec-hero h1, .ec-section-head h2,
-.dyn-hero h1, .brand, .brand-title {
+/* ===== Typography update: HE all-sans + EN Grokipedia fonts (Newsreader + Inter) ===== */
+html[lang="he"] h1,
+html[lang="he"] h2,
+html[lang="he"] h3,
+html[lang="he"] h4,
+html[lang="he"] .art h2,
+html[lang="he"] .art h3,
+html[lang="he"] .ec-hero h1,
+html[lang="he"] .ec-section-head h2,
+html[lang="he"] .dyn-hero h1,
+html[lang="he"] .brand,
+html[lang="he"] .brand-title {
   font-family: var(--font-body);
   letter-spacing: -0.02em;
 }
 
-.topbar {
-  border-bottom: 1px solid var(--line);
-  box-shadow: none;
+html[lang="en"] {
+  --font-display: "Newsreader", "Iowan Old Style", Charter, Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.notice-banner {
-  border-bottom: 1px solid var(--line);
+html[lang="en"] h1,
+html[lang="en"] .art h2,
+html[lang="en"] .ec-hero h1,
+html[lang="en"] .dyn-hero h1,
+html[lang="en"] .brand,
+html[lang="en"] .brand-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
 }
 
-.ec-card, .ec-stat, .ec-panel, .ec-recent-card, .ec-topic-card,
-.card, .rel-card, .relations .card, .yz-card,
-.dyn-hero, .dyn-stat, .dyn-tab, .rebbe-infobox, .toc {
-  box-shadow: none;
+html[lang="en"] body {
+  font-family: var(--font-body);
 }
 
 .art .dates bdi[dir="ltr"] {
