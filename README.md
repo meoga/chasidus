@@ -3,7 +3,7 @@
 An encyclopedia of Hasidism: every Rebbe a page, every dynasty a tree,
 every town on a map — all linked to one another.
 
-**Live site:** https://meoga.github.io/chasidus/
+**Live site:** https://chasidica.entziklopedya.com/
 
 ## What is here
 
