@@ -1,4 +1,4 @@
-/* In-site suggest-an-edit dialog (2026-12-06, Motti).
+/* In-site suggest-an-edit dialog (2026-12-06).
    The floating button opens this dialog on the page. Since 2026-12-16
    submissions POST to Web3Forms, which emails them to the
    Muse mailbox (mordchelazer@muse.ai). Before that they went to a Google Form behind
@@ -49,6 +49,30 @@
     var btn = document.querySelector("a.suggest-float");
     if (!btn || document.getElementById("suggest-dialog")) return;
     var en = /Suggest/.test(btn.textContent || "");
+    var rawLabel = (btn.textContent || "").replace(/^[\s\u270E\u270F\uFE0F]+/, "").trim();
+    if (rawLabel) {
+      btn.textContent = "";
+      var svgNS = "http://www.w3.org/2000/svg";
+      var icon = document.createElementNS(svgNS, "svg");
+      icon.setAttribute("class", "sg-icon");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("width", "15");
+      icon.setAttribute("height", "15");
+      icon.setAttribute("fill", "none");
+      icon.setAttribute("stroke", "currentColor");
+      icon.setAttribute("stroke-width", "2");
+      icon.setAttribute("stroke-linecap", "round");
+      icon.setAttribute("stroke-linejoin", "round");
+      icon.setAttribute("aria-hidden", "true");
+      var p1 = document.createElementNS(svgNS, "path");
+      p1.setAttribute("d", "M12 20h9");
+      var p2 = document.createElementNS(svgNS, "path");
+      p2.setAttribute("d", "M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z");
+      icon.appendChild(p1);
+      icon.appendChild(p2);
+      btn.appendChild(icon);
+      btn.appendChild(document.createTextNode(rawLabel));
+    }
     var t = en ? T.en : T.he;
     var lang = en ? "en" : "he";
 
