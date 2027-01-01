@@ -1129,3 +1129,107 @@ if(document.readyState === 'loading'){
     run();
   }
 })();
+
+/* ===== Responsive TOC: always-open sidebar on desktop; floating pill + drawer on narrow screens ===== */
+(function initResponsiveToc() {
+  var mq = window.matchMedia("(min-width: 1120px)");
+
+  function setup() {
+    var toc = document.querySelector("details.toc, .dyn-layout > nav.toc, .art-layout > nav.toc");
+    if (!toc) return;
+    if (toc.tagName === "DETAILS" && mq.matches) toc.setAttribute("open", "");
+
+    if (document.getElementById("tocFloatBtn")) return;
+    var isEn = document.documentElement.lang === "en";
+
+    // Collect links from TOC
+    var links = toc.querySelectorAll("a[href^='#']");
+    if (!links.length) return;
+
+    // Floating pill button (visible only < 1120px via CSS)
+    var btn = document.createElement("button");
+    btn.id = "tocFloatBtn";
+    btn.className = "toc-float-btn";
+    btn.type = "button";
+    btn.setAttribute("aria-label", isEn ? "Table of contents" : "תוכן העניינים");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "tocDrawer");
+    btn.innerHTML =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>' +
+      '<span>' + (isEn ? "Contents" : "תוכן") + '</span>';
+
+    // Blurred backdrop
+    var bg = document.createElement("div");
+    bg.id = "tocDrawerBg";
+    bg.className = "toc-drawer-bg";
+
+    // Full-height slide-over drawer
+    var drawer = document.createElement("aside");
+    drawer.id = "tocDrawer";
+    drawer.className = "toc-drawer";
+    drawer.setAttribute("aria-label", isEn ? "Table of contents" : "תוכן העניינים");
+    drawer.setAttribute("aria-hidden", "true");
+
+    var head = document.createElement("div");
+    head.className = "toc-drawer-head";
+    var title = document.createElement("span");
+    title.textContent = isEn ? "Contents" : "תוכן העניינים";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "toc-drawer-close";
+    closeBtn.setAttribute("aria-label", isEn ? "Close contents" : "סגור תוכן עניינים");
+    closeBtn.textContent = "✕";
+    head.appendChild(title);
+    head.appendChild(closeBtn);
+    drawer.appendChild(head);
+
+    var list = document.createElement("nav");
+    list.className = "toc-drawer-links";
+    Array.prototype.forEach.call(links, function (a) {
+      var clone = a.cloneNode(true);
+      clone.addEventListener("click", function () { closeDrawer(); });
+      list.appendChild(clone);
+    });
+    drawer.appendChild(list);
+
+    document.body.appendChild(btn);
+    document.body.appendChild(bg);
+    document.body.appendChild(drawer);
+
+    function openDrawer() {
+      drawer.classList.add("open");
+      bg.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      btn.setAttribute("aria-expanded", "true");
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      bg.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    btn.addEventListener("click", function () {
+      if (drawer.classList.contains("open")) closeDrawer();
+      else openDrawer();
+    });
+    closeBtn.addEventListener("click", closeDrawer);
+    bg.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+    });
+
+    function sync() {
+      if (toc.tagName === "DETAILS" && mq.matches) toc.setAttribute("open", "");
+      if (mq.matches) closeDrawer();
+    }
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+    else if (mq.addListener) mq.addListener(sync);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setup);
+  } else {
+    setup();
+  }
+})();
