@@ -2,7 +2,8 @@
    Hebrew, full RTL (with automatic LTR support when EN is toggled).
    All colours come from the variables below so light and dark themes stay in sync. */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@700&text=%D7%90%D7%93%D7%94%D7%95%D7%97%D7%99%D7%9C%D7%A0%D7%A1%D7%A4%D7%A6%D7%A7%D7%AA&display=swap');
 
 :root{
   --font-display:"Noto Sans Hebrew","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -2114,5 +2115,64 @@ html[dir="ltr"] .toc-drawer {
 @media print {
   .toc-float-btn, .toc-drawer, .toc-drawer-bg {
     display: none !important;
+  }
+}
+
+/* ===== Wordmark: B2 (Noto Rashi Hebrew) + EN (Newsreader Italic) ===== */
+header.topbar a.brand.wm-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+header.topbar a.brand.wm-ready .wm-seal {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  display: block;
+}
+header.topbar a.brand.wm-ready .wm-seal rect {
+  fill: var(--accent);
+}
+header.topbar a.brand.wm-ready .wm-seal text {
+  fill: #ffffff;
+}
+html[data-theme="dark"] header.topbar a.brand.wm-ready .wm-seal text {
+  fill: #10160f;
+}
+header.topbar a.brand.wm-ready .wm-text {
+  display: inline-block;
+  line-height: 1.05;
+}
+header.topbar a.brand.wm-ready .wm-hi {
+  color: var(--accent);
+}
+html[lang="he"] header.topbar a.brand.wm-ready .wm-text,
+html:not([lang="en"]) header.topbar a.brand.wm-ready .wm-text {
+  font-family: "Noto Rashi Hebrew", "Noto Sans Hebrew", serif !important;
+  font-weight: 700;
+  font-size: 1.24rem;
+  letter-spacing: 0;
+}
+html[lang="en"] header.topbar a.brand.wm-ready .wm-text {
+  font-family: "Newsreader", "Iowan Old Style", Charter, Georgia, serif !important;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.28rem;
+  letter-spacing: -0.015em;
+}
+@media (max-width: 560px) {
+  header.topbar a.brand.wm-ready .wm-seal {
+    width: 25px;
+    height: 25px;
+  }
+  html[lang="he"] header.topbar a.brand.wm-ready .wm-text,
+  html:not([lang="en"]) header.topbar a.brand.wm-ready .wm-text {
+    font-size: 1.08rem;
+  }
+  html[lang="en"] header.topbar a.brand.wm-ready .wm-text {
+    font-size: 1.12rem;
   }
 }

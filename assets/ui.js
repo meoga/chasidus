@@ -1233,3 +1233,75 @@ if(document.readyState === 'loading'){
     setup();
   }
 })();
+
+/* ===== Wordmark enhancer (B2 seal + Rashi HE / Newsreader Italic EN) ===== */
+(function initWordmark() {
+  function run() {
+    var brand = document.querySelector("header.topbar a.brand");
+    if (!brand || brand.dataset.wm === "1") return;
+    brand.dataset.wm = "1";
+
+    var isEn = document.documentElement.lang === "en";
+    var raw = (brand.textContent || "").trim();
+    if (!raw) raw = isEn ? "Encyclopedia Chasidica" : "אנציקלופדיה חסידית";
+    var parts = raw.split(/\s+/);
+    var first = parts[0] || "";
+    var rest = parts.slice(1).join(" ");
+
+    var svgNS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "wm-seal");
+    svg.setAttribute("viewBox", "0 0 32 32");
+    svg.setAttribute("width", "28");
+    svg.setAttribute("height", "28");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    var rect = document.createElementNS(svgNS, "rect");
+    rect.setAttribute("x", "1");
+    rect.setAttribute("y", "1");
+    rect.setAttribute("width", "30");
+    rect.setAttribute("height", "30");
+    rect.setAttribute("rx", "8");
+
+    var txt = document.createElementNS(svgNS, "text");
+    txt.setAttribute("x", "16");
+    txt.setAttribute("y", isEn ? "22" : "22.5");
+    txt.setAttribute("text-anchor", "middle");
+    txt.setAttribute("font-size", isEn ? "19" : "19");
+    if (isEn) {
+      txt.setAttribute("font-family", "Newsreader, Georgia, serif");
+      txt.setAttribute("font-weight", "600");
+      txt.setAttribute("font-style", "italic");
+      txt.textContent = "C";
+    } else {
+      txt.setAttribute("font-family", "Noto Rashi Hebrew, Noto Sans Hebrew, serif");
+      txt.setAttribute("font-weight", "700");
+      txt.textContent = "א";
+    }
+    svg.appendChild(rect);
+    svg.appendChild(txt);
+
+    var span = document.createElement("span");
+    span.className = "wm-text";
+    span.appendChild(document.createTextNode(first));
+    if (rest) {
+      span.appendChild(document.createTextNode(" "));
+      var hi = document.createElement("span");
+      hi.className = "wm-hi";
+      hi.textContent = rest;
+      span.appendChild(hi);
+    }
+
+    brand.textContent = "";
+    brand.appendChild(svg);
+    brand.appendChild(span);
+    brand.classList.add("wm-ready");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
