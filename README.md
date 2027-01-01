@@ -20,10 +20,7 @@ every town on a map — all linked to one another.
 
 ## Sources
 
-Entries are built from many sources and cite them on the page — among
-others Alfasi's *תורת החסידות*, Wodziński's *Historical Atlas of Hasidism*,
-*Encyclopedia Judaica*, Hebrew and Yiddish Wikipedia, and the
-*Jewish History Soundbites* podcast. Where sources disagree, the page
+Entries are built from many sources and cite them on the page. Where sources disagree, the page
 says so instead of picking one quietly. No quote or story is invented.
 
 ## How the site is built
